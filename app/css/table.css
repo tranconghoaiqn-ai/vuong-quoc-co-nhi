@@ -75,3 +75,6 @@ body:has(#game.on.table) #gear,body:has(#game.on.table) #soundSlot{display:none}
 #acctState{opacity:1;font-weight:700}
 #acctState.bad{color:#b3261e}
 #acctOut[hidden],#acctIn2[hidden],#acctNew[hidden],#acct[hidden]{display:none}
+#acctPk[hidden],#acctPkAdd[hidden],#gateBio[hidden],#bioRow[hidden]{display:none}
+#acctPk{width:100%;margin:4px 0 8px}
+#gateBio{width:100%}

@@ -68,7 +68,7 @@ Mở game trong iframe với `?embed=1`. Game gửi sự kiện qua `postMessage
 | `progress` | danh sách bé: tên, số màn đã qua, thắng/ván, phút chơi hôm nay và tổng |
 
 ```html
-<iframe id="conhi" src="https://<tên-github>.github.io/vuong-quoc-co-nhi/?embed=1" allow="autoplay; microphone; screen-wake-lock; fullscreen" style="border:0;width:100%;height:100%"></iframe>
+<iframe id="conhi" src="https://<tên-github>.github.io/vuong-quoc-co-nhi/?embed=1" allow="autoplay; microphone; screen-wake-lock; fullscreen; publickey-credentials-get; publickey-credentials-create" style="border:0;width:100%;height:100%"></iframe>
 <script>
   const game = document.getElementById("conhi");
   addEventListener("message", e => {

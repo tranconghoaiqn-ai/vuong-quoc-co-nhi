@@ -36,7 +36,7 @@ Phụ thuộc vào claude.ai ở ba chỗ: giọng Claude (`window.claude.use("t
 4. **Sao lưu tiến độ:** Góc cha mẹ → Sao lưu → Xuất file / Nhập file. Nhập là **gộp**: màn đã qua ở cả hai máy đều được giữ, hồ sơ mới được thêm. Bản trước khi nhập được cất trong máy (`coNhi.beforeImport`) phòng khi cần lấy lại.
 5. **Giọng thu sẵn:** `node tools/voice-lines.mjs` xuất danh sách 668 câu (341 tiếng Việt, 327 tiếng Anh) kèm mã file. Đặt file ghi âm vào `app/audio/vi/` hoặc `app/audio/en/` đúng tên mã, chạy lại lệnh là game tự dùng. Có thêm **phòng thu câu khen** trong Góc cha mẹ để ba mẹ tự thu giọng (lưu trên máy).
 6. **Cầu nối cho AI Assistant:** mở game với `?embed=1` trong iframe, game gửi sự kiện `ready`, `level-start`, `level-win`, `level-fail`, `duo-start`, `duo-end` và trả lời lệnh `progress`.
-7. **Bộ test tự động (46 test, chạy bằng `npm test`):** luật cờ, mọi màn đều giải được, sao lưu và gộp, mã giọng thu, file PWA, và một lượt chơi thật trong Chrome không giao diện (mở mọi màn, thắng màn 1, chơi đối kháng dọc và ngang, chụp ảnh màn hình).
+7. **Bộ test tự động (47 test, chạy bằng `npm test`):** luật cờ, mọi màn đều giải được, sao lưu và gộp, mã giọng thu, file PWA, và một lượt chơi thật trong Chrome không giao diện (mở mọi màn, thắng màn 1, chơi đối kháng dọc và ngang, chụp ảnh màn hình).
 
 Vẫn chạy được như cũ trên claude.ai: giọng Claude và đồng bộ tài khoản vẫn hoạt động khi mở ở đó.
 

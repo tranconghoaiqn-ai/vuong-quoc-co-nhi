@@ -80,15 +80,29 @@ test("the progress file round-trips and merges without losing stars", { skip }, 
   assert.deepEqual(r, { ok: true, n: 2, star: true });
 });
 
+test("the parent corner opens with the device's fingerprint/face (virtual authenticator)", { skip }, async () => {
+  await page.send("WebAuthn.enable", { enableUI: false });
+  await page.send("WebAuthn.addVirtualAuthenticator", { options: { protocol: "ctap2", transport: "internal", hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+  await page.eval("GateKey.check()");
+  assert.equal(await page.eval("GateKey.available"), true);
+  await page.eval("GateKey.enable()");
+  assert.ok(await page.eval(`!!localStorage.getItem("coNhi.gateKey")`));
+  await page.eval(`$("gear").click(); 1`);
+  await until(`$("parent").classList.contains("on") && !$("gate").classList.contains("on")`);
+  await page.eval(`$("closeParent").click(); localStorage.removeItem("coNhi.gateKey"); 1`);
+  assert.deepEqual(errors, []);
+});
+
 test("parent corner shows backup, install help and the praise recording studio", { skip }, async () => {
   await page.eval(`openParent(); 1`);
   await until(`$("parent").classList.contains("on")`);
   const r = await page.eval(`({ install: $("installNote").textContent.length > 10, version: $("appVersion").textContent, sync: $("syncNote").textContent })`);
-  assert.ok(r.install); assert.match(r.version, /1\.1\.0/); assert.match(r.sync, /Sao lưu/);
+  assert.ok(r.install); assert.match(r.version, /1\.2\.0/); assert.match(r.sync, /Sao lưu/);
   await page.eval(`$("exportBtn").click(); 1`);
   assert.match(await page.eval(`$("backupNote").textContent`), /co-nhi-tien-do-/);
   await snap("parent-corner");
   assert.equal(await page.eval(`Cloud.enabled && !$("acct").hidden && !$("acctOut").hidden`), true, "family account panel");
+  assert.equal(await page.eval(`$("acctPk").hidden === !Cloud.passkeyOk()`), true, "passkey sign-in button follows browser support");
   await page.eval(`$("acctEmail").value = "khong-hop-le"; $("acctIn").click(); 1`);
   await until(`/email/i.test($("acctState").textContent)`);
   await page.eval(`$("openStudio").click(); 1`);

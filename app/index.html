@@ -152,6 +152,7 @@
       <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
       <button data-k="del" aria-label="Xóa / Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="go" aria-label="Xong / OK">✓</button>
     </div>
+    <button class="plain-btn primary" id="gateBio" type="button" hidden>👆 Dùng vân tay / khuôn mặt · Use fingerprint or face</button>
     <button class="plain-btn" data-k="x" id="gateClose" type="button">Đóng · Close</button>
   </div>
 </div>
@@ -196,6 +197,7 @@
         <input type="email" id="acctEmail" autocomplete="username" inputmode="email">
         <label for="acctPass">Mật khẩu (ít nhất 8 ký tự) · Password (8+ characters)</label>
         <input type="password" id="acctPass" autocomplete="current-password">
+        <button class="plain-btn primary" id="acctPk" type="button" hidden>👆 Đăng nhập bằng vân tay / khuôn mặt · Sign in with fingerprint or face</button>
         <div class="row"><button class="plain-btn primary" id="acctIn" type="button">Đăng nhập · Sign in</button><button class="plain-btn" id="acctUp" type="button">Tạo tài khoản · Sign up</button><button class="plain-btn" id="acctForgot" type="button">Quên mật khẩu · Forgot</button></div>
       </div>
       <div id="acctNew" hidden>
@@ -204,7 +206,7 @@
         <div class="row"><span></span><button class="plain-btn primary" id="acctSetPass" type="button">Lưu mật khẩu · Save</button></div>
       </div>
       <div id="acctIn2" hidden>
-        <div class="row"><button class="plain-btn primary" id="acctSync" type="button">🔄 Đồng bộ ngay · Sync now</button><button class="plain-btn" id="acctOutBtn" type="button">Đăng xuất · Sign out</button><button class="plain-btn danger" id="acctDel" type="button">Xoá dữ liệu trên mây · Delete cloud data</button></div>
+        <div class="row"><button class="plain-btn primary" id="acctSync" type="button">🔄 Đồng bộ ngay · Sync now</button><button class="plain-btn" id="acctPkAdd" type="button" hidden>👆 Bật vân tay / khuôn mặt cho máy này · Add fingerprint or face</button><button class="plain-btn" id="acctOutBtn" type="button">Đăng xuất · Sign out</button><button class="plain-btn danger" id="acctDel" type="button">Xoá dữ liệu trên mây · Delete cloud data</button></div>
       </div>
       <p class="how">Đăng nhập cùng một tài khoản trên Tab và máy tính để tiến độ của bé tự đồng bộ. Bé không cần tài khoản riêng. · Sign in with the same account on every device to sync.</p>
     </fieldset>
@@ -222,7 +224,8 @@
       <p id="appVersion"></p>
     </fieldset>
     <fieldset>
-      <legend>Màn chơi · Levels</legend>
+      <legend>Khoá và màn chơi · Lock and levels</legend>
+      <label id="bioRow" hidden><input type="checkbox" id="opt-bio"> Mở Góc cha mẹ bằng vân tay / khuôn mặt của máy này (phép tính vẫn dùng được) · Open this corner with fingerprint or face</label>
       <label><input type="checkbox" id="opt-unlock"> Mở tất cả các vùng đất và màn chơi · Unlock everything</label>
     </fieldset>
     <div class="row"><span></span><button class="plain-btn primary" id="closeParent" type="button">Xong · Done</button></div>
@@ -272,6 +275,7 @@
 <script src="js/game/parent.js"></script>
 <script src="js/game/backup.js"></script>
 <script src="js/game/account.js"></script>
+<script src="js/game/gatekey.js"></script>
 <script src="js/game/studio.js"></script>
 <script src="js/game/pwa.js"></script>
 <script src="js/game/start.js"></script>

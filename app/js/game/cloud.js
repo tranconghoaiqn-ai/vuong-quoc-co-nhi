@@ -83,6 +83,28 @@ const Cloud = (() => {
     if (r.error) throw new Error(msg(r.error));
     recovering = false; emit();
   }
+  /* passkeys: fingerprint, face or device PIN instead of the password (Supabase passkeys, experimental) */
+  const passkeyOk = () => !!(window.PublicKeyCredential && window.isSecureContext);
+  const PK_FLAG = "coNhi.passkey";
+  const hasPasskeyHere = () => { try { return localStorage.getItem(PK_FLAG) === "1"; } catch (e) { return false; } };
+  const pkMsg = e => {
+    const m = String((e && (e.code || e.error_code || e.message || e.name)) || e || "");
+    if (/disabled/i.test(m)) return "Đăng nhập bằng vân tay/khuôn mặt chưa được bật trên Supabase. · Passkeys are not enabled on the server.";
+    if (/NotAllowed|cancel|abort/i.test(m)) return "Đã huỷ. · Cancelled.";
+    if (/not_found|not found/i.test(m)) return "Máy này chưa bật vân tay/khuôn mặt cho tài khoản. Hãy đăng nhập bằng email trước. · No passkey for this device yet.";
+    if (/credential_exists|exists/i.test(m)) return "Máy này đã bật rồi. · Already set up on this device.";
+    return msg(e);
+  };
+  async function signInPasskey() {
+    const r = await sb.auth.signInWithPasskey();
+    if (r.error) throw new Error(pkMsg(r.error));
+    try { localStorage.setItem(PK_FLAG, "1"); } catch (e) {}
+  }
+  async function registerPasskey() {
+    const r = await sb.auth.registerPasskey();
+    if (r.error && !/exists/i.test(String(r.error.code || r.error.message))) throw new Error(pkMsg(r.error));
+    try { localStorage.setItem(PK_FLAG, "1"); } catch (e) {}
+  }
   /* signing out keeps the profiles on this device; the cloud copy stays for the other devices */
   async function signOut() { await sb.auth.signOut(); }
   async function deleteCloud() {
@@ -93,7 +115,7 @@ const Cloud = (() => {
   }
 
   if (on1) {
-    sb = window.supabase.createClient(CLOUD.url, CLOUD.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "coNhi.auth" } });
+    sb = window.supabase.createClient(CLOUD.url, CLOUD.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "coNhi.auth", experimental: { passkey: true } } });
     sb.auth.onAuthStateChange((ev, session) => {
       const was = user && user.id;
       user = session ? session.user : null;
@@ -108,7 +130,7 @@ const Cloud = (() => {
   }
   return {
     get enabled() { return on1; }, get user() { return user; }, get status() { return status; }, get lastSync() { return lastSync; }, get recovering() { return recovering; },
-    onChange: f => listeners.push(f), sync, dirty, signIn, signUp, signOut, resetPassword, setPassword, deleteCloud,
+    onChange: f => listeners.push(f), sync, dirty, signInPasskey, registerPasskey, passkeyOk, hasPasskeyHere, signIn, signUp, signOut, resetPassword, setPassword, deleteCloud,
     _api: api, _useApi(a, u) { Object.assign(api, a); user = u; }   /* tests */
   };
 })();

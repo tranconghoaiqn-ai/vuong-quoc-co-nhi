@@ -7,7 +7,8 @@
   const hhmm = t => { const d = new Date(t); return d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); };
   function render() {
     const u = Cloud.user, st = Cloud.status;
-    $("acctOut").hidden = !!u; $("acctIn2").hidden = !u || Cloud.recovering; $("acctNew").hidden = !(u && Cloud.recovering);
+    $("acctOut").hidden = !!u;
+    $("acctPk").hidden = !Cloud.passkeyOk(); $("acctPkAdd").hidden = !u || !Cloud.passkeyOk() || Cloud.hasPasskeyHere(); $("acctIn2").hidden = !u || Cloud.recovering; $("acctNew").hidden = !(u && Cloud.recovering);
     let line = note;
     if (!line) {
       if (!u) line = "Chưa đăng nhập. Tiến độ đang chỉ lưu trên máy này. · Not signed in.";
@@ -28,6 +29,8 @@
     return [email, pass];
   };
   $("acctIn").onclick = () => run(null, async () => { const [e, p] = creds(); await Cloud.signIn(e, p); $("acctPass").value = ""; say2("Đăng nhập xong, đang đồng bộ… · Signed in."); });
+  $("acctPk").onclick = () => run(null, async () => { await Cloud.signInPasskey(); say2("Đăng nhập xong, đang đồng bộ… · Signed in."); });
+  $("acctPkAdd").onclick = () => run(null, async () => { await Cloud.registerPasskey(); say2("Đã bật. Lần sau đăng nhập bằng vân tay / khuôn mặt. · Done: next time sign in with fingerprint or face."); });
   $("acctUp").onclick = () => run(null, async () => {
     const [e, p] = creds(); const mail = await Cloud.signUp(e, p); $("acctPass").value = "";
     say2(mail ? "Đã gửi thư xác nhận tới " + e + ". Mở thư, bấm link xác nhận, rồi quay lại đây đăng nhập. · Check your email to confirm." : "Đã tạo tài khoản. · Account created.");

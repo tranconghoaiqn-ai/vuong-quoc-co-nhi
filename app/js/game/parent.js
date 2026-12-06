@@ -6,7 +6,7 @@ function openGate() {
   gateAns = a * b; gateTyped = ""; $("gateQ").textContent = a + " × " + b + " = ?"; $("gateIn").textContent = "";
   $("gate").classList.add("on");
 }
-$("gear").onclick = openGate;
+$("gear").onclick = () => openGate();
 $("gatePad").addEventListener("click", e => {
   const k = e.target.dataset.k; if (!k) return;
   if (k === "x") { $("gate").classList.remove("on"); return; }

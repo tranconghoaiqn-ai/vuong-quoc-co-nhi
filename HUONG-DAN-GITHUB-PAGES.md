@@ -63,7 +63,7 @@ Cần Node.js 20 trở lên (https://nodejs.org).
 ```powershell
 cd "E:\Code App\Game\vuong-quoc-co-nhi"
 npm start          # mở http://localhost:8080
-npm test           # 46 test, phần chơi thử dùng Chrome hoặc Edge có sẵn trong máy
+npm test           # 47 test, phần chơi thử dùng Chrome hoặc Edge có sẵn trong máy
 ```
 Ảnh chụp màn hình của lần test nằm ở `tests\e2e\out\`.
 
@@ -90,3 +90,19 @@ Lưu ý:
 - Thư của Supabase gói miễn phí bị giới hạn vài thư mỗi giờ. Nếu không nhận được thư, đợi một lúc rồi thử lại. Khi có nhiều gia đình dùng, cần cấu hình SMTP riêng (Authentication → Emails → SMTP).
 - **Đăng xuất** giữ nguyên hồ sơ trên máy. **Xoá dữ liệu trên mây** xoá bản trên Supabase, hồ sơ trên máy vẫn còn.
 - Key `sb_publishable_…` trong `app/js/config.js` được phép công khai. Quyền đọc/ghi do cơ sở dữ liệu kiểm soát: mỗi tài khoản chỉ thấy đúng một dòng của mình. **Không bao giờ** đưa secret key hay service_role key vào mã game.
+
+## Đăng nhập bằng vân tay / khuôn mặt
+
+**Bật trên Supabase (một lần):** Authentication → Passkeys → bật **Enable Passkey authentication**:
+- Relying Party Display Name: `Cờ Nhí`
+- Relying Party ID: `tranconghoaiqn-ai.github.io`
+- Relying Party Origins: `https://tranconghoaiqn-ai.github.io`
+
+Không đổi Relying Party ID sau khi đã dùng, vì mọi passkey cũ sẽ hết hiệu lực.
+
+**Trong game, trên mỗi máy:**
+1. Đăng nhập bằng email một lần, rồi bấm **👆 Bật vân tay / khuôn mặt cho máy này**.
+2. Lần sau: bấm **👆 Đăng nhập bằng vân tay / khuôn mặt**, không cần mật khẩu.
+3. Mở Góc cha mẹ nhanh: tick **Mở Góc cha mẹ bằng vân tay / khuôn mặt** (mục "Khoá và màn chơi"). Lần sau chạm ⚙️ là máy hỏi vân tay. Phép tính vẫn dùng được nếu cần.
+
+Tab S9 Ultra dùng vân tay hoặc mã PIN (mở khoá khuôn mặt của Samsung không dùng được cho passkey). Windows dùng Windows Hello. iPhone/iPad dùng Face ID. Passkey của Supabase đang ở dạng thử nghiệm, nên email + mật khẩu vẫn luôn dùng được.
