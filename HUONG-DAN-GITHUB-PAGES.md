@@ -63,10 +63,30 @@ Cần Node.js 20 trở lên (https://nodejs.org).
 ```powershell
 cd "E:\Code App\Game\vuong-quoc-co-nhi"
 npm start          # mở http://localhost:8080
-npm test           # 40 test, phần chơi thử dùng Chrome hoặc Edge có sẵn trong máy
+npm test           # 46 test, phần chơi thử dùng Chrome hoặc Edge có sẵn trong máy
 ```
 Ảnh chụp màn hình của lần test nằm ở `tests\e2e\out\`.
 
 ## Cách khác: Cloudflare Pages
 
 Nếu muốn giữ repository riêng tư: tạo tài khoản Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → chọn repository → Build command để trống, **Build output directory: `app`** → Deploy.
+
+## Tài khoản gia đình (đồng bộ nhiều máy)
+
+Cài đặt một lần trên Supabase (project `qbvtlrkdysxphljaiohg`):
+1. **Authentication → URL Configuration**:
+   - **Site URL**: `https://tranconghoaiqn-ai.github.io/vuong-quoc-co-nhi/`
+   - **Redirect URLs** → Add URL: `https://tranconghoaiqn-ai.github.io/vuong-quoc-co-nhi/**` và `http://localhost:8080/**`
+   Nhờ vậy link trong thư xác nhận và thư đặt lại mật khẩu sẽ mở đúng trang game.
+2. (Nên làm) **Authentication → Sign In / Providers → Email**: bật **Secure password change**. Ở **Attack Protection** bật **Leaked password protection** nếu gói cho phép.
+3. Bảng `family_state` đã tạo bằng file `supabase/migrations/20261206000000_family_state.sql`.
+
+Dùng trong game:
+1. ⚙️ Góc cha mẹ → **Tài khoản gia đình** → nhập email, mật khẩu (ít nhất 8 ký tự) → **Tạo tài khoản**.
+2. Mở thư từ Supabase, bấm link xác nhận. Quay lại game → **Đăng nhập**. Hồ sơ trên máy được tải lên.
+3. Trên máy thứ hai: đăng nhập cùng email. Hồ sơ của bé tự xuất hiện. Từ đó tiến độ tự đồng bộ vài giây sau mỗi lần chơi, khi có mạng trở lại, và mỗi 2 phút.
+
+Lưu ý:
+- Thư của Supabase gói miễn phí bị giới hạn vài thư mỗi giờ. Nếu không nhận được thư, đợi một lúc rồi thử lại. Khi có nhiều gia đình dùng, cần cấu hình SMTP riêng (Authentication → Emails → SMTP).
+- **Đăng xuất** giữ nguyên hồ sơ trên máy. **Xoá dữ liệu trên mây** xoá bản trên Supabase, hồ sơ trên máy vẫn còn.
+- Key `sb_publishable_…` trong `app/js/config.js` được phép công khai. Quyền đọc/ghi do cơ sở dữ liệu kiểm soát: mỗi tài khoản chỉ thấy đúng một dòng của mình. **Không bao giờ** đưa secret key hay service_role key vào mã game.

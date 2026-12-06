@@ -84,10 +84,13 @@ test("parent corner shows backup, install help and the praise recording studio",
   await page.eval(`openParent(); 1`);
   await until(`$("parent").classList.contains("on")`);
   const r = await page.eval(`({ install: $("installNote").textContent.length > 10, version: $("appVersion").textContent, sync: $("syncNote").textContent })`);
-  assert.ok(r.install); assert.match(r.version, /1\.0\.0/); assert.match(r.sync, /Sao lưu/);
+  assert.ok(r.install); assert.match(r.version, /1\.1\.0/); assert.match(r.sync, /Sao lưu/);
   await page.eval(`$("exportBtn").click(); 1`);
   assert.match(await page.eval(`$("backupNote").textContent`), /co-nhi-tien-do-/);
   await snap("parent-corner");
+  assert.equal(await page.eval(`Cloud.enabled && !$("acct").hidden && !$("acctOut").hidden`), true, "family account panel");
+  await page.eval(`$("acctEmail").value = "khong-hop-le"; $("acctIn").click(); 1`);
+  await until(`/email/i.test($("acctState").textContent)`);
   await page.eval(`$("openStudio").click(); 1`);
   await until(`$("studio").classList.contains("on")`);
   assert.ok(await page.eval(`document.querySelectorAll(".studio-row").length`) >= 10);
@@ -112,6 +115,19 @@ test("a recorded clip plays for its sentence, the device voice for the rest", { 
     return { played: played === CLIPS.pack[id] || (played || "").startsWith("blob:") };
   })()`);
   assert.equal(r.played, true);
+  assert.deepEqual(errors, []);
+});
+
+test("cloud sync brings the other device's stars into this one (fake server)", { skip }, async () => {
+  const r = await page.eval(`(async () => {
+    const id = DATA.profiles[0].id;
+    let row = { data: { profiles: [{ id, name: "Bin", av: "🦊", done: { "3-0": true } }], settings: {}, ts: 1 }, rev: 7 };
+    Cloud._useApi({ get: async () => row, insert: async () => 0, update: async (data, rev) => rev === row.rev ? ((row = { data, rev: rev + 1 }), row.rev) : 0 }, { id: "u1", email: "test@example.com" });
+    await Cloud.sync();
+    return { local: !!me().done["3-0"] && !!me().done["0-0"], cloud: !!row.data.profiles[0].done["0-0"], rev: row.rev, status: Cloud.status };
+  })()`);
+  assert.deepEqual(r, { local: true, cloud: true, rev: 8, status: "ok" });
+  await page.eval("Cloud._useApi({}, null); 1");
   assert.deepEqual(errors, []);
 });
 

@@ -188,6 +188,26 @@
       <p>⭐ màn đã qua · 🏆 ván thắng/ván đấu · ⏱ tổng thời gian chơi. Bốn chỉ số là ước lượng từ cách bé chơi trong trò chơi này, không phải đánh giá chuyên môn.</p>
       <p id="syncNote"></p>
     </fieldset>
+    <fieldset id="acct">
+      <legend>Tài khoản gia đình · Family account</legend>
+      <p id="acctState" aria-live="polite"></p>
+      <div id="acctOut">
+        <label for="acctEmail">Email của ba mẹ · Parent's email</label>
+        <input type="email" id="acctEmail" autocomplete="username" inputmode="email">
+        <label for="acctPass">Mật khẩu (ít nhất 8 ký tự) · Password (8+ characters)</label>
+        <input type="password" id="acctPass" autocomplete="current-password">
+        <div class="row"><button class="plain-btn primary" id="acctIn" type="button">Đăng nhập · Sign in</button><button class="plain-btn" id="acctUp" type="button">Tạo tài khoản · Sign up</button><button class="plain-btn" id="acctForgot" type="button">Quên mật khẩu · Forgot</button></div>
+      </div>
+      <div id="acctNew" hidden>
+        <label for="acctNewPass">Mật khẩu mới · New password</label>
+        <input type="password" id="acctNewPass" autocomplete="new-password">
+        <div class="row"><span></span><button class="plain-btn primary" id="acctSetPass" type="button">Lưu mật khẩu · Save</button></div>
+      </div>
+      <div id="acctIn2" hidden>
+        <div class="row"><button class="plain-btn primary" id="acctSync" type="button">🔄 Đồng bộ ngay · Sync now</button><button class="plain-btn" id="acctOutBtn" type="button">Đăng xuất · Sign out</button><button class="plain-btn danger" id="acctDel" type="button">Xoá dữ liệu trên mây · Delete cloud data</button></div>
+      </div>
+      <p class="how">Đăng nhập cùng một tài khoản trên Tab và máy tính để tiến độ của bé tự đồng bộ. Bé không cần tài khoản riêng. · Sign in with the same account on every device to sync.</p>
+    </fieldset>
     <fieldset>
       <legend>Sao lưu · Backup</legend>
       <p>Xuất file tiến độ để cất giữ hoặc chuyển sang máy khác. Khi nhập, hồ sơ trong file được gộp với hồ sơ đang có, không mất màn nào đã qua. · Export a progress file to keep or move to another device. Importing merges it with the profiles here.</p>
@@ -228,15 +248,18 @@
 
 
 <script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/supabase.min.js"></script>
 <script src="js/core/chess.js"></script>
 <script src="js/core/levels.js"></script>
 <script src="js/core/profile-io.js"></script>
 <script src="js/core/voice-lines.js"></script>
+<script src="js/core/cloud-sync.js"></script>
 <script src="js/config.js"></script>
 <script src="js/game/text.js"></script>
 <script src="js/game/storage.js"></script>
 <script src="js/game/helpers.js"></script>
 <script src="js/game/bridge.js"></script>
+<script src="js/game/cloud.js"></script>
 <script src="js/game/voice.js"></script>
 <script src="js/game/board3d.js"></script>
 <script src="js/game/screens.js"></script>
@@ -248,6 +271,7 @@
 <script src="js/game/buttons.js"></script>
 <script src="js/game/parent.js"></script>
 <script src="js/game/backup.js"></script>
+<script src="js/game/account.js"></script>
 <script src="js/game/studio.js"></script>
 <script src="js/game/pwa.js"></script>
 <script src="js/game/start.js"></script>

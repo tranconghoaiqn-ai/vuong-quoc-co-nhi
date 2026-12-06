@@ -69,3 +69,9 @@
 @media (prefers-reduced-motion:reduce){.tp.active .tp-turn,.tp-btns .sure{animation:none}}
 /* the parent gear and sound button would sit on top of the purple panel */
 body:has(#game.on.table) #gear,body:has(#game.on.table) #soundSlot{display:none}
+/* family account */
+.card input[type=email],.card input[type=password]{font:inherit;font-size:20px;padding:8px 12px;border-radius:12px;border:3px solid #cfd6ea;width:100%;color:var(--ink);background:#fff}
+#acct label{min-height:0}
+#acctState{opacity:1;font-weight:700}
+#acctState.bad{color:#b3261e}
+#acctOut[hidden],#acctIn2[hidden],#acctNew[hidden],#acct[hidden]{display:none}

@@ -26,7 +26,9 @@
     var profiles = d.profiles.filter(function (p) { return isObj(p) && typeof p.id === "string" && typeof p.name === "string"; });
     if (!profiles.length && d.profiles.length) return { ok: false, error: "profiles" };
     profiles.forEach(function (p) { if (!isObj(p.done)) p.done = {}; });
-    return { ok: true, data: { profiles: profiles, settings: isObj(d.settings) ? d.settings : {}, ts: Number(d.ts) || 0 } };
+    var out = { profiles: profiles, settings: isObj(d.settings) ? d.settings : {}, ts: Number(d.ts) || 0 };
+    if (isObj(d.deleted)) out.deleted = d.deleted;
+    return { ok: true, data: out };
   }
 
   function num(a, b) { return Math.max(Number(a) || 0, Number(b) || 0); }
@@ -61,13 +63,19 @@
   /* Result keeps the local settings unless the incoming copy is newer. Profiles are matched by id. */
   function mergeData(local, incoming) {
     local = local || { profiles: [], settings: {}, ts: 0 };
+    incoming = incoming || { profiles: [], settings: {}, ts: 0 };
     var out = { profiles: [], settings: {}, ts: num(local.ts, incoming.ts) };
     var seen = {};
+    /* a profile deleted on one device stays deleted everywhere: deleted = { id: time } */
+    var gone = Object.assign({}, incoming.deleted || {}, local.deleted || {});
+    Object.keys(incoming.deleted || {}).forEach(function (k) { gone[k] = num(gone[k], incoming.deleted[k]); });
     (local.profiles || []).forEach(function (p) {
       var q = (incoming.profiles || []).find(function (x) { return x.id === p.id; });
       out.profiles.push(q ? mergeProfile(p, q) : copy(p)); seen[p.id] = true;
     });
     (incoming.profiles || []).forEach(function (q) { if (!seen[q.id]) out.profiles.push(copy(q)); });
+    out.profiles = out.profiles.filter(function (p) { return !gone[p.id] || (p.created || 0) > gone[p.id]; });
+    if (Object.keys(gone).length) out.deleted = gone;
     out.settings = Object.assign({}, (incoming.ts || 0) > (local.ts || 0) ? Object.assign({}, local.settings, incoming.settings) : Object.assign({}, incoming.settings, local.settings));
     return out;
   }

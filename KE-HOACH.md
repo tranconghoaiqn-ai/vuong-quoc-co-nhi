@@ -36,7 +36,7 @@ Phụ thuộc vào claude.ai ở ba chỗ: giọng Claude (`window.claude.use("t
 4. **Sao lưu tiến độ:** Góc cha mẹ → Sao lưu → Xuất file / Nhập file. Nhập là **gộp**: màn đã qua ở cả hai máy đều được giữ, hồ sơ mới được thêm. Bản trước khi nhập được cất trong máy (`coNhi.beforeImport`) phòng khi cần lấy lại.
 5. **Giọng thu sẵn:** `node tools/voice-lines.mjs` xuất danh sách 668 câu (341 tiếng Việt, 327 tiếng Anh) kèm mã file. Đặt file ghi âm vào `app/audio/vi/` hoặc `app/audio/en/` đúng tên mã, chạy lại lệnh là game tự dùng. Có thêm **phòng thu câu khen** trong Góc cha mẹ để ba mẹ tự thu giọng (lưu trên máy).
 6. **Cầu nối cho AI Assistant:** mở game với `?embed=1` trong iframe, game gửi sự kiện `ready`, `level-start`, `level-win`, `level-fail`, `duo-start`, `duo-end` và trả lời lệnh `progress`.
-7. **Bộ test tự động (40 test, chạy bằng `npm test`):** luật cờ, mọi màn đều giải được, sao lưu và gộp, mã giọng thu, file PWA, và một lượt chơi thật trong Chrome không giao diện (mở mọi màn, thắng màn 1, chơi đối kháng dọc và ngang, chụp ảnh màn hình).
+7. **Bộ test tự động (46 test, chạy bằng `npm test`):** luật cờ, mọi màn đều giải được, sao lưu và gộp, mã giọng thu, file PWA, và một lượt chơi thật trong Chrome không giao diện (mở mọi màn, thắng màn 1, chơi đối kháng dọc và ngang, chụp ảnh màn hình).
 
 Vẫn chạy được như cũ trên claude.ai: giọng Claude và đồng bộ tài khoản vẫn hoạt động khi mở ở đó.
 
@@ -59,7 +59,13 @@ Theo `HUONG-DAN-GITHUB-PAGES.md`. Sau đó cài lên Tab S9 Ultra và máy tính
 - Xem lại ván đấu có Rồng Nhỏ nhận xét (đã lưu được nước đi trong chế độ hai máy, mở rộng sang mọi ván), nhãn dán đổi bằng sao.
 - Nên nâng Three.js lên bản mới và chuyển sang ES module ở giai đoạn này, có test bảo vệ.
 
-### Giai đoạn 4: đồng bộ và giám sát (3 đến 4 tuần)
+### Giai đoạn 4a: tài khoản gia đình và đồng bộ (đã làm, 06/12/2026)
+- Supabase project riêng `qbvtlrkdysxphljaiohg`, bảng `family_state` (một dòng mỗi gia đình), RLS: chỉ chủ tài khoản đọc/ghi, khoá ẩn danh bị chặn.
+- Góc cha mẹ: tạo tài khoản, đăng nhập, quên mật khẩu, đăng xuất, xoá dữ liệu trên mây. Bé không có tài khoản.
+- Đồng bộ tự động, offline vẫn chơi, gộp không mất màn, có kiểm tra phiên bản (rev) để hai máy không ghi đè nhau, hồ sơ đã xoá không hiện lại.
+- Còn lại cho 4b: báo cáo tuần gửi email, chơi hai máy qua Supabase Realtime, SMTP riêng, nút xoá hẳn tài khoản (cần Edge Function).
+
+### Giai đoạn 4b: giám sát từ xa (2 đến 3 tuần)
 - Firebase (Auth + Firestore) hoặc Supabase. Dữ liệu đã có sẵn dạng JSON và hàm gộp `ProfileIO.mergeData` dùng lại được cho đồng bộ.
 - Tài khoản phụ huynh, không có tài khoản cho bé; báo cáo tuần; chế độ hai máy thay cho bản đang dựa vào claude.ai.
 - Lúc này mới cần chính sách quyền riêng tư cho dữ liệu trẻ em.

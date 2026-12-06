@@ -21,7 +21,7 @@ function lvLog(p, key) { p.lv = p.lv || {}; return (p.lv[key] = p.lv[key] || { t
 function today() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
 function saveLocal() { try { localStorage.setItem("coNhi", JSON.stringify(DATA)); if (curId) localStorage.setItem("coNhi.cur", curId); } catch (e) {} }
 function save() {
-  DATA.ts = Date.now(); const cp = me(); if (cp) cp.upd = DATA.ts; saveLocal();
+  DATA.ts = Date.now(); const cp = me(); if (cp) cp.upd = DATA.ts; saveLocal(); if (typeof Cloud !== "undefined") Cloud.dirty();
   if (!docRef) return;
   clearTimeout(saveT);
   saveT = setTimeout(() => {
@@ -39,7 +39,7 @@ function adopt(raw) {
     p.done = Object.assign({}, mine ? mine.done : {}, p.done || {});
   }
   for (const p of DATA.profiles) if (!d.profiles.some(x => x.id === p.id) && (p.created || 0) > (d.ts || 0)) d.profiles.push(p);
-  DATA = { profiles: d.profiles, settings: Object.assign({}, DEF, DATA.settings, d.settings || {}), ts: d.ts || 0 };
+  DATA = { profiles: d.profiles, settings: Object.assign({}, DEF, DATA.settings, d.settings || {}), ts: d.ts || 0, deleted: Object.assign({}, DATA.deleted, d.deleted) };
   saveLocal(); refreshText();
   if (on("profiles")) openProfiles(true); else if (on("world")) openWorld(true);
 }

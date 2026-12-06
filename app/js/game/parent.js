@@ -40,7 +40,7 @@ function openParent() {
     row.append(el("strong", "", p.av + " " + p.name + " · ⭐ " + Object.keys(p.done || {}).length + "/" + TOTAL + " · 🏆 " + (p.wins || 0) + "/" + (p.games || 0) + " · ⏱ " + Math.round(s.sec / 60) + " phút (hôm nay " + Math.round(usedToday(p) / 60) + ")"));
     const del = el("button", "plain-btn danger", "Xóa · Delete"); del.type = "button";
     del.onclick = () => {
-      if (del.dataset.sure) { DATA.profiles = DATA.profiles.filter(x => x.id !== p.id); if (curId === p.id) curId = null; save(); blk.remove(); }
+      if (del.dataset.sure) { DATA.profiles = DATA.profiles.filter(x => x.id !== p.id); DATA.deleted = Object.assign({}, DATA.deleted, { [p.id]: Date.now() }); if (curId === p.id) curId = null; save(); blk.remove(); }
       else { del.dataset.sure = "1"; del.textContent = "Bấm lần nữa để xóa · Tap again"; }
     };
     row.append(del); blk.append(row);

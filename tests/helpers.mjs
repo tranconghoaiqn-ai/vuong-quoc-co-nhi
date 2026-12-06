@@ -7,3 +7,4 @@ export const LANDS = require(APP + "js/core/levels.js");
 export const BOTS = globalThis.BOTS;
 export const ProfileIO = require(APP + "js/core/profile-io.js");
 export const VoiceLines = require(APP + "js/core/voice-lines.js");
+export const CloudSync = require(APP + "js/core/cloud-sync.js");
