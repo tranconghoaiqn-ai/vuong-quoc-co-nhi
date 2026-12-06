@@ -1,0 +1,88 @@
+# Vương Quốc Cờ Nhí
+
+Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hướng dẫn. Dạng web app cài được (PWA): chạy trên Galaxy Tab, máy tính Windows, chơi được khi không có mạng.
+
+- Kế hoạch 5 giai đoạn và việc đã làm: [KE-HOACH.md](KE-HOACH.md)
+- Đưa lên mạng và cài lên máy: [HUONG-DAN-GITHUB-PAGES.md](HUONG-DAN-GITHUB-PAGES.md)
+
+## Lệnh
+
+| Lệnh | Việc |
+|---|---|
+| `npm start` | Chạy thử ở http://localhost:8080 |
+| `npm test` | Toàn bộ test (luật cờ, màn chơi, sao lưu, PWA, chơi thử trong Chrome/Edge) |
+| `npm run test:unit` | Chỉ test không cần trình duyệt |
+| `npm run stamp` | Cập nhật danh sách file offline và mã bản build trong `sw.js`. Chạy sau mỗi lần sửa |
+| `npm run lines` | Xuất `app/audio/lines.csv` (câu cần thu) và cập nhật `app/audio/clips.json` (câu đã có file) |
+| `npm run icons` | Vẽ lại biểu tượng (cần Python + Pillow) |
+
+Không có thư viện npm nào cần cài. Thư mục `app/` là toàn bộ trang web, không cần build.
+
+## Cấu trúc
+
+```
+app/
+  index.html              giao diện (các màn hình, hộp thoại)
+  manifest.webmanifest    thông tin để cài app
+  sw.js                   service worker: lưu game để chơi offline
+  css/app.css             giao diện chung
+  css/table.css           chế độ hai bé ngồi đối diện, phòng thu, sao lưu
+  fonts/                  phông Baloo 2 (SIL OFL)
+  icons/                  biểu tượng app
+  audio/                  giọng thu sẵn: vi/, en/, clips.json, lines.csv
+  js/vendor/three.min.js  Three.js r128 (MIT)
+  js/core/                không đụng tới giao diện, test được bằng Node
+    chess.js              luật cờ mọi cỡ bàn, AI
+    levels.js             vùng đất, màn chơi, bạn ở Đấu Trường
+    profile-io.js         xuất, nhập, gộp tiến độ
+    voice-lines.js        cắt câu và mã file giọng thu
+  js/config.js            phiên bản
+  js/game/                từng phần của game, nạp theo thứ tự trong index.html
+    text, storage, helpers, bridge, voice, board3d, screens, play, duo, table,
+    coach, playtime, buttons, parent, backup, studio, pwa, start
+tests/                    test Node (node:test) và tests/e2e (Chrome không giao diện)
+tools/                    serve, stamp, voice-lines, make-icons
+```
+
+Các file trong `js/game/` là script thường (không phải module), dùng chung biến toàn cục theo thứ tự nạp; test `app-files` kiểm tra thứ tự này.
+
+## Giọng thu sẵn
+
+1. `npm run lines` → mở `app/audio/lines.csv` bằng Excel: mỗi dòng là một câu, cột `file` là tên file cần có.
+2. Thu hoặc tạo file, lưu đúng tên vào `app/audio/vi/` hoặc `app/audio/en/` (mp3, m4a, ogg, wav hoặc webm).
+3. `npm run lines` lần nữa (cập nhật `clips.json`), rồi `npm run stamp`.
+
+Khi phát một lời thoại, game cắt thành từng câu: câu có file thì phát file, câu không có (ví dụ câu có tên bé) thì dùng giọng máy. Thứ tự ưu tiên: giọng ba mẹ tự thu trong phòng thu > file trong `audio/` > giọng Claude (khi mở trên claude.ai) > giọng của thiết bị.
+
+## Nhúng vào AI Assistant
+
+Mở game trong iframe với `?embed=1`. Game gửi sự kiện qua `postMessage` dạng `{ source: "conhi", type, data }`:
+
+| type | data |
+|---|---|
+| `ready` | `{ version }` |
+| `level-start` | `{ key, land, level }` |
+| `level-win` | `{ key, moves, done, total }` |
+| `level-fail` | `{ key, lost }` |
+| `duo-start` / `duo-end` | `{ kind, mode, table }` / `{ kind, winner, moves }` |
+| `progress` | danh sách bé: tên, số màn đã qua, thắng/ván, phút chơi hôm nay và tổng |
+
+```html
+<iframe id="conhi" src="https://<tên-github>.github.io/vuong-quoc-co-nhi/?embed=1" allow="autoplay; microphone; screen-wake-lock; fullscreen" style="border:0;width:100%;height:100%"></iframe>
+<script>
+  const game = document.getElementById("conhi");
+  addEventListener("message", e => {
+    if (e.source !== game.contentWindow || !e.data || e.data.source !== "conhi") return;
+    if (e.data.type === "ready") game.contentWindow.postMessage({ target: "conhi", cmd: "progress" }, "*");
+    if (e.data.type === "progress") console.log("Tiến độ:", e.data.data);
+    if (e.data.type === "level-win") console.log("Bé vừa qua màn", e.data.data.key);
+  });
+</script>
+```
+
+Khi không ở trong iframe, cùng các sự kiện đó được phát trên `window` dưới tên `conhi:<type>` (CustomEvent).
+
+## Giấy phép bên thứ ba
+
+- Three.js r128, MIT License, Copyright 2010-2021 Three.js Authors.
+- Baloo 2, SIL Open Font License 1.1, Copyright The Baloo Project Authors.

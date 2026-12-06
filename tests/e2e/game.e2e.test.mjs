@@ -1,0 +1,186 @@
+// Plays the real game in headless Chrome or Edge: loads every level, wins the first one, checks the backup,
+// the offline cache and the face-to-face layout. Screenshots go to tests/e2e/out/ for a look by eye.
+// Skipped when no browser is found (set CHROME_PATH to point at one).
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { launch, findBrowser } from "./cdp.mjs";
+import { serve } from "../../tools/serve.mjs";
+
+const OUT = fileURLToPath(new URL("./out/", import.meta.url));
+const skip = !findBrowser() && "no Chrome/Edge found";
+let srv, br, page, url;
+const errors = [];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function until(expr, ms = 8000) {
+  const t = Date.now();
+  while (Date.now() - t < ms) { if (await page.eval(expr)) return true; await sleep(100); }
+  throw new Error("timed out waiting for: " + expr);
+}
+async function snap(name) { mkdirSync(OUT, { recursive: true }); writeFileSync(OUT + name + ".png", await page.shot()); }
+
+before(async () => {
+  if (skip) return;
+  srv = await serve(0); url = "http://localhost:" + srv.address().port + "/";
+  br = await launch(); page = br.page;
+  page.on(m => {
+    if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception ? m.params.exceptionDetails.exception.description : m.params.exceptionDetails.text);
+    if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errors.push(m.params.args.map(a => a.value || a.description).join(" "));
+  });
+  await page.size(1280, 800);
+  await page.goto(url);
+  await until("typeof V !== 'undefined' && document.readyState === 'complete'");
+});
+after(async () => { if (br) await br.close(); if (srv) srv.close(); });
+
+test("home screen loads without script errors and the 3D board starts", { skip }, async () => {
+  assert.equal(await page.eval("V.ok"), true, "WebGL board did not start");
+  assert.equal(await page.eval("on('home')"), true);
+  assert.deepEqual(errors, []);
+  await snap("home");
+});
+
+test("a parent can add a child profile and reach the map", { skip }, async () => {
+  await page.eval(`$("playBtn").click(); 1`);
+  await until("on('profiles')");
+  await page.eval(`document.querySelector(".who-card.add").click(); $("nameInput").value = "Bin"; $("addForm").requestSubmit(); 1`);
+  await until("on('world')");
+  assert.equal(await page.eval("me().name"), "Bin");
+  assert.equal(await page.eval("document.querySelectorAll('#lands .land-card').length"), 8);
+});
+
+test("every level and every arena friend opens without errors", { skip }, async () => {
+  const n = await page.eval(`(() => { let n = 0; LANDS.forEach((L, li) => L.levels.forEach((_, i) => { startLevel(li, i, false, true); n++; })); BOTS.forEach((_, i) => { startLevel("a", i, false, true); n++; }); return n; })()`);
+  assert.ok(n > 40, "expected more than 40 levels, got " + n);
+  assert.deepEqual(errors, []);
+});
+
+test("level 1 of Pawn Village can be won by tapping and saves the star", { skip }, async () => {
+  const seen = page.eval(`new Promise(r => window.addEventListener("conhi:level-win", e => r(e.detail.key), { once: true }))`);
+  await page.eval(`startLevel(0, 0, true, true); 1`);
+  await until("G && !G.busy && G.s.cols === 3");
+  await page.eval("tap(10); tap(7); 1");
+  await until("G && !G.busy && G.s.sq[7]");
+  await page.eval("tap(7); tap(4); 1");
+  await until("G && G.over");
+  assert.equal(await seen, "0-0");
+  assert.equal(await page.eval(`!!me().done["0-0"]`), true);
+  assert.equal(await page.eval(`JSON.parse(localStorage.getItem("coNhi")).profiles[0].done["0-0"]`), true);
+});
+
+test("the progress file round-trips and merges without losing stars", { skip }, async () => {
+  const r = await page.eval(`(() => {
+    const file = JSON.stringify(ProfileIO.makeExport(DATA, APP.version));
+    const back = ProfileIO.parseImport(file);
+    const other = { profiles: [{ id: "x1", name: "Na", av: "🐼", done: { "1-0": true } }], settings: {}, ts: 1 };
+    const merged = ProfileIO.mergeData(back.data, other);
+    return { ok: back.ok, n: merged.profiles.length, star: !!merged.profiles[0].done["0-0"] };
+  })()`);
+  assert.deepEqual(r, { ok: true, n: 2, star: true });
+});
+
+test("parent corner shows backup, install help and the praise recording studio", { skip }, async () => {
+  await page.eval(`openParent(); 1`);
+  await until(`$("parent").classList.contains("on")`);
+  const r = await page.eval(`({ install: $("installNote").textContent.length > 10, version: $("appVersion").textContent, sync: $("syncNote").textContent })`);
+  assert.ok(r.install); assert.match(r.version, /1\.0\.0/); assert.match(r.sync, /Sao lưu/);
+  await page.eval(`$("exportBtn").click(); 1`);
+  assert.match(await page.eval(`$("backupNote").textContent`), /co-nhi-tien-do-/);
+  await snap("parent-corner");
+  await page.eval(`$("openStudio").click(); 1`);
+  await until(`$("studio").classList.contains("on")`);
+  assert.ok(await page.eval(`document.querySelectorAll(".studio-row").length`) >= 10);
+  await snap("studio");
+  await page.eval(`$("closeStudio").click(); $("closeParent").click(); 1`);
+  assert.deepEqual(errors, []);
+});
+
+test("a recorded clip plays for its sentence, the device voice for the rest", { skip }, async () => {
+  const r = await page.eval(`(async () => {
+    const id = VoiceLines.lineId("vi", "Giỏi quá!");
+    /* 0.3 s of silence as a WAV file */
+    const n = 4800, b = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); b.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+    b.setUint32(24, 16000, true); b.setUint32(28, 32000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, "data"); b.setUint32(40, n * 2, true);
+    CLIPS.pack[id] = URL.createObjectURL(new Blob([b.buffer], { type: "audio/wav" }));
+    S().lang = "vi"; S().voice = true; S().clips = true;
+    let played = null; const P = Audio.prototype.play; Audio.prototype.play = function () { played = this.src; return P.call(this); };
+    say({ vi: "Giỏi quá! Bé ơi.", en: "Great job!" });
+    await new Promise(r => setTimeout(r, 200));
+    Audio.prototype.play = P; delete CLIPS.pack[id]; hush();
+    return { played: played === CLIPS.pack[id] || (played || "").startsWith("blob:") };
+  })()`);
+  assert.equal(r.played, true);
+  assert.deepEqual(errors, []);
+});
+
+test("face to face, portrait: panels at both ends, purple turned 180°, board turns after a move", { skip }, async () => {
+  await page.size(800, 1280, true);
+  await page.eval(`S().duoSeat = "face"; S().duoSpin = true; openDuo(); 1`);
+  await sleep(300); await snap("duo-menu");
+  await page.eval(`startPvp("pawns", "local", "both", null); 1`);
+  await until("on('game') && $('game').classList.contains('table')");
+  await sleep(1200);
+  const st = await page.eval(`(() => {
+    const t = id => getComputedStyle(document.querySelector(id + " .tp-inner")).transform;
+    const rb = $("tpB").getBoundingClientRect(), rw = $("tpW").getBoundingClientRect();
+    return { land: $("game").classList.contains("land"), b: t("#tpB"), w: t("#tpW"), bTop: rb.top, wBottom: Math.round(rw.bottom), active: $("tpW").classList.contains("active") };
+  })()`);
+  assert.equal(st.land, false);
+  assert.equal(st.bTop, 0);
+  assert.equal(st.wBottom, 1280);
+  assert.match(st.b, /^matrix\(-1, [^,]+, [^,]+, -1/);
+  assert.equal(st.active, true);
+  await snap("duo-portrait-white");
+  // white pawn a1-file moves one step: pawns board is 4 columns x 5 rows, white pawns on row 4
+  await page.eval("tap(16); tap(12); 1");
+  await until("G.pvp.turn === 'b' && !G.busy", 5000);
+  assert.equal(await page.eval(`$("tpB").classList.contains("active")`), true);
+  await snap("duo-portrait-purple");
+  assert.deepEqual(errors, []);
+});
+
+test("face to face, landscape: panels on the short ends, turned 90° and -90°", { skip }, async () => {
+  await page.size(1480, 924, true);
+  await sleep(600);
+  const st = await page.eval(`(() => {
+    const t = id => getComputedStyle(document.querySelector(id + " .tp-inner")).transform;
+    return { land: $("game").classList.contains("land"), b: t("#tpB"), w: t("#tpW"), wLeft: $("tpW").getBoundingClientRect().left, bRight: Math.round($("tpB").getBoundingClientRect().right) };
+  })()`);
+  assert.equal(st.land, true);
+  assert.equal(st.wLeft, 0);
+  assert.equal(st.bRight, 1480);
+  assert.match(st.w, /^matrix\([^,]+, 1, -1,/);
+  assert.match(st.b, /^matrix\([^,]+, -1, 1,/);
+  await snap("duo-landscape-purple");
+  await page.eval("tap(1); tap(5); 1");
+  await until("G.pvp.turn === 'w' && !G.busy", 5000);
+  await snap("duo-landscape-white");
+  await page.eval(`pvpEnd(TD.wWin, "w"); 1`);
+  await sleep(300);
+  assert.equal(await page.eval(`$("tpW").classList.contains("won") && $("tpB").classList.contains("over") && !$("win").classList.contains("on")`), true);
+  await snap("duo-landscape-end");
+  assert.deepEqual(errors, []);
+});
+
+test("side by side keeps the classic layout", { skip }, async () => {
+  await page.size(1280, 800);
+  await page.eval(`S().duoSeat = "side"; startPvp("mini", "local", "both", null); 1`);
+  await until("on('game')");
+  assert.equal(await page.eval(`$("game").classList.contains("table")`), false);
+  assert.equal(await page.eval(`getComputedStyle($("side")).display !== "none"`), true);
+});
+
+test("the service worker caches every file for offline play", { skip }, async () => {
+  const r = await page.eval(`(async () => {
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 15000))]);
+    if (!reg) return { reg: false };
+    for (let k = 0; k < 100; k++) { const keys = await caches.keys(); if (keys.some(x => x.startsWith("conhi-shell-"))) break; await new Promise(r => setTimeout(r, 150)); }
+    const key = (await caches.keys()).find(k => k.startsWith("conhi-shell-"));
+    const c = await caches.open(key), have = (await c.keys()).length;
+    return { reg: true, key, have };
+  })()`);
+  assert.equal(r.reg, true, "service worker did not register");
+  assert.ok(r.have >= 30, "only " + r.have + " files cached");
+});

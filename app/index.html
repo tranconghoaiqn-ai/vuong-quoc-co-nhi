@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vương Quốc Cờ Nhí</title>
+<meta name="description" content="Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hướng dẫn.">
+<meta name="theme-color" content="#7fd0ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cờ Nhí">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+
+<div id="soundSlot"></div>
+<button class="block icon-btn" id="gear" aria-label="Góc cha mẹ / Parent corner">⚙️</button>
+<button class="block" id="whoBtn" style="display:none" aria-label="Đổi người chơi / Switch player"></button>
+
+<section class="screen on" id="home">
+  <div class="dragon" aria-hidden="true">🐉</div>
+  <h1 id="homeTitle">Vương Quốc Cờ Nhí</h1>
+  <button class="big-btn" id="playBtn" aria-label="Chơi / Play">▶</button>
+  <p id="voiceNote"></p>
+  <button class="plain-btn primary" id="updateBtn" type="button" hidden>🔄 Có bản mới, chạm để cập nhật · Update available</button>
+</section>
+
+<section class="screen" id="profiles">
+  <h2 id="profTitle">Hôm nay ai chơi nào?</h2>
+  <div id="profList"></div>
+</section>
+
+<section class="screen" id="world">
+  <h2 id="worldTitle">Vương Quốc Cờ Nhí</h2>
+  <div id="coachRow"><button class="big-btn" id="coachBtn" aria-label="Rồng Nhỏ gợi ý / Dragon suggests">▶</button><span id="goal" aria-label="Mục tiêu hôm nay / Today&apos;s goal"></span></div>
+  <div id="lands"></div>
+  <div id="worldTalk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
+</section>
+
+<section class="screen" id="land">
+  <button class="block icon-btn back" id="landBack" aria-label="Về bản đồ / Back to map">🗺️</button>
+  <h2 id="landTitle"></h2>
+  <div id="houses"></div>
+</section>
+
+<section class="screen" id="arena">
+  <button class="block icon-btn back" id="arenaBack" aria-label="Về bản đồ / Back to map">🗺️</button>
+  <h2 id="arenaTitle">Đấu Trường Bạn Bè</h2>
+  <div id="bots"></div>
+</section>
+
+<section class="screen" id="duo">
+  <button class="block icon-btn back" id="duoBack" aria-label="Về bản đồ / Back to map">🗺️</button>
+  <h2 id="duoTitle">Hai Bạn Cùng Chơi</h2>
+  <div id="duoKinds">
+    <button class="house" data-kind="pawns" aria-label="Đấu Tốt / Pawn game">♟︎</button>
+    <button class="house" data-kind="mini" aria-label="Bàn nhỏ 5x5 / Small board">5×5</button>
+    <button class="house" data-kind="full" aria-label="Bàn đầy đủ 8x8 / Full board">8×8</button>
+  </div>
+  <div id="duoSeat" role="radiogroup" aria-label="Cách ngồi / Seating">
+    <button class="seat-btn" data-seat="face" type="button"><span class="ic">🔃</span><span class="nm" id="seatFaceT"></span></button>
+    <button class="seat-btn" data-seat="side" type="button"><span class="ic">👫</span><span class="nm" id="seatSideT"></span></button>
+    <label id="spinRow"><input type="checkbox" id="opt-spin"> <span id="spinT"></span></label>
+  </div>
+  <div id="duoModes">
+    <button class="land-card wide" id="duoLocal" style="--c:#19a999"><span class="ic">👫</span><span class="nm" id="duoLocalT"></span></button>
+    <button class="land-card wide" id="duoNet" style="--c:#3b82e0"><span class="ic">📡</span><span class="nm" id="duoNetT"></span></button>
+    <p id="duoNote"></p>
+  </div>
+</section>
+
+<section class="screen" id="game">
+  <canvas id="board3d"></canvas>
+  <div id="side">
+    <div class="row">
+      <button class="block icon-btn" id="toLand" aria-label="Về làng / Back to levels">🏠</button>
+      <button class="block icon-btn" id="retry" aria-label="Chơi lại / Try again">🔄</button>
+      <button class="block icon-btn" id="hintBtn" aria-label="Gợi ý / Hint">💡</button>
+      <button class="block icon-btn" id="dragonBtn" aria-label="Nghe lại / Hear again">🔊</button>
+    </div>
+    <div id="foe" style="display:none"><span id="foeAv"></span><span id="foeMood"></span><span id="foeName"></span></div>
+    <div class="bubble" aria-live="polite"></div>
+  </div>
+  <div id="stage"><div id="wordChip" aria-hidden="true"></div></div>
+  <div id="tablePanels">
+    <div class="tp" id="tpB" data-side="b"><div class="tp-inner">
+      <div class="tp-head"><span class="tp-dot">🟣</span><span class="tp-name"></span><span class="tp-turn"></span></div>
+      <div class="tp-mid"><div class="bubble tp-bubble"></div><div class="tp-side"><div class="tp-chip" aria-hidden="true"></div><div class="tp-caps" aria-label="Quân đã bắt / Captured"></div></div></div>
+      <div class="tp-result"></div>
+      <div class="tp-btns">
+        <button class="block icon-btn" data-act="home" type="button" aria-label="Về / Back">🏠</button>
+        <button class="block icon-btn" data-act="retry" type="button" aria-label="Ván mới / New game">🔄</button>
+        <button class="block icon-btn" data-act="hint" type="button" aria-label="Gợi ý / Hint">💡</button>
+        <button class="block icon-btn" data-act="hear" type="button" aria-label="Nghe lại / Hear again">🔊</button>
+      </div>
+    </div></div>
+    <div class="tp" id="tpW" data-side="w"><div class="tp-inner">
+      <div class="tp-head"><span class="tp-dot">⚪</span><span class="tp-name"></span><span class="tp-turn"></span></div>
+      <div class="tp-mid"><div class="bubble tp-bubble"></div><div class="tp-side"><div class="tp-chip" aria-hidden="true"></div><div class="tp-caps" aria-label="Quân đã bắt / Captured"></div></div></div>
+      <div class="tp-result"></div>
+      <div class="tp-btns">
+        <button class="block icon-btn" data-act="home" type="button" aria-label="Về / Back">🏠</button>
+        <button class="block icon-btn" data-act="retry" type="button" aria-label="Ván mới / New game">🔄</button>
+        <button class="block icon-btn" data-act="hint" type="button" aria-label="Gợi ý / Hint">💡</button>
+        <button class="block icon-btn" data-act="hear" type="button" aria-label="Nghe lại / Hear again">🔊</button>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<div class="overlay" id="win">
+  <div id="winCard">
+    <div class="stars">⭐</div>
+    <div class="row">
+      <button class="block icon-btn" id="winMap" aria-label="Về làng / Back to levels">🏠</button>
+      <button class="big-btn" id="winNext" aria-label="Màn tiếp / Next level">▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="lock">
+  <div id="lockCard"><div id="lockIcon">🌙</div><div class="bubble" aria-live="polite"></div></div>
+</div>
+
+<div class="overlay" id="addProfile" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <form class="card" id="addForm">
+    <h2 id="addTitle">Hồ sơ của bé</h2>
+    <label for="nameInput" id="nameLabel">Tên của bé</label>
+    <input type="text" id="nameInput" maxlength="20" autocomplete="off">
+    <p id="nameErr"></p>
+    <div id="avPick"></div>
+    <div class="row">
+      <button class="plain-btn" id="cancelProfile" type="button">Hủy</button>
+      <button class="plain-btn primary" id="saveProfile" type="submit">Lưu hồ sơ</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="card" id="gateCard">
+    <p id="gateT" style="opacity:1;font-size:18px;text-align:center">Dành cho cha mẹ: hãy giải phép tính. · For parents: solve this.</p>
+    <div id="gateQ"></div>
+    <div id="gateIn" aria-live="polite"></div>
+    <div id="gatePad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="del" aria-label="Xóa / Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="go" aria-label="Xong / OK">✓</button>
+    </div>
+    <button class="plain-btn" data-k="x" id="gateClose" type="button">Đóng · Close</button>
+  </div>
+</div>
+
+<div class="overlay" id="parent" role="dialog" aria-modal="true" aria-labelledby="parentTitle">
+  <div class="card">
+    <h2 id="parentTitle">Dành cho cha mẹ · For parents</h2>
+    <button class="plain-btn primary" id="moreTime" type="button" style="display:none">Cho bé chơi thêm 10 phút · Allow 10 more minutes</button>
+    <fieldset>
+      <legend>Ngôn ngữ · Language</legend>
+      <label><input type="radio" name="lang" id="lang-vi" value="vi"> Tiếng Việt</label>
+      <label><input type="radio" name="lang" id="lang-en" value="en"> English</label>
+      <label><input type="radio" name="lang" id="lang-both" value="both"> Song ngữ: Việt rồi Anh · Both</label>
+      <label><input type="checkbox" id="opt-words"> Dạy từ tiếng Anh khi chơi bằng tiếng Việt (tên quân cờ, trò chơi gọi tên) · Teach English words while playing in Vietnamese</label>
+    </fieldset>
+    <fieldset>
+      <legend>Âm thanh · Sound</legend>
+      <label><input type="checkbox" id="opt-voice"> Giọng đọc của Rồng Nhỏ · Dragon's voice</label>
+      <label><input type="checkbox" id="opt-claude"> Dùng giọng Claude khi có · Use Claude's voice when available</label>
+      <label><input type="checkbox" id="opt-clips"> Dùng giọng thu sẵn khi có · Use recorded voice when available</label>
+      <label><input type="checkbox" id="opt-sound"> Hiệu ứng âm thanh · Sound effects</label>
+      <p id="voiceState"></p>
+      <div class="row"><button class="plain-btn" id="testVoice" type="button">🔊 Nghe thử · Test voice</button><button class="plain-btn" id="openStudio" type="button">🎙️ Tự thu giọng câu khen · Record praise</button></div>
+    </fieldset>
+    <fieldset>
+      <legend>Thời gian chơi · Play time</legend>
+      <label for="opt-limit">Giới hạn mỗi ngày · Daily limit
+        <select id="opt-limit"><option value="0">Không giới hạn · None</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option><option value="30">30 phút</option><option value="45">45 phút</option><option value="60">60 phút</option></select></label>
+      <label><input type="checkbox" id="opt-bedOn"> Khóa giờ đi ngủ từ · Bedtime lock from <input type="time" id="opt-bed" aria-label="Giờ đi ngủ / Bedtime"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Hồ sơ và báo cáo · Profiles and report</legend>
+      <div id="profAdmin"></div>
+      <p>⭐ màn đã qua · 🏆 ván thắng/ván đấu · ⏱ tổng thời gian chơi. Bốn chỉ số là ước lượng từ cách bé chơi trong trò chơi này, không phải đánh giá chuyên môn.</p>
+      <p id="syncNote"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Sao lưu · Backup</legend>
+      <p>Xuất file tiến độ để cất giữ hoặc chuyển sang máy khác. Khi nhập, hồ sơ trong file được gộp với hồ sơ đang có, không mất màn nào đã qua. · Export a progress file to keep or move to another device. Importing merges it with the profiles here.</p>
+      <div class="row"><button class="plain-btn primary" id="exportBtn" type="button">💾 Xuất file · Export</button><button class="plain-btn" id="importBtn" type="button">📂 Nhập file · Import</button></div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <p id="backupNote" aria-live="polite"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Ứng dụng · App</legend>
+      <button class="plain-btn primary" id="installBtn" type="button" hidden>📲 Cài đặt ứng dụng · Install app</button>
+      <p id="installNote"></p>
+      <p id="appVersion"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Màn chơi · Levels</legend>
+      <label><input type="checkbox" id="opt-unlock"> Mở tất cả các vùng đất và màn chơi · Unlock everything</label>
+    </fieldset>
+    <div class="row"><span></span><button class="plain-btn primary" id="closeParent" type="button">Xong · Done</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="studio" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+  <div class="card">
+    <h2 id="studioTitle">🎙️ Thu giọng câu khen · Record praise</h2>
+    <p>Chạm 🔴 để thu, chạm ⏹ để dừng. Bé sẽ nghe giọng của bạn thay cho giọng máy ở đúng câu đó. Giọng thu chỉ lưu trên máy này. · Tap 🔴 to record, ⏹ to stop. Recordings stay on this device.</p>
+    <p id="studioNote" aria-live="polite"></p>
+    <div id="studioList"></div>
+    <div class="row"><span></span><button class="plain-btn primary" id="closeStudio" type="button">Xong · Done</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="no3d" role="alertdialog" aria-labelledby="no3dText">
+  <div class="card">
+    <p id="no3dText" style="font-size:20px;opacity:1">Thiết bị này chưa bật được đồ họa 3D (WebGL) nên bàn cờ không hiện được. Hãy thử mở bằng Chrome mới nhất. · This device could not start 3D graphics (WebGL). Try the latest Chrome.</p>
+    <div class="row"><span></span><button class="plain-btn primary" id="close3d" type="button">Đóng · Close</button></div>
+  </div>
+</div>
+
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/core/chess.js"></script>
+<script src="js/core/levels.js"></script>
+<script src="js/core/profile-io.js"></script>
+<script src="js/core/voice-lines.js"></script>
+<script src="js/config.js"></script>
+<script src="js/game/text.js"></script>
+<script src="js/game/storage.js"></script>
+<script src="js/game/helpers.js"></script>
+<script src="js/game/bridge.js"></script>
+<script src="js/game/voice.js"></script>
+<script src="js/game/board3d.js"></script>
+<script src="js/game/screens.js"></script>
+<script src="js/game/play.js"></script>
+<script src="js/game/duo.js"></script>
+<script src="js/game/table.js"></script>
+<script src="js/game/coach.js"></script>
+<script src="js/game/playtime.js"></script>
+<script src="js/game/buttons.js"></script>
+<script src="js/game/parent.js"></script>
+<script src="js/game/backup.js"></script>
+<script src="js/game/studio.js"></script>
+<script src="js/game/pwa.js"></script>
+<script src="js/game/start.js"></script>
+</body>
+</html>

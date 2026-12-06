@@ -1,0 +1,669 @@
+﻿id,lang,text,file,recorded,source
+vi-52cf56e1,vi,"Vương Quốc Cờ Nhí",audio/vi/vi-52cf56e1.mp3,,title
+en-c488b841,en,"Tiny Chess Kingdom",audio/en/en-c488b841.mp3,,title
+vi-fa24978c,vi,"Hôm nay ai chơi nào?",audio/vi/vi-fa24978c.mp3,,who
+en-d1d05406,en,"Who is playing today?",audio/en/en-d1d05406.mp3,,who
+vi-edca56f7,vi,"Chọn một ngôi nhà để chơi nhé!",audio/vi/vi-edca56f7.mp3,,pick
+en-419409fc,en,"Pick a house to play!",audio/en/en-419409fc.mp3,,pick
+vi-11fc1291,vi,"Đấu Trường Bạn Bè",audio/vi/vi-11fc1291.mp3,,arena
+en-a2fdfb68,en,"Friends Arena",audio/en/en-a2fdfb68.mp3,,arena
+vi-9cbfcf68,vi,"Bạn muốn đấu với bạn nào?",audio/vi/vi-9cbfcf68.mp3,,arenaPick
+en-1b5cb74d,en,"Which friend do you want to play?",audio/en/en-1b5cb74d.mp3,,arenaPick
+vi-ae33a324,vi,"Giỏi quá!",audio/vi/vi-ae33a324.mp3,,praise
+en-60fcc653,en,"Great job!",audio/en/en-60fcc653.mp3,,praise
+vi-562fddd1,vi,"Hay lắm!",audio/vi/vi-562fddd1.mp3,,praise
+en-c345f829,en,"Well done!",audio/en/en-c345f829.mp3,,praise
+vi-207ea780,vi,"Một ngôi sao rồi!",audio/vi/vi-207ea780.mp3,,praise
+en-1002d8f3,en,"You got a star!",audio/en/en-1002d8f3.mp3,,praise
+vi-9e33f7b1,vi,"Bắt được rồi!",audio/vi/vi-9e33f7b1.mp3,,captured
+en-47bfaa08,en,"Got it!",audio/en/en-47bfaa08.mp3,,captured
+vi-058cc9cc,vi,"Nước đi hay quá!",audio/vi/vi-058cc9cc.mp3,,captured
+en-5d72f013,en,"What a move!",audio/en/en-5d72f013.mp3,,captured
+vi-26de4bff,vi,"Bạn Tốt đã về đích và biến thành Hoàng Hậu!",audio/vi/vi-26de4bff.mp3,,promo
+en-3e9c1c04,en,"Pawn reached the end and became a Queen!",audio/en/en-3e9c1c04.mp3,,promo
+vi-ddf2aa4a,vi,"Bạn làm được rồi!",audio/vi/vi-ddf2aa4a.mp3,,win
+vi-c95cbba4,vi,"Tuyệt vời!",audio/vi/vi-c95cbba4.mp3,,win
+en-b444a968,en,"You did it!",audio/en/en-b444a968.mp3,,win
+en-352176a3,en,"Wonderful!",audio/en/en-352176a3.mp3,,win
+vi-3ff189b8,vi,"Xuất sắc!",audio/vi/vi-3ff189b8.mp3,,win
+vi-fe17ef5d,vi,"Bạn giỏi quá!",audio/vi/vi-fe17ef5d.mp3,,win
+en-9b8e95ab,en,"Excellent!",audio/en/en-9b8e95ab.mp3,,win
+en-56075a13,en,"You are so good!",audio/en/en-56075a13.mp3,,win
+vi-f66a7374,vi,"Chiếu hết!",audio/vi/vi-f66a7374.mp3,,mateWin
+vi-7f2100e4,vi,"Bạn thắng rồi!",audio/vi/vi-7f2100e4.mp3,,mateWin
+en-cc4a4eba,en,"Checkmate!",audio/en/en-cc4a4eba.mp3,,mateWin
+en-7e47d49a,en,"You win!",audio/en/en-7e47d49a.mp3,,mateWin
+vi-45dbd30a,vi,"Bạn đã đi hết vùng đất này rồi!",audio/vi/vi-45dbd30a.mp3,,landDone
+vi-6000357d,vi,"Rồng Nhỏ rất tự hào về bạn!",audio/vi/vi-6000357d.mp3,,landDone
+en-b1a41db3,en,"You finished this land!",audio/en/en-b1a41db3.mp3,,landDone
+en-b81d9d58,en,"Little Dragon is so proud of you!",audio/en/en-b81d9d58.mp3,,landDone
+vi-a0df6c7d,vi,"Bạn này chưa đi được.",audio/vi/vi-a0df6c7d.mp3,,blocked
+vi-f2cb4aef,vi,"Thử bạn khác nhé!",audio/vi/vi-f2cb4aef.mp3,,blocked
+en-875ad1e0,en,"This one cannot move now.",audio/en/en-875ad1e0.mp3,,blocked
+en-1435a137,en,"Try another one!",audio/en/en-1435a137.mp3,,blocked
+vi-a17ff517,vi,"Không đi tới đó được.",audio/vi/vi-a17ff517.mp3,,cantGo
+vi-ecf658a3,vi,"Chạm vào ô sáng nhé!",audio/vi/vi-ecf658a3.mp3,,cantGo
+en-3b96e754,en,"It can't go there.",audio/en/en-3b96e754.mp3,,cantGo
+en-c574c9ed,en,"Tap a glowing square!",audio/en/en-c574c9ed.mp3,,cantGo
+vi-e5a6c2a2,vi,"Chạm vào một quân trắng của mình trước nhé!",audio/vi/vi-e5a6c2a2.mp3,,tapPiece
+en-ae4b1466,en,"Tap one of your white pieces first!",audio/en/en-ae4b1466.mp3,,tapPiece
+vi-fd4c038a,vi,"Các bạn đang sáng lên đều đi được.",audio/vi/vi-fd4c038a.mp3,,hint1
+vi-16fc9261,vi,"Chọn một bạn nhé!",audio/vi/vi-16fc9261.mp3,,hint1
+en-ec01f4bb,en,"The glowing friends can all move.",audio/en/en-ec01f4bb.mp3,,hint1
+en-b5fc5726,en,"Pick one!",audio/en/en-b5fc5726.mp3,,hint1
+vi-c885659b,vi,"Ôi, hết đường đi rồi.",audio/vi/vi-c885659b.mp3,,stuck
+vi-33f3a636,vi,"Mình thử lại nhé!",audio/vi/vi-33f3a636.mp3,,stuck
+en-e37baf0d,en,"Oh, no more moves.",audio/en/en-e37baf0d.mp3,,stuck
+en-56c41ba7,en,"Let's try again!",audio/en/en-56c41ba7.mp3,,stuck
+vi-fba68840,vi,"Đội tím thắng lần này.",audio/vi/vi-fba68840.mp3,,raceLost
+vi-243c1009,vi,"Không sao, mình chơi lại nhé!",audio/vi/vi-243c1009.mp3,,raceLost
+en-8ed01123,en,"The purple team won this time.",audio/en/en-8ed01123.mp3,,raceLost
+en-2a09ed3f,en,"That's okay, let's play again!",audio/en/en-2a09ed3f.mp3,,raceLost
+vi-058ed312,vi,"Vua của mình bị chiếu hết rồi.",audio/vi/vi-058ed312.mp3,,mated
+en-f86a7e9d,en,"Our King was checkmated.",audio/en/en-f86a7e9d.mp3,,mated
+vi-e81691bf,vi,"Ván này hòa, không ai thắng cả.",audio/vi/vi-e81691bf.mp3,,draw
+en-b27e0aeb,en,"This game is a draw, nobody wins.",audio/en/en-b27e0aeb.mp3,,draw
+vi-414e11d1,vi,"Vua của mình đang bị chiếu!",audio/vi/vi-414e11d1.mp3,,check
+vi-d8d6e0aa,vi,"Hãy cứu Vua nào.",audio/vi/vi-d8d6e0aa.mp3,,check
+en-a70f2ae3,en,"Our King is in check!",audio/en/en-a70f2ae3.mp3,,check
+en-7299a25f,en,"Save the King.",audio/en/en-7299a25f.mp3,,check
+vi-a32a909d,vi,"Chiếu!",audio/vi/vi-a32a909d.mp3,,gaveCheck
+en-a6d749f9,en,"Check!",audio/en/en-a6d749f9.mp3,,gaveCheck
+vi-93048bb6,vi,"Đúng rồi!",audio/vi/vi-93048bb6.mp3,,right
+en-c0fa90be,en,"That's right!",audio/en/en-c0fa90be.mp3,,right
+vi-493a9e03,vi,"Chính xác!",audio/vi/vi-493a9e03.mp3,,right
+en-2c293ad3,en,"Correct!",audio/en/en-2c293ad3.mp3,,right
+vi-452b7540,vi,"Trời tối rồi, các bạn quân cờ đi ngủ đây.",audio/vi/vi-452b7540.mp3,,night
+vi-9ae20bae,vi,"Chúc bạn ngủ ngon, mai mình chơi tiếp nhé!",audio/vi/vi-9ae20bae.mp3,,night
+en-7a1a6273,en,"It is night time, and the chess friends are going to sleep.",audio/en/en-7a1a6273.mp3,,night
+en-ab2cb358,en,"Good night, let's play again tomorrow!",audio/en/en-ab2cb358.mp3,,night
+vi-484bccfb,vi,"Hôm nay mình chơi đủ rồi.",audio/vi/vi-484bccfb.mp3,,enough
+vi-b74b7eda,vi,"Cho mắt nghỉ ngơi nhé, hẹn gặp lại bạn ngày mai!",audio/vi/vi-b74b7eda.mp3,,enough
+en-fb8c241f,en,"We have played enough for today.",audio/en/en-fb8c241f.mp3,,enough
+en-722c4adb,en,"Let's rest our eyes, see you tomorrow!",audio/en/en-722c4adb.mp3,,enough
+vi-02dba637,vi,"Ôi, nước đi của bạn hay quá!",audio/vi/vi-02dba637.mp3,,botWow
+en-302d5785,en,"Wow, what a great move!",audio/en/en-302d5785.mp3,,botWow
+vi-07057658,vi,"Bạn bắt được mình rồi, giỏi thật!",audio/vi/vi-07057658.mp3,,botWow
+en-6af79cfd,en,"You caught me, well played!",audio/en/en-6af79cfd.mp3,,botWow
+vi-a1b2bb26,vi,"Bạn giỏi quá, mình thua rồi!",audio/vi/vi-a1b2bb26.mp3,,botLost
+vi-40a10575,vi,"Chúc mừng bạn!",audio/vi/vi-40a10575.mp3,,botLost
+en-3e30cce6,en,"You are so good, I lost!",audio/en/en-3e30cce6.mp3,,botLost
+en-1472d114,en,"Congratulations!",audio/en/en-1472d114.mp3,,botLost
+vi-3669c733,vi,"Ván này mình may mắn thôi.",audio/vi/vi-3669c733.mp3,,botWon
+vi-13779bb9,vi,"Ván sau bạn sẽ thắng mình!",audio/vi/vi-13779bb9.mp3,,botWon
+en-164c21ff,en,"I was just lucky this time.",audio/en/en-164c21ff.mp3,,botWon
+en-6689c2f3,en,"You will beat me next game!",audio/en/en-6689c2f3.mp3,,botWon
+vi-8228f367,vi,"Hai Bạn Cùng Chơi",audio/vi/vi-8228f367.mp3,,title
+en-30a28912,en,"Two Players",audio/en/en-30a28912.mp3,,title
+vi-ad885615,vi,"Hai bạn cùng chơi nhé!",audio/vi/vi-ad885615.mp3,,pick
+vi-b8fd8a11,vi,"Nhờ ba mẹ chọn bàn cờ giúp nào.",audio/vi/vi-b8fd8a11.mp3,,pick
+en-ea12e4dc,en,"Let's play together!",audio/en/en-ea12e4dc.mp3,,pick
+en-777ee529,en,"Ask a parent to choose the board.",audio/en/en-777ee529.mp3,,pick
+vi-53528e52,vi,"Hai bạn cùng chơi!",audio/vi/vi-53528e52.mp3,,start
+vi-472c7792,vi,"Bạn quân trắng đi trước, rồi tới bạn quân tím.",audio/vi/vi-472c7792.mp3,,start
+en-469170a9,en,"Two players!",audio/en/en-469170a9.mp3,,start
+en-253c479e,en,"White goes first, then purple.",audio/en/en-253c479e.mp3,,start
+vi-cd2fd172,vi,"Chờ bạn kia đi đã nhé!",audio/vi/vi-cd2fd172.mp3,,wait
+en-d730fe6a,en,"Wait for your friend to move!",audio/en/en-d730fe6a.mp3,,wait
+vi-fd92785e,vi,"Thử đi theo mũi tên hồng nhé!",audio/vi/vi-fd92785e.mp3,,arrow
+en-a5bbb34f,en,"Try following the pink arrow!",audio/en/en-a5bbb34f.mp3,,arrow
+vi-ad700f99,vi,"Đội trắng thắng rồi!",audio/vi/vi-ad700f99.mp3,,wWin
+vi-7f4db659,vi,"Cả hai bạn đều chơi rất hay, bắt tay nhau nào!",audio/vi/vi-7f4db659.mp3,,wWin
+en-1a2293f5,en,"White wins!",audio/en/en-1a2293f5.mp3,,wWin
+en-87c3ec7a,en,"You both played so well, shake hands!",audio/en/en-87c3ec7a.mp3,,wWin
+vi-ac5f447f,vi,"Đội tím thắng rồi!",audio/vi/vi-ac5f447f.mp3,,bWin
+en-d97af6aa,en,"Purple wins!",audio/en/en-d97af6aa.mp3,,bWin
+vi-2c69a5a5,vi,"Bạn kia đã rời phòng rồi.",audio/vi/vi-2c69a5a5.mp3,,left
+en-1ada1bb0,en,"Your friend has left the room.",audio/en/en-1ada1bb0.mp3,,left
+vi-26bdc09b,vi,"Màn vừa rồi hơi khó.",audio/vi/vi-26bdc09b.mp3,,coachBack
+vi-566812ca,vi,"Mình ôn lại một màn dễ hơn rồi quay lại nhé!",audio/vi/vi-566812ca.mp3,,coachBack
+vi-9e18bbe2,vi,"Chạm vào nút vàng nào.",audio/vi/vi-9e18bbe2.mp3,,coachBack
+en-8d56b679,en,"That level was a bit hard.",audio/en/en-8d56b679.mp3,,coachBack
+en-84fd4a73,en,"Let's practice an easier one first!",audio/en/en-84fd4a73.mp3,,coachBack
+en-bfbd0686,en,"Tap the yellow button.",audio/en/en-bfbd0686.mp3,,coachBack
+vi-2068b01d,vi,"Bạn đã xong bài hôm nay rồi, giỏi quá!",audio/vi/vi-2068b01d.mp3,,goalDone
+vi-42878a7d,vi,"Bạn có thể chơi thêm hoặc nghỉ ngơi nhé.",audio/vi/vi-42878a7d.mp3,,goalDone
+en-56dda048,en,"You finished today's goal, great job!",audio/en/en-56dda048.mp3,,goalDone
+en-0eca848b,en,"You can play more or take a rest.",audio/en/en-0eca848b.mp3,,goalDone
+vi-dfaf5193,vi,"Mình là Gà Con Tập Sự.",audio/vi/vi-dfaf5193.mp3,,botHi
+vi-f2b5bbcf,vi,"Mình chơi cùng nhau nhé!",audio/vi/vi-f2b5bbcf.mp3,,botHi
+en-e90e017e,en,"I am Rookie Chick.",audio/en/en-e90e017e.mp3,,botHi
+vi-69b9ec05,vi,"Bạn Gà Con Tập Sự đang chờ bạn ở đấu trường đấy!",audio/vi/vi-69b9ec05.mp3,,coachBot
+en-fb56baa6,en,"Rookie Chick is waiting for you in the arena!",audio/en/en-fb56baa6.mp3,,coachBot
+vi-c59a9146,vi,"Gà Con Tập Sự",audio/vi/vi-c59a9146.mp3,,bot
+en-cf5c52dd,en,"Rookie Chick",audio/en/en-cf5c52dd.mp3,,bot
+vi-947cca9a,vi,"Mình là Rùa Chậm Rãi.",audio/vi/vi-947cca9a.mp3,,botHi
+en-6a37e7de,en,"I am Slow Turtle.",audio/en/en-6a37e7de.mp3,,botHi
+vi-28be9024,vi,"Bạn Rùa Chậm Rãi đang chờ bạn ở đấu trường đấy!",audio/vi/vi-28be9024.mp3,,coachBot
+en-0cd7b144,en,"Slow Turtle is waiting for you in the arena!",audio/en/en-0cd7b144.mp3,,coachBot
+vi-ecc6fb1f,vi,"Rùa Chậm Rãi",audio/vi/vi-ecc6fb1f.mp3,,bot
+en-9bbe920b,en,"Slow Turtle",audio/en/en-9bbe920b.mp3,,bot
+vi-0a878dbb,vi,"Mình là Thỏ Nhanh Nhảu.",audio/vi/vi-0a878dbb.mp3,,botHi
+en-6aff713b,en,"I am Bouncy Bunny.",audio/en/en-6aff713b.mp3,,botHi
+vi-e1d5c6dd,vi,"Bạn Thỏ Nhanh Nhảu đang chờ bạn ở đấu trường đấy!",audio/vi/vi-e1d5c6dd.mp3,,coachBot
+en-379bc1f7,en,"Bouncy Bunny is waiting for you in the arena!",audio/en/en-379bc1f7.mp3,,coachBot
+vi-2d504d40,vi,"Thỏ Nhanh Nhảu",audio/vi/vi-2d504d40.mp3,,bot
+en-03ad7a92,en,"Bouncy Bunny",audio/en/en-03ad7a92.mp3,,bot
+vi-34d4253f,vi,"Mình là Mèo Mơ Màng.",audio/vi/vi-34d4253f.mp3,,botHi
+en-94960de9,en,"I am Dreamy Cat.",audio/en/en-94960de9.mp3,,botHi
+vi-a1c27369,vi,"Bạn Mèo Mơ Màng đang chờ bạn ở đấu trường đấy!",audio/vi/vi-a1c27369.mp3,,coachBot
+en-44a7bee5,en,"Dreamy Cat is waiting for you in the arena!",audio/en/en-44a7bee5.mp3,,coachBot
+vi-fe74ff32,vi,"Mèo Mơ Màng",audio/vi/vi-fe74ff32.mp3,,bot
+en-96419e80,en,"Dreamy Cat",audio/en/en-96419e80.mp3,,bot
+vi-8757db9f,vi,"Mình là Cún Vui Vẻ.",audio/vi/vi-8757db9f.mp3,,botHi
+en-ba16677d,en,"I am Happy Puppy.",audio/en/en-ba16677d.mp3,,botHi
+vi-4a9f0a89,vi,"Bạn Cún Vui Vẻ đang chờ bạn ở đấu trường đấy!",audio/vi/vi-4a9f0a89.mp3,,coachBot
+en-62f3063b,en,"Happy Puppy is waiting for you in the arena!",audio/en/en-62f3063b.mp3,,coachBot
+vi-25c74ad8,vi,"Cún Vui Vẻ",audio/vi/vi-25c74ad8.mp3,,bot
+en-aa860336,en,"Happy Puppy",audio/en/en-aa860336.mp3,,bot
+vi-318df34a,vi,"Mình là Cáo Tinh Ranh.",audio/vi/vi-318df34a.mp3,,botHi
+en-13a4a14d,en,"I am Clever Fox.",audio/en/en-13a4a14d.mp3,,botHi
+vi-8ca997f4,vi,"Bạn Cáo Tinh Ranh đang chờ bạn ở đấu trường đấy!",audio/vi/vi-8ca997f4.mp3,,coachBot
+en-407bae89,en,"Clever Fox is waiting for you in the arena!",audio/en/en-407bae89.mp3,,coachBot
+vi-c10b1c71,vi,"Cáo Tinh Ranh",audio/vi/vi-c10b1c71.mp3,,bot
+en-bc256584,en,"Clever Fox",audio/en/en-bc256584.mp3,,bot
+vi-8995fe41,vi,"Mình là Gấu Trúc Điềm Tĩnh.",audio/vi/vi-8995fe41.mp3,,botHi
+en-6fde6042,en,"I am Calm Panda.",audio/en/en-6fde6042.mp3,,botHi
+vi-fba9b7db,vi,"Bạn Gấu Trúc Điềm Tĩnh đang chờ bạn ở đấu trường đấy!",audio/vi/vi-fba9b7db.mp3,,coachBot
+en-da7d72ea,en,"Calm Panda is waiting for you in the arena!",audio/en/en-da7d72ea.mp3,,coachBot
+vi-2ed7a646,vi,"Gấu Trúc Điềm Tĩnh",audio/vi/vi-2ed7a646.mp3,,bot
+en-2fbd9021,en,"Calm Panda",audio/en/en-2fbd9021.mp3,,bot
+vi-48e24d19,vi,"Mình là Hổ Dũng Cảm.",audio/vi/vi-48e24d19.mp3,,botHi
+en-d487950a,en,"I am Brave Tiger.",audio/en/en-d487950a.mp3,,botHi
+vi-370c99e3,vi,"Bạn Hổ Dũng Cảm đang chờ bạn ở đấu trường đấy!",audio/vi/vi-370c99e3.mp3,,coachBot
+en-c1288d14,en,"Brave Tiger is waiting for you in the arena!",audio/en/en-c1288d14.mp3,,coachBot
+vi-4b362d6c,vi,"Hổ Dũng Cảm",audio/vi/vi-4b362d6c.mp3,,bot
+en-57a1497b,en,"Brave Tiger",audio/en/en-57a1497b.mp3,,bot
+vi-cd47d3b5,vi,"Mình là Cú Thông Thái.",audio/vi/vi-cd47d3b5.mp3,,botHi
+en-f4824835,en,"I am Wise Owl.",audio/en/en-f4824835.mp3,,botHi
+vi-6306b727,vi,"Bạn Cú Thông Thái đang chờ bạn ở đấu trường đấy!",audio/vi/vi-6306b727.mp3,,coachBot
+en-d6e8070d,en,"Wise Owl is waiting for you in the arena!",audio/en/en-d6e8070d.mp3,,coachBot
+vi-7bca2f18,vi,"Cú Thông Thái",audio/vi/vi-7bca2f18.mp3,,bot
+en-ca9a2488,en,"Wise Owl",audio/en/en-ca9a2488.mp3,,bot
+vi-2668d256,vi,"Mình là Kỵ Sĩ Nhí.",audio/vi/vi-2668d256.mp3,,botHi
+en-71c64f36,en,"I am Little Knight.",audio/en/en-71c64f36.mp3,,botHi
+vi-a2cd3f48,vi,"Bạn Kỵ Sĩ Nhí đang chờ bạn ở đấu trường đấy!",audio/vi/vi-a2cd3f48.mp3,,coachBot
+en-82802944,en,"Little Knight is waiting for you in the arena!",audio/en/en-82802944.mp3,,coachBot
+vi-e1de0369,vi,"Kỵ Sĩ Nhí",audio/vi/vi-e1de0369.mp3,,bot
+en-252b3a0b,en,"Little Knight",audio/en/en-252b3a0b.mp3,,bot
+vi-b212af70,vi,"Hôm nay mình học tiếp ở Làng Tốt Nhỏ nhé!",audio/vi/vi-b212af70.mp3,,coachNext
+en-09743d69,en,"Today let's keep learning in Little Pawn Village!",audio/en/en-09743d69.mp3,,coachNext
+vi-554153f3,vi,"Bạn Tốt nhỏ bé nhưng rất dũng cảm.",audio/vi/vi-554153f3.mp3,,demo
+vi-7f089e03,vi,"Bạn ấy chỉ biết tiến lên phía trước, không bao giờ lùi bước!",audio/vi/vi-7f089e03.mp3,,demo
+en-5b0602ac,en,"Pawn is small but very brave.",audio/en/en-5b0602ac.mp3,,demo
+en-2d99081f,en,"Pawn only walks forward and never steps back!",audio/en/en-2d99081f.mp3,,demo
+vi-31b7c183,vi,"Đây là bạn Tốt.",audio/vi/vi-31b7c183.mp3,,level
+vi-a250914b,vi,"Bạn Tốt đi thẳng về phía trước, mỗi lần một ô.",audio/vi/vi-a250914b.mp3,,level
+vi-0a741884,vi,"Chạm vào bạn Tốt, rồi chạm vào ô sáng để tới chỗ ngôi sao nhé!",audio/vi/vi-0a741884.mp3,,level
+en-113b8bbe,en,"This is Pawn.",audio/en/en-113b8bbe.mp3,,level
+en-35c50db5,en,"Pawn walks straight ahead, one square at a time.",audio/en/en-35c50db5.mp3,,level
+en-ea8af5ee,en,"Tap Pawn, then tap the glowing square to reach the star!",audio/en/en-ea8af5ee.mp3,,level
+vi-f756fe03,vi,"Đi thẳng lên và nhặt hết ba ngôi sao nào!",audio/vi/vi-f756fe03.mp3,,level
+en-1a7c2f50,en,"Walk straight up and collect all three stars!",audio/en/en-1a7c2f50.mp3,,level
+vi-5ea4789e,vi,"Ở bước đầu tiên, bạn Tốt có thể nhảy xa hai ô.",audio/vi/vi-5ea4789e.mp3,,level
+vi-d6f032ba,vi,"Thử nhảy tới ngôi sao nào!",audio/vi/vi-d6f032ba.mp3,,level
+en-dd4015b3,en,"On the first move, Pawn can jump two squares.",audio/en/en-dd4015b3.mp3,,level
+en-a63ea458,en,"Try jumping to the star!",audio/en/en-a63ea458.mp3,,level
+vi-8cdce7ed,vi,"Có một tảng đá chắn đường.",audio/vi/vi-8cdce7ed.mp3,,level
+vi-0d95b8e0,vi,"Bạn Tốt không đi xuyên qua đá được.",audio/vi/vi-0d95b8e0.mp3,,level
+vi-0a2626cc,vi,"Bạn Tốt nào đi được nhỉ?",audio/vi/vi-0a2626cc.mp3,,level
+en-6df1d7e5,en,"A rock is in the way.",audio/en/en-6df1d7e5.mp3,,level
+en-5483ecaf,en,"Pawn cannot walk through a rock.",audio/en/en-5483ecaf.mp3,,level
+en-86943def,en,"Which Pawn can move?",audio/en/en-86943def.mp3,,level
+vi-715d9a27,vi,"Bạn Tốt bắt quân theo đường chéo.",audio/vi/vi-715d9a27.mp3,,level
+vi-1fdaf7a2,vi,"Hãy bắt bạn Tốt tím đang ngủ nào!",audio/vi/vi-1fdaf7a2.mp3,,level
+en-9de490c9,en,"Pawn captures diagonally.",audio/en/en-9de490c9.mp3,,level
+en-ea2fcd0e,en,"Catch the sleeping purple Pawn!",audio/en/en-ea2fcd0e.mp3,,level
+vi-739d3dd8,vi,"Bạn Tốt không bắt được quân đứng ngay trước mặt.",audio/vi/vi-739d3dd8.mp3,,level
+vi-3fb0a376,vi,"Hãy bắt bạn ở ô chéo, rồi đi lấy ngôi sao!",audio/vi/vi-3fb0a376.mp3,,level
+en-62cc92fe,en,"Pawn cannot capture the one right in front.",audio/en/en-62cc92fe.mp3,,level
+en-02f5894d,en,"Capture the one on the diagonal, then get the star!",audio/en/en-02f5894d.mp3,,level
+vi-4f5db019,vi,"Khi đi tới hàng cuối cùng, bạn Tốt sẽ biến thành Hoàng Hậu!",audio/vi/vi-4f5db019.mp3,,level
+vi-bd59dfaa,vi,"Đi tới cuối đường nào!",audio/vi/vi-bd59dfaa.mp3,,level
+en-bec01ca0,en,"When Pawn reaches the last row, Pawn becomes a Queen!",audio/en/en-bec01ca0.mp3,,level
+en-f8492f85,en,"Walk to the end!",audio/en/en-f8492f85.mp3,,level
+vi-866750b7,vi,"Tảng đá chắn đường rồi.",audio/vi/vi-866750b7.mp3,,level
+vi-3d83674b,vi,"Hãy bắt bạn Tốt tím để đổi đường, rồi về đích nhé!",audio/vi/vi-3d83674b.mp3,,level
+en-da89413a,en,"A rock blocks the way.",audio/en/en-da89413a.mp3,,level
+en-e62423cc,en,"Capture the purple Pawn to change lanes, then reach the end!",audio/en/en-e62423cc.mp3,,level
+vi-ef1a9b4c,vi,"Bây giờ thi chạy nhé!",audio/vi/vi-ef1a9b4c.mp3,,level
+vi-b555039c,vi,"Các bạn Tốt tím cũng biết đi.",audio/vi/vi-b555039c.mp3,,level
+vi-f41a2f42,vi,"Ai đưa Tốt về đích trước thì thắng!",audio/vi/vi-f41a2f42.mp3,,level
+en-211b464d,en,"Now let's race!",audio/en/en-211b464d.mp3,,level
+en-205205ab,en,"The purple Pawns can move too.",audio/en/en-205205ab.mp3,,level
+en-1c9ad879,en,"Whoever gets a Pawn to the end first wins!",audio/en/en-1c9ad879.mp3,,level
+vi-1f6a2181,vi,"Trò chơi gọi tên!",audio/vi/vi-1f6a2181.mp3,,level
+vi-f97b3586,vi,"Nghe Rồng Nhỏ gọi, rồi chạm cho đúng nhé.",audio/vi/vi-f97b3586.mp3,,level
+en-f1402886,en,"The naming game!",audio/en/en-f1402886.mp3,,level
+en-c75c0790,en,"Listen to Little Dragon, then tap the right one.",audio/en/en-c75c0790.mp3,,level
+vi-94b51f4e,vi,"Hôm nay mình học tiếp ở Tháp Xe Đá nhé!",audio/vi/vi-94b51f4e.mp3,,coachNext
+en-49b4d927,en,"Today let's keep learning in Rook Tower!",audio/en/en-49b4d927.mp3,,coachNext
+vi-cd7cc82f,vi,"Bạn Xe khỏe như một tòa tháp và thích chạy thật thẳng.",audio/vi/vi-cd7cc82f.mp3,,demo
+vi-4d71664d,vi,"Vèo một cái là tới nơi!",audio/vi/vi-4d71664d.mp3,,demo
+en-3d4ef907,en,"Rook is strong like a tower and loves to run straight.",audio/en/en-3d4ef907.mp3,,demo
+en-ce1e1243,en,"Whoosh, and it is there!",audio/en/en-ce1e1243.mp3,,demo
+vi-65a1ae85,vi,"Đây là bạn Xe.",audio/vi/vi-65a1ae85.mp3,,level
+vi-3b8d5727,vi,"Bạn Xe đi thẳng sang ngang, đi xa bao nhiêu cũng được.",audio/vi/vi-3b8d5727.mp3,,level
+vi-b8b2b6be,vi,"Lướt tới ngôi sao nào!",audio/vi/vi-b8b2b6be.mp3,,level
+en-a3119407,en,"This is Rook.",audio/en/en-a3119407.mp3,,level
+en-f6f8cd48,en,"Rook slides sideways, as far as it likes.",audio/en/en-f6f8cd48.mp3,,level
+en-4936e218,en,"Slide to the star!",audio/en/en-4936e218.mp3,,level
+vi-2a2949de,vi,"Bạn Xe cũng đi thẳng lên và xuống.",audio/vi/vi-2a2949de.mp3,,level
+vi-4a9b2ef2,vi,"Đi lên rồi rẽ ngang để lấy hai ngôi sao nhé!",audio/vi/vi-4a9b2ef2.mp3,,level
+en-15ac6404,en,"Rook also goes straight up and down.",audio/en/en-15ac6404.mp3,,level
+en-38257624,en,"Go up, then turn sideways to get both stars!",audio/en/en-38257624.mp3,,level
+vi-f8a5703c,vi,"Bạn Xe không đi xuyên qua đá được.",audio/vi/vi-f8a5703c.mp3,,level
+vi-fba603a2,vi,"Hãy tìm đường vòng qua cánh cổng!",audio/vi/vi-fba603a2.mp3,,level
+en-1fed00cb,en,"Rook cannot go through rocks.",audio/en/en-1fed00cb.mp3,,level
+en-fdf52fbe,en,"Find the way around through the gate!",audio/en/en-fdf52fbe.mp3,,level
+vi-5cebf4c6,vi,"Bạn Xe bắt quân trên đường thẳng của mình.",audio/vi/vi-5cebf4c6.mp3,,level
+vi-76917fc4,vi,"Bắt hết hai bạn Tốt tím nào!",audio/vi/vi-76917fc4.mp3,,level
+en-53de42a8,en,"Rook captures along its straight lines.",audio/en/en-53de42a8.mp3,,level
+en-7e7a27a8,en,"Catch both purple Pawns!",audio/en/en-7e7a27a8.mp3,,level
+vi-8ece9305,vi,"Bạn Xe không nhảy qua đầu bạn khác được.",audio/vi/vi-8ece9305.mp3,,level
+vi-a6a4ee47,vi,"Phải bắt bạn chắn đường trước, rồi mới tới ngôi sao.",audio/vi/vi-a6a4ee47.mp3,,level
+en-123ebc77,en,"Rook cannot jump over others.",audio/en/en-123ebc77.mp3,,level
+en-41ffe27d,en,"Capture the one in the way first, then reach the star.",audio/en/en-41ffe27d.mp3,,level
+vi-528ee813,vi,"Mê cung đá!",audio/vi/vi-528ee813.mp3,,level
+vi-fb939482,vi,"Hãy lấy đủ ba ngôi sao.",audio/vi/vi-fb939482.mp3,,level
+en-b9964ea0,en,"A rock maze!",audio/en/en-b9964ea0.mp3,,level
+en-82912d2c,en,"Collect all three stars.",audio/en/en-82912d2c.mp3,,level
+vi-c67cb6e4,vi,"Hôm nay mình học tiếp ở Rừng Tượng Phép nhé!",audio/vi/vi-c67cb6e4.mp3,,coachNext
+en-8728ccdd,en,"Today let's keep learning in Bishop Forest!",audio/en/en-8728ccdd.mp3,,coachNext
+vi-9a6d8aca,vi,"Bạn Tượng thích trượt chéo như chơi cầu trượt, và không bao giờ đổi màu ô của mình.",audio/vi/vi-9a6d8aca.mp3,,demo
+en-cd43b9b7,en,"Bishop loves sliding diagonally like on a slide, and never changes the color of its squares.",audio/en/en-cd43b9b7.mp3,,demo
+vi-be74591e,vi,"Đây là bạn Tượng.",audio/vi/vi-be74591e.mp3,,level
+vi-b8bce88c,vi,"Bạn Tượng đi theo đường chéo, đi xa bao nhiêu cũng được.",audio/vi/vi-b8bce88c.mp3,,level
+vi-f1dc28b5,vi,"Trượt chéo tới ngôi sao nào!",audio/vi/vi-f1dc28b5.mp3,,level
+en-a2849bff,en,"This is Bishop.",audio/en/en-a2849bff.mp3,,level
+en-f51f790c,en,"Bishop moves on diagonals, as far as it likes.",audio/en/en-f51f790c.mp3,,level
+en-3d291032,en,"Slide diagonally to the star!",audio/en/en-3d291032.mp3,,level
+vi-ca946814,vi,"Đi chéo một lần, rồi đổi hướng đi chéo lần nữa nhé!",audio/vi/vi-ca946814.mp3,,level
+en-ae381b87,en,"Go diagonally once, then change direction and go diagonally again!",audio/en/en-ae381b87.mp3,,level
+vi-313abbd6,vi,"Mỗi bạn Tượng chỉ đi trên một màu ô.",audio/vi/vi-313abbd6.mp3,,level
+vi-6d202aea,vi,"Ngôi sao nào dành cho bạn Tượng nào nhỉ?",audio/vi/vi-6d202aea.mp3,,level
+en-e71362e5,en,"Each Bishop stays on one color of squares.",audio/en/en-e71362e5.mp3,,level
+en-3e133bcf,en,"Which star is for which Bishop?",audio/en/en-3e133bcf.mp3,,level
+vi-aedbd5ae,vi,"Bạn Tượng bắt quân trên đường chéo.",audio/vi/vi-aedbd5ae.mp3,,level
+en-1e97981b,en,"Bishop captures on diagonals.",audio/en/en-1e97981b.mp3,,level
+vi-570e2c98,vi,"Tảng đá chặn đường chéo rồi.",audio/vi/vi-570e2c98.mp3,,level
+vi-eef3dab9,vi,"Hãy đi theo các ngôi sao để vòng qua!",audio/vi/vi-eef3dab9.mp3,,level
+en-0fb24bf0,en,"A rock blocks the diagonal.",audio/en/en-0fb24bf0.mp3,,level
+en-80a09bc4,en,"Follow the stars to go around!",audio/en/en-80a09bc4.mp3,,level
+vi-b11ce944,vi,"Bạn Xe và bạn Tượng cùng làm việc.",audio/vi/vi-b11ce944.mp3,,level
+vi-14b98183,vi,"Lấy ngôi sao nào!",audio/vi/vi-14b98183.mp3,,level
+vi-5b5ab24f,vi,"Bắt thêm các bạn Tốt tím cũng được.",audio/vi/vi-5b5ab24f.mp3,,level
+en-e45643e4,en,"Rook and Bishop work together.",audio/en/en-e45643e4.mp3,,level
+en-1798c172,en,"Get the star!",audio/en/en-1798c172.mp3,,level
+en-0d939e53,en,"You may catch the purple Pawns too.",audio/en/en-0d939e53.mp3,,level
+vi-2cbaff5b,vi,"Hôm nay mình học tiếp ở Trại Ngựa Phi nhé!",audio/vi/vi-2cbaff5b.mp3,,coachNext
+en-fda541c1,en,"Today let's keep learning in Knight Camp!",audio/en/en-fda541c1.mp3,,coachNext
+vi-701693dc,vi,"Bạn Mã nghịch ngợm thích nhảy lóc cóc theo hình chữ L, nhảy qua đầu cả các bạn khác!",audio/vi/vi-701693dc.mp3,,demo
+en-7ca3816f,en,"Playful Knight loves hopping in an L shape, right over the heads of the others!",audio/en/en-7ca3816f.mp3,,demo
+vi-53478dd4,vi,"Đây là bạn Mã.",audio/vi/vi-53478dd4.mp3,,level
+vi-158b6f76,vi,"Bạn Mã nhảy theo hình chữ L: hai ô thẳng rồi một ô ngang.",audio/vi/vi-158b6f76.mp3,,level
+vi-dfc64387,vi,"Nhảy tới ngôi sao nào!",audio/vi/vi-dfc64387.mp3,,level
+en-56c031ab,en,"This is Knight.",audio/en/en-56c031ab.mp3,,level
+en-f4f00961,en,"Knight jumps in an L shape: two squares straight, then one to the side.",audio/en/en-f4f00961.mp3,,level
+en-50b328db,en,"Jump to the star!",audio/en/en-50b328db.mp3,,level
+vi-45cf949c,vi,"Bạn Mã là bạn duy nhất nhảy qua được đá và các bạn khác.",audio/vi/vi-45cf949c.mp3,,level
+vi-b7cfa04a,vi,"Nhảy qua hàng đá nào!",audio/vi/vi-b7cfa04a.mp3,,level
+en-c3297a50,en,"Knight is the only one who can jump over rocks and others.",audio/en/en-c3297a50.mp3,,level
+en-73019283,en,"Jump over the rock wall!",audio/en/en-73019283.mp3,,level
+vi-2e1d8f44,vi,"Nhảy hai lần để lấy hai ngôi sao nhé!",audio/vi/vi-2e1d8f44.mp3,,level
+en-6558d6c2,en,"Jump twice to get both stars!",audio/en/en-6558d6c2.mp3,,level
+vi-d91d0aec,vi,"Bạn Mã bắt quân ở ô mình nhảy tới.",audio/vi/vi-d91d0aec.mp3,,level
+en-ab6d2567,en,"Knight captures on the square it lands on.",audio/en/en-ab6d2567.mp3,,level
+vi-18dafee5,vi,"Đường đua nhảy cóc!",audio/vi/vi-18dafee5.mp3,,level
+vi-1dc7797a,vi,"Lấy đủ ba ngôi sao.",audio/vi/vi-1dc7797a.mp3,,level
+en-c81115a2,en,"A hopping race!",audio/en/en-c81115a2.mp3,,level
+vi-9b8396b9,vi,"Bạn Mã dũng cảm, hãy bắt hết ba bạn Tốt tím đang ngủ!",audio/vi/vi-9b8396b9.mp3,,level
+en-089f21d8,en,"Brave Knight, catch all three sleeping purple Pawns!",audio/en/en-089f21d8.mp3,,level
+vi-6904a38a,vi,"Hôm nay mình học tiếp ở Cung Điện Hoàng Hậu nhé!",audio/vi/vi-6904a38a.mp3,,coachNext
+en-e75737ff,en,"Today let's keep learning in Queen's Palace!",audio/en/en-e75737ff.mp3,,coachNext
+vi-6602c780,vi,"Hoàng Hậu là người mạnh nhất vương quốc.",audio/vi/vi-6602c780.mp3,,demo
+vi-47f0d02b,vi,"Đi thẳng hay đi chéo, Hoàng Hậu đều đi được!",audio/vi/vi-47f0d02b.mp3,,demo
+en-505cf3ba,en,"The Queen is the strongest in the kingdom.",audio/en/en-505cf3ba.mp3,,demo
+en-70d908ca,en,"Straight or diagonal, the Queen can do both!",audio/en/en-70d908ca.mp3,,demo
+vi-a8ecf67a,vi,"Đây là Hoàng Hậu, quân mạnh nhất.",audio/vi/vi-a8ecf67a.mp3,,level
+vi-192d08a4,vi,"Hoàng Hậu đi thẳng như Xe và đi chéo như Tượng.",audio/vi/vi-192d08a4.mp3,,level
+vi-83a62fc9,vi,"Lấy hai ngôi sao nào!",audio/vi/vi-83a62fc9.mp3,,level
+en-a8db5735,en,"This is the Queen, the strongest piece.",audio/en/en-a8db5735.mp3,,level
+en-e63cc457,en,"Queen moves straight like Rook and diagonally like Bishop.",audio/en/en-e63cc457.mp3,,level
+en-2234e3af,en,"Get both stars!",audio/en/en-2234e3af.mp3,,level
+vi-3a35190d,vi,"Hoàng Hậu bắt quân ở mọi hướng.",audio/vi/vi-3a35190d.mp3,,level
+vi-0472a499,vi,"Bắt hết ba bạn Tốt tím nào!",audio/vi/vi-0472a499.mp3,,level
+en-fbf4ffae,en,"Queen captures in every direction.",audio/en/en-fbf4ffae.mp3,,level
+en-81514e6a,en,"Catch all three purple Pawns!",audio/en/en-81514e6a.mp3,,level
+vi-166c8ccd,vi,"Hoàng Hậu cũng không đi xuyên qua đá được.",audio/vi/vi-166c8ccd.mp3,,level
+vi-7644ab98,vi,"Tìm đường lấy ba ngôi sao nhé!",audio/vi/vi-7644ab98.mp3,,level
+en-2b564791,en,"Queen cannot go through rocks either.",audio/en/en-2b564791.mp3,,level
+en-6bef1b26,en,"Find the way to three stars!",audio/en/en-6bef1b26.mp3,,level
+vi-dad5f108,vi,"Các bạn Tốt tím đã thức dậy và đang chạy về đích!",audio/vi/vi-dad5f108.mp3,,level
+vi-c65c6efc,vi,"Hãy bắt hết trước khi các bạn ấy tới nơi.",audio/vi/vi-c65c6efc.mp3,,level
+vi-3e20fbba,vi,"Cẩn thận, Tốt bắt chéo đấy!",audio/vi/vi-3e20fbba.mp3,,level
+en-08855463,en,"The purple Pawns woke up and are running to the end!",audio/en/en-08855463.mp3,,level
+en-df5076e7,en,"Catch them all before they get there.",audio/en/en-df5076e7.mp3,,level
+en-791ee9a4,en,"Careful, Pawns capture diagonally!",audio/en/en-791ee9a4.mp3,,level
+vi-51c01be3,vi,"Cả đội cùng ra trận: Xe, Hoàng Hậu và Tượng.",audio/vi/vi-51c01be3.mp3,,level
+vi-72f04fe5,vi,"Bắt hết các bạn Tốt tím nào!",audio/vi/vi-72f04fe5.mp3,,level
+en-ee1266cf,en,"The whole team plays: Rook, Queen and Bishop.",audio/en/en-ee1266cf.mp3,,level
+en-e0e93fc9,en,"Catch all the purple Pawns!",audio/en/en-e0e93fc9.mp3,,level
+vi-b163d56f,vi,"Hôm nay mình học tiếp ở Ngai Vàng Đức Vua nhé!",audio/vi/vi-b163d56f.mp3,,coachNext
+en-00c77afd,en,"Today let's keep learning in The King's Throne!",audio/en/en-00c77afd.mp3,,coachNext
+vi-95c0a44d,vi,"Đức Vua đi chậm rãi từng bước một.",audio/vi/vi-95c0a44d.mp3,,demo
+vi-c82a05e1,vi,"Cả đội phải bảo vệ Vua, vì mất Vua là thua!",audio/vi/vi-c82a05e1.mp3,,demo
+en-1aed9bf9,en,"The King walks slowly, one step at a time.",audio/en/en-1aed9bf9.mp3,,demo
+en-8aba4175,en,"The whole team must protect the King, because losing the King means losing the game!",audio/en/en-8aba4175.mp3,,demo
+vi-36e7585b,vi,"Đây là Đức Vua, quân quan trọng nhất.",audio/vi/vi-36e7585b.mp3,,level
+vi-d5bd9099,vi,"Vua đi được mọi hướng, nhưng mỗi lần chỉ một ô.",audio/vi/vi-d5bd9099.mp3,,level
+vi-1ca71506,vi,"Đi tới ngôi sao nào!",audio/vi/vi-1ca71506.mp3,,level
+en-d8ccd324,en,"This is the King, the most important piece.",audio/en/en-d8ccd324.mp3,,level
+en-70e49cac,en,"King moves in any direction, but only one square at a time.",audio/en/en-70e49cac.mp3,,level
+en-fc8a4b1c,en,"Walk to the star!",audio/en/en-fc8a4b1c.mp3,,level
+vi-be3ddf70,vi,"Bạn Xe tím đang canh gác.",audio/vi/vi-be3ddf70.mp3,,level
+vi-4271352e,vi,"Ô có dấu đỏ là ô nguy hiểm, Vua không được bước vào.",audio/vi/vi-4271352e.mp3,,level
+vi-57cd0a69,vi,"Tìm đường an toàn tới ngôi sao nhé!",audio/vi/vi-57cd0a69.mp3,,level
+en-e5a6f3b4,en,"The purple Rook is on guard.",audio/en/en-e5a6f3b4.mp3,,level
+en-523aaec7,en,"Squares with a red mark are dangerous, and King may not step there.",audio/en/en-523aaec7.mp3,,level
+en-7767271b,en,"Find a safe path to the star!",audio/en/en-7767271b.mp3,,level
+vi-6eeb3d65,vi,"Khi một quân dọa bắt Vua, ta gọi là Chiếu.",audio/vi/vi-6eeb3d65.mp3,,level
+vi-9298cdb6,vi,"Hãy đưa bạn Xe tới chỗ có thể chiếu Vua tím!",audio/vi/vi-9298cdb6.mp3,,level
+en-de5e117c,en,"When a piece threatens the King, we call it Check.",audio/en/en-de5e117c.mp3,,level
+en-1e78e375,en,"Move Rook to a place where it checks the purple King!",audio/en/en-1e78e375.mp3,,level
+vi-c5f52dec,vi,"Chiếu mà Vua không còn đường chạy thì gọi là Chiếu Hết, và bạn thắng!",audio/vi/vi-c5f52dec.mp3,,level
+vi-1ed301e5,vi,"Một bạn Xe đã chặn hàng dưới.",audio/vi/vi-1ed301e5.mp3,,level
+vi-6b596227,vi,"Hãy dùng bạn Xe kia để chiếu hết!",audio/vi/vi-6b596227.mp3,,level
+en-4e680666,en,"A check with no escape is called Checkmate, and you win!",audio/en/en-4e680666.mp3,,level
+en-fc880379,en,"One Rook already blocks the row below.",audio/en/en-fc880379.mp3,,level
+en-f2d5206a,en,"Use the other Rook to checkmate!",audio/en/en-f2d5206a.mp3,,level
+vi-5c7618d5,vi,"Hoàng Hậu chiếu hết khi có Vua của mình đứng cạnh bảo vệ.",audio/vi/vi-5c7618d5.mp3,,level
+vi-3549477f,vi,"Đưa Hoàng Hậu tới sát Vua tím nào!",audio/vi/vi-3549477f.mp3,,level
+en-2b2af14a,en,"Queen gives checkmate when her own King protects her.",audio/en/en-2b2af14a.mp3,,level
+en-a8af1de8,en,"Bring the Queen right next to the purple King!",audio/en/en-a8af1de8.mp3,,level
+vi-a9df2c0e,vi,"Trận đấu nhỏ!",audio/vi/vi-a9df2c0e.mp3,,level
+vi-4467a563,vi,"Hãy chiếu hết Vua tím.",audio/vi/vi-4467a563.mp3,,level
+vi-220e73d7,vi,"Nhớ bảo vệ Vua của mình nhé.",audio/vi/vi-220e73d7.mp3,,level
+en-a869057f,en,"A small battle!",audio/en/en-a869057f.mp3,,level
+en-43202de1,en,"Checkmate the purple King.",audio/en/en-43202de1.mp3,,level
+en-cfc1ba38,en,"Remember to keep your own King safe.",audio/en/en-cfc1ba38.mp3,,level
+vi-23e0d4d2,vi,"Đây là ván cờ vua thật với đầy đủ các quân!",audio/vi/vi-23e0d4d2.mp3,,level
+vi-5fe812bc,vi,"Rồng Nhỏ luôn ở bên giúp bạn.",audio/vi/vi-5fe812bc.mp3,,level
+en-d14c35ef,en,"This is a real chess game with all the pieces!",audio/en/en-d14c35ef.mp3,,level
+en-31206d8e,en,"Little Dragon is here to help you.",audio/en/en-31206d8e.mp3,,level
+vi-857c71c3,vi,"Thử chạm vào bạn Tốt đang nhảy xem!",audio/vi/vi-857c71c3.mp3,,hint2
+en-d17a3e80,en,"Try tapping the Pawn that is hopping!",audio/en/en-d17a3e80.mp3,,hint2
+vi-e4a25c31,vi,"Thử chạm vào bạn Xe đang nhảy xem!",audio/vi/vi-e4a25c31.mp3,,hint2
+en-f0b376cd,en,"Try tapping the Rook that is hopping!",audio/en/en-f0b376cd.mp3,,hint2
+vi-b52eb39a,vi,"Thử chạm vào bạn Tượng đang nhảy xem!",audio/vi/vi-b52eb39a.mp3,,hint2
+en-ce5fb711,en,"Try tapping the Bishop that is hopping!",audio/en/en-ce5fb711.mp3,,hint2
+vi-9b875fd4,vi,"Thử chạm vào bạn Mã đang nhảy xem!",audio/vi/vi-9b875fd4.mp3,,hint2
+en-5f0bbcdd,en,"Try tapping the Knight that is hopping!",audio/en/en-5f0bbcdd.mp3,,hint2
+vi-eab2c682,vi,"Thử chạm vào bạn Hoàng Hậu đang nhảy xem!",audio/vi/vi-eab2c682.mp3,,hint2
+en-821a5612,en,"Try tapping the Queen that is hopping!",audio/en/en-821a5612.mp3,,hint2
+vi-3a4f7968,vi,"Thử chạm vào bạn Vua đang nhảy xem!",audio/vi/vi-3a4f7968.mp3,,hint2
+en-bbd39aeb,en,"Try tapping the King that is hopping!",audio/en/en-bbd39aeb.mp3,,hint2
+vi-ea5b8095,vi,"Tốt",audio/vi/vi-ea5b8095.mp3,,word
+en-5b5ffd78,en,"Pawn",audio/en/en-5b5ffd78.mp3,,word
+vi-6e7840d7,vi,"Bạn Tốt ở đâu nhỉ?",audio/vi/vi-6e7840d7.mp3,,find
+vi-8e229734,vi,"Chạm vào bạn Tốt nào!",audio/vi/vi-8e229734.mp3,,find
+en-2af44ea7,en,"Where is the Pawn?",audio/en/en-2af44ea7.mp3,,find
+en-3fd443c5,en,"Tap the Pawn!",audio/en/en-3fd443c5.mp3,,find
+vi-a2bea226,vi,"Bạn Tốt tiếng Anh là",audio/vi/vi-a2bea226.mp3,,find
+vi-034266b2,vi,"Chạm vào",audio/vi/vi-034266b2.mp3,,find
+vi-a003fd1a,vi,"nào!",audio/vi/vi-a003fd1a.mp3,,find
+vi-88599e8c,vi,"Mình tìm",audio/vi/vi-88599e8c.mp3,,find
+vi-72262400,vi,"nhé!",audio/vi/vi-72262400.mp3,,find
+vi-0de65cd6,vi,"Đây là Tốt,",audio/vi/vi-0de65cd6.mp3,,find
+vi-0be659b0,vi,"Đây là Tốt.",audio/vi/vi-0be659b0.mp3,,find
+en-2e1bce62,en,"Pawn.",audio/en/en-2e1bce62.mp3,,find
+vi-19761c0b,vi,"Mình tìm Tốt nhé!",audio/vi/vi-19761c0b.mp3,,find
+en-c09808b6,en,"Let's find the Pawn!",audio/en/en-c09808b6.mp3,,find
+en-cb74b891,en,"This is the Pawn.",audio/en/en-cb74b891.mp3,,find
+vi-fb7aff53,vi,"Xe",audio/vi/vi-fb7aff53.mp3,,word
+en-1a65fb57,en,"Rook",audio/en/en-1a65fb57.mp3,,word
+vi-3e127f83,vi,"Bạn Xe ở đâu nhỉ?",audio/vi/vi-3e127f83.mp3,,find
+vi-d7df2584,vi,"Chạm vào bạn Xe nào!",audio/vi/vi-d7df2584.mp3,,find
+en-674f4bda,en,"Where is the Rook?",audio/en/en-674f4bda.mp3,,find
+en-c7ca5e2c,en,"Tap the Rook!",audio/en/en-c7ca5e2c.mp3,,find
+vi-9bed22f2,vi,"Bạn Xe tiếng Anh là",audio/vi/vi-9bed22f2.mp3,,find
+vi-817faab6,vi,"Đây là Xe,",audio/vi/vi-817faab6.mp3,,find
+vi-7f7fa790,vi,"Đây là Xe.",audio/vi/vi-7f7fa790.mp3,,find
+en-078adf7b,en,"Rook.",audio/en/en-078adf7b.mp3,,find
+vi-28139731,vi,"Mình tìm Xe nhé!",audio/vi/vi-28139731.mp3,,find
+en-da11dbc3,en,"Let's find the Rook!",audio/en/en-da11dbc3.mp3,,find
+en-d27bff9c,en,"This is the Rook.",audio/en/en-d27bff9c.mp3,,find
+vi-a0eb5026,vi,"Tượng",audio/vi/vi-a0eb5026.mp3,,word
+en-0cd43077,en,"Bishop",audio/en/en-0cd43077.mp3,,word
+vi-31c91422,vi,"Bạn Tượng ở đâu nhỉ?",audio/vi/vi-31c91422.mp3,,find
+vi-3e58aacd,vi,"Chạm vào bạn Tượng nào!",audio/vi/vi-3e58aacd.mp3,,find
+en-11d0edbe,en,"Where is the Bishop?",audio/en/en-11d0edbe.mp3,,find
+en-8494a1b0,en,"Tap the Bishop!",audio/en/en-8494a1b0.mp3,,find
+vi-56337353,vi,"Bạn Tượng tiếng Anh là",audio/vi/vi-56337353.mp3,,find
+vi-ae0e4b23,vi,"Đây là Tượng,",audio/vi/vi-ae0e4b23.mp3,,find
+vi-b00e4e49,vi,"Đây là Tượng.",audio/vi/vi-b00e4e49.mp3,,find
+en-8b081c1b,en,"Bishop.",audio/en/en-8b081c1b.mp3,,find
+vi-f9dfa962,vi,"Mình tìm Tượng nhé!",audio/vi/vi-f9dfa962.mp3,,find
+en-138600d3,en,"Let's find the Bishop!",audio/en/en-138600d3.mp3,,find
+en-d6c238e8,en,"This is the Bishop.",audio/en/en-d6c238e8.mp3,,find
+vi-a99ad1e8,vi,"Mã",audio/vi/vi-a99ad1e8.mp3,,word
+en-5d2f5613,en,"Knight",audio/en/en-5d2f5613.mp3,,word
+vi-d0a2e0aa,vi,"Bạn Mã ở đâu nhỉ?",audio/vi/vi-d0a2e0aa.mp3,,find
+vi-a83828a9,vi,"Chạm vào bạn Mã nào!",audio/vi/vi-a83828a9.mp3,,find
+en-300eb36a,en,"Where is the Knight?",audio/en/en-300eb36a.mp3,,find
+en-b5d15844,en,"Tap the Knight!",audio/en/en-b5d15844.mp3,,find
+vi-16f45ceb,vi,"Bạn Mã tiếng Anh là",audio/vi/vi-16f45ceb.mp3,,find
+vi-91e409ef,vi,"Đây là Mã,",audio/vi/vi-91e409ef.mp3,,find
+vi-93e40d15,vi,"Đây là Mã.",audio/vi/vi-93e40d15.mp3,,find
+en-ee84c207,en,"Knight.",audio/en/en-ee84c207.mp3,,find
+vi-25994c2c,vi,"Mình tìm Mã nhé!",audio/vi/vi-25994c2c.mp3,,find
+en-4d6debef,en,"Let's find the Knight!",audio/en/en-4d6debef.mp3,,find
+en-37cc7194,en,"This is the Knight.",audio/en/en-37cc7194.mp3,,find
+vi-9f83af6e,vi,"Hoàng Hậu",audio/vi/vi-9f83af6e.mp3,,word
+en-6c9e8414,en,"Queen",audio/en/en-6c9e8414.mp3,,word
+vi-f9a61cd6,vi,"Bạn Hoàng Hậu ở đâu nhỉ?",audio/vi/vi-f9a61cd6.mp3,,find
+vi-7dfd9b29,vi,"Chạm vào bạn Hoàng Hậu nào!",audio/vi/vi-7dfd9b29.mp3,,find
+en-be9d3123,en,"Where is the Queen?",audio/en/en-be9d3123.mp3,,find
+en-c4c1e7c1,en,"Tap the Queen!",audio/en/en-c4c1e7c1.mp3,,find
+vi-b40a36c7,vi,"Bạn Hoàng Hậu tiếng Anh là",audio/vi/vi-b40a36c7.mp3,,find
+vi-19220df7,vi,"Đây là Hoàng Hậu,",audio/vi/vi-19220df7.mp3,,find
+vi-1b22111d,vi,"Đây là Hoàng Hậu.",audio/vi/vi-1b22111d.mp3,,find
+en-378a274e,en,"Queen.",audio/en/en-378a274e.mp3,,find
+vi-aeacfb8a,vi,"Mình tìm Hoàng Hậu nhé!",audio/vi/vi-aeacfb8a.mp3,,find
+en-8c82ce20,en,"Let's find the Queen!",audio/en/en-8c82ce20.mp3,,find
+en-f5cd5d6f,en,"This is the Queen.",audio/en/en-f5cd5d6f.mp3,,find
+vi-be86c818,vi,"Vua",audio/vi/vi-be86c818.mp3,,word
+en-efd4a4ed,en,"King",audio/en/en-efd4a4ed.mp3,,word
+vi-a2ed9920,vi,"Bạn Vua ở đâu nhỉ?",audio/vi/vi-a2ed9920.mp3,,find
+vi-a95a92b3,vi,"Chạm vào bạn Vua nào!",audio/vi/vi-a95a92b3.mp3,,find
+en-880729dc,en,"Where is the King?",audio/en/en-880729dc.mp3,,find
+en-32f838fa,en,"Tap the King!",audio/en/en-32f838fa.mp3,,find
+vi-9ef8cf59,vi,"Bạn Vua tiếng Anh là",audio/vi/vi-9ef8cf59.mp3,,find
+vi-ea25dbb1,vi,"Đây là Vua,",audio/vi/vi-ea25dbb1.mp3,,find
+vi-e825d88b,vi,"Đây là Vua.",audio/vi/vi-e825d88b.mp3,,find
+en-4ebf5ef9,en,"King.",audio/en/en-4ebf5ef9.mp3,,find
+vi-d0a55c5c,vi,"Mình tìm Vua nhé!",audio/vi/vi-d0a55c5c.mp3,,find
+en-ed36e36d,en,"Let's find the King!",audio/en/en-ed36e36d.mp3,,find
+en-7395ba66,en,"This is the King.",audio/en/en-7395ba66.mp3,,find
+vi-d5769d09,vi,"ngôi sao",audio/vi/vi-d5769d09.mp3,,word
+en-4fd8108a,en,"star",audio/en/en-4fd8108a.mp3,,word
+vi-5e488898,vi,"Ngôi sao ở đâu nhỉ?",audio/vi/vi-5e488898.mp3,,find
+vi-f04ac07b,vi,"Chạm vào ngôi sao nào!",audio/vi/vi-f04ac07b.mp3,,find
+en-fd8a8041,en,"Where is the star?",audio/en/en-fd8a8041.mp3,,find
+en-5daedb83,en,"Tap the star!",audio/en/en-5daedb83.mp3,,find
+vi-46707e81,vi,"Ngôi sao tiếng Anh là",audio/vi/vi-46707e81.mp3,,find
+vi-af26ac90,vi,"Đây là ngôi sao,",audio/vi/vi-af26ac90.mp3,,find
+vi-b126afb6,vi,"Đây là ngôi sao.",audio/vi/vi-b126afb6.mp3,,find
+en-5522322c,en,"star.",audio/en/en-5522322c.mp3,,find
+vi-1abb073f,vi,"Mình tìm ngôi sao nhé!",audio/vi/vi-1abb073f.mp3,,find
+en-38852318,en,"Let's find the star!",audio/en/en-38852318.mp3,,find
+en-35429d47,en,"This is the star.",audio/en/en-35429d47.mp3,,find
+vi-ae0f04d8,vi,"tảng đá",audio/vi/vi-ae0f04d8.mp3,,word
+en-8fdd4eb3,en,"rock",audio/en/en-8fdd4eb3.mp3,,word
+vi-a42a182b,vi,"Tảng đá ở đâu nhỉ?",audio/vi/vi-a42a182b.mp3,,find
+vi-97674c24,vi,"Chạm vào tảng đá nào!",audio/vi/vi-97674c24.mp3,,find
+en-ae48d776,en,"Where is the rock?",audio/en/en-ae48d776.mp3,,find
+en-aa5e3638,en,"Tap the rock!",audio/en/en-aa5e3638.mp3,,find
+vi-dbfc1fca,vi,"Tảng đá tiếng Anh là",audio/vi/vi-dbfc1fca.mp3,,find
+vi-b068f609,vi,"Đây là tảng đá,",audio/vi/vi-b068f609.mp3,,find
+vi-ae68f2e3,vi,"Đây là tảng đá.",audio/vi/vi-ae68f2e3.mp3,,find
+en-1662c127,en,"rock.",audio/en/en-1662c127.mp3,,find
+vi-1a9df49c,vi,"Mình tìm tảng đá nhé!",audio/vi/vi-1a9df49c.mp3,,find
+en-c5701977,en,"Let's find the rock!",audio/en/en-c5701977.mp3,,find
+en-5e7f1b10,en,"This is the rock.",audio/en/en-5e7f1b10.mp3,,find
+vi-a983caef,vi,"Đi bạn Tốt này để chiếu hết Vua tím nhé!",audio/vi/vi-a983caef.mp3,,why
+en-87e3a734,en,"Move this Pawn to checkmate the purple King!",audio/en/en-87e3a734.mp3,,why
+vi-61ee1877,vi,"Đi bạn Tốt này để lấy ngôi sao nhé!",audio/vi/vi-61ee1877.mp3,,why
+en-f583754a,en,"Move this Pawn to get the star!",audio/en/en-f583754a.mp3,,why
+vi-9d34423a,vi,"Đi bạn Tốt này để về đích và biến thành Hoàng Hậu nhé!",audio/vi/vi-9d34423a.mp3,,why
+en-17390b51,en,"Move this Pawn to reach the end and become a Queen!",audio/en/en-17390b51.mp3,,why
+vi-62e7c752,vi,"Đi bạn Tốt này để chiếu Vua tím nhé!",audio/vi/vi-62e7c752.mp3,,why
+en-ce76e7d7,en,"Move this Pawn to check the purple King!",audio/en/en-ce76e7d7.mp3,,why
+vi-cf6a0515,vi,"Đi bạn Tốt này để cứu Vua của mình nhé!",audio/vi/vi-cf6a0515.mp3,,why
+en-5373b0fb,en,"Move this Pawn to save our King!",audio/en/en-5373b0fb.mp3,,why
+vi-84fa7f1a,vi,"Đi bạn Tốt này để chạy khỏi nguy hiểm nhé!",audio/vi/vi-84fa7f1a.mp3,,why
+en-65a22b4e,en,"Move this Pawn to get away from danger!",audio/en/en-65a22b4e.mp3,,why
+vi-267035c0,vi,"Đi bạn Tốt này theo mũi tên hồng, đó là một nước đi tốt nhé!",audio/vi/vi-267035c0.mp3,,why
+en-4835d025,en,"Move this Pawn along the pink arrow, that is a good move!",audio/en/en-4835d025.mp3,,why
+vi-885f44b7,vi,"Đi bạn Tốt này để bắt bạn Tốt tím nhé!",audio/vi/vi-885f44b7.mp3,,why
+en-5bc18a42,en,"Move this Pawn to capture the purple Pawn!",audio/en/en-5bc18a42.mp3,,why
+vi-cc85f249,vi,"Đi bạn Tốt này để bắt bạn Xe tím nhé!",audio/vi/vi-cc85f249.mp3,,why
+en-3c857dbf,en,"Move this Pawn to capture the purple Rook!",audio/en/en-3c857dbf.mp3,,why
+vi-55240f0e,vi,"Đi bạn Tốt này để bắt bạn Tượng tím nhé!",audio/vi/vi-55240f0e.mp3,,why
+en-93f58b67,en,"Move this Pawn to capture the purple Bishop!",audio/en/en-93f58b67.mp3,,why
+vi-dbb4817c,vi,"Đi bạn Tốt này để bắt bạn Mã tím nhé!",audio/vi/vi-dbb4817c.mp3,,why
+en-4fe929f3,en,"Move this Pawn to capture the purple Knight!",audio/en/en-4fe929f3.mp3,,why
+vi-69bb3886,vi,"Đi bạn Tốt này để bắt bạn Hoàng Hậu tím nhé!",audio/vi/vi-69bb3886.mp3,,why
+en-48fe5064,en,"Move this Pawn to capture the purple Queen!",audio/en/en-48fe5064.mp3,,why
+vi-39019ed8,vi,"Đi bạn Tốt này để bắt bạn Vua tím nhé!",audio/vi/vi-39019ed8.mp3,,why
+en-99b4d029,en,"Move this Pawn to capture the purple King!",audio/en/en-99b4d029.mp3,,why
+vi-fd9d117d,vi,"Đi bạn Xe này để chiếu hết Vua tím nhé!",audio/vi/vi-fd9d117d.mp3,,why
+en-80828027,en,"Move this Rook to checkmate the purple King!",audio/en/en-80828027.mp3,,why
+vi-3ba95b79,vi,"Đi bạn Xe này để lấy ngôi sao nhé!",audio/vi/vi-3ba95b79.mp3,,why
+en-5aba3177,en,"Move this Rook to get the star!",audio/en/en-5aba3177.mp3,,why
+vi-6b144ad8,vi,"Đi bạn Xe này để về đích và biến thành Hoàng Hậu nhé!",audio/vi/vi-6b144ad8.mp3,,why
+en-94a9cf58,en,"Move this Rook to reach the end and become a Queen!",audio/en/en-94a9cf58.mp3,,why
+vi-19b8af4c,vi,"Đi bạn Xe này để chiếu Vua tím nhé!",audio/vi/vi-19b8af4c.mp3,,why
+en-a7b306c4,en,"Move this Rook to check the purple King!",audio/en/en-a7b306c4.mp3,,why
+vi-f979311b,vi,"Đi bạn Xe này để cứu Vua của mình nhé!",audio/vi/vi-f979311b.mp3,,why
+en-e95a8124,en,"Move this Rook to save our King!",audio/en/en-e95a8124.mp3,,why
+vi-67d07a78,vi,"Đi bạn Xe này để chạy khỏi nguy hiểm nhé!",audio/vi/vi-67d07a78.mp3,,why
+en-6ee6b6cb,en,"Move this Rook to get away from danger!",audio/en/en-6ee6b6cb.mp3,,why
+vi-9377c30a,vi,"Đi bạn Xe này theo mũi tên hồng, đó là một nước đi tốt nhé!",audio/vi/vi-9377c30a.mp3,,why
+en-a2d53514,en,"Move this Rook along the pink arrow, that is a good move!",audio/en/en-a2d53514.mp3,,why
+vi-934ce1ed,vi,"Đi bạn Xe này để bắt bạn Tốt tím nhé!",audio/vi/vi-934ce1ed.mp3,,why
+en-eb3b651d,en,"Move this Rook to capture the purple Pawn!",audio/en/en-eb3b651d.mp3,,why
+vi-3f019833,vi,"Đi bạn Xe này để bắt bạn Xe tím nhé!",audio/vi/vi-3f019833.mp3,,why
+en-0fe5e8c4,en,"Move this Rook to capture the purple Rook!",audio/en/en-0fe5e8c4.mp3,,why
+vi-236bc870,vi,"Đi bạn Xe này để bắt bạn Tượng tím nhé!",audio/vi/vi-236bc870.mp3,,why
+en-c53f6f68,en,"Move this Rook to capture the purple Bishop!",audio/en/en-c53f6f68.mp3,,why
+vi-6b9a0b72,vi,"Đi bạn Xe này để bắt bạn Mã tím nhé!",audio/vi/vi-6b9a0b72.mp3,,why
+en-258c446c,en,"Move this Rook to capture the purple Knight!",audio/en/en-258c446c.mp3,,why
+vi-77f10f98,vi,"Đi bạn Xe này để bắt bạn Hoàng Hậu tím nhé!",audio/vi/vi-77f10f98.mp3,,why
+en-9b8adaa9,en,"Move this Rook to capture the purple Queen!",audio/en/en-9b8adaa9.mp3,,why
+vi-452ab372,vi,"Đi bạn Xe này để bắt bạn Vua tím nhé!",audio/vi/vi-452ab372.mp3,,why
+en-ab15cb32,en,"Move this Rook to capture the purple King!",audio/en/en-ab15cb32.mp3,,why
+vi-e2e43220,vi,"Đi bạn Tượng này để chiếu hết Vua tím nhé!",audio/vi/vi-e2e43220.mp3,,why
+en-be7dbf73,en,"Move this Bishop to checkmate the purple King!",audio/en/en-be7dbf73.mp3,,why
+vi-ace98736,vi,"Đi bạn Tượng này để lấy ngôi sao nhé!",audio/vi/vi-ace98736.mp3,,why
+en-be0dad53,en,"Move this Bishop to get the star!",audio/en/en-be0dad53.mp3,,why
+vi-ef730e4d,vi,"Đi bạn Tượng này để về đích và biến thành Hoàng Hậu nhé!",audio/vi/vi-ef730e4d.mp3,,why
+en-b5018594,en,"Move this Bishop to reach the end and become a Queen!",audio/en/en-b5018594.mp3,,why
+vi-23133369,vi,"Đi bạn Tượng này để chiếu Vua tím nhé!",audio/vi/vi-23133369.mp3,,why
+en-43dadc68,en,"Move this Bishop to check the purple King!",audio/en/en-43dadc68.mp3,,why
+vi-75065c38,vi,"Đi bạn Tượng này để cứu Vua của mình nhé!",audio/vi/vi-75065c38.mp3,,why
+en-79e7a4a8,en,"Move this Bishop to save our King!",audio/en/en-79e7a4a8.mp3,,why
+vi-8146ce15,vi,"Đi bạn Tượng này để chạy khỏi nguy hiểm nhé!",audio/vi/vi-8146ce15.mp3,,why
+en-1ef42ddf,en,"Move this Bishop to get away from danger!",audio/en/en-1ef42ddf.mp3,,why
+vi-53053eab,vi,"Đi bạn Tượng này theo mũi tên hồng, đó là một nước đi tốt nhé!",audio/vi/vi-53053eab.mp3,,why
+en-66918530,en,"Move this Bishop along the pink arrow, that is a good move!",audio/en/en-66918530.mp3,,why
+vi-be8fa334,vi,"Đi bạn Tượng này để bắt bạn Tốt tím nhé!",audio/vi/vi-be8fa334.mp3,,why
+en-d8527601,en,"Move this Bishop to capture the purple Pawn!",audio/en/en-d8527601.mp3,,why
+vi-96c63d54,vi,"Đi bạn Tượng này để bắt bạn Xe tím nhé!",audio/vi/vi-96c63d54.mp3,,why
+en-93f284e8,en,"Move this Bishop to capture the purple Rook!",audio/en/en-93f284e8.mp3,,why
+vi-e83db499,vi,"Đi bạn Tượng này để bắt bạn Tượng tím nhé!",audio/vi/vi-e83db499.mp3,,why
+en-db350364,en,"Move this Bishop to capture the purple Bishop!",audio/en/en-db350364.mp3,,why
+vi-0f4e163d,vi,"Đi bạn Tượng này để bắt bạn Mã tím nhé!",audio/vi/vi-0f4e163d.mp3,,why
+en-30f55128,en,"Move this Bishop to capture the purple Knight!",audio/en/en-30f55128.mp3,,why
+vi-c4846335,vi,"Đi bạn Tượng này để bắt bạn Hoàng Hậu tím nhé!",audio/vi/vi-c4846335.mp3,,why
+en-da7dcdd5,en,"Move this Bishop to capture the purple Queen!",audio/en/en-da7dcdd5.mp3,,why
+vi-5d30ed33,vi,"Đi bạn Tượng này để bắt bạn Vua tím nhé!",audio/vi/vi-5d30ed33.mp3,,why
+en-f0e1b546,en,"Move this Bishop to capture the purple King!",audio/en/en-f0e1b546.mp3,,why
+vi-892103aa,vi,"Đi bạn Mã này để chiếu hết Vua tím nhé!",audio/vi/vi-892103aa.mp3,,why
+en-ef523e67,en,"Move this Knight to checkmate the purple King!",audio/en/en-ef523e67.mp3,,why
+vi-42e86a6c,vi,"Đi bạn Mã này để lấy ngôi sao nhé!",audio/vi/vi-42e86a6c.mp3,,why
+en-015bf337,en,"Move this Knight to get the star!",audio/en/en-015bf337.mp3,,why
+vi-40b095df,vi,"Đi bạn Mã này để về đích và biến thành Hoàng Hậu nhé!",audio/vi/vi-40b095df.mp3,,why
+en-7ed1dd18,en,"Move this Knight to reach the end and become a Queen!",audio/en/en-7ed1dd18.mp3,,why
+vi-9a042407,vi,"Đi bạn Mã này để chiếu Vua tím nhé!",audio/vi/vi-9a042407.mp3,,why
+en-80dfa504,en,"Move this Knight to check the purple King!",audio/en/en-80dfa504.mp3,,why
+vi-8c963a2a,vi,"Đi bạn Mã này để cứu Vua của mình nhé!",audio/vi/vi-8c963a2a.mp3,,why
+en-75c3dde4,en,"Move this Knight to save our King!",audio/en/en-75c3dde4.mp3,,why
+vi-5934a17f,vi,"Đi bạn Mã này để chạy khỏi nguy hiểm nhé!",audio/vi/vi-5934a17f.mp3,,why
+en-d6709c0b,en,"Move this Knight to get away from danger!",audio/en/en-d6709c0b.mp3,,why
+vi-64a267d1,vi,"Đi bạn Mã này theo mũi tên hồng, đó là một nước đi tốt nhé!",audio/vi/vi-64a267d1.mp3,,why
+en-325181d4,en,"Move this Knight along the pink arrow, that is a good move!",audio/en/en-325181d4.mp3,,why
+vi-a6f695be,vi,"Đi bạn Mã này để bắt bạn Tốt tím nhé!",audio/vi/vi-a6f695be.mp3,,why
+en-8597665d,en,"Move this Knight to capture the purple Pawn!",audio/en/en-8597665d.mp3,,why
+vi-b495320a,vi,"Đi bạn Mã này để bắt bạn Xe tím nhé!",audio/vi/vi-b495320a.mp3,,why
+en-aa41ea04,en,"Move this Knight to capture the purple Rook!",audio/en/en-aa41ea04.mp3,,why
+vi-4d6acc07,vi,"Đi bạn Mã này để bắt bạn Tượng tím nhé!",audio/vi/vi-4d6acc07.mp3,,why
+en-5fbfbea8,en,"Move this Knight to capture the purple Bishop!",audio/en/en-5fbfbea8.mp3,,why
+vi-f869f027,vi,"Đi bạn Mã này để bắt bạn Mã tím nhé!",audio/vi/vi-f869f027.mp3,,why
+en-ad1a37ac,en,"Move this Knight to capture the purple Knight!",audio/en/en-ad1a37ac.mp3,,why
+vi-26f0278b,vi,"Đi bạn Mã này để bắt bạn Hoàng Hậu tím nhé!",audio/vi/vi-26f0278b.mp3,,why
+en-07dd17e9,en,"Move this Knight to capture the purple Queen!",audio/en/en-07dd17e9.mp3,,why
+vi-793f0d41,vi,"Đi bạn Mã này để bắt bạn Vua tím nhé!",audio/vi/vi-793f0d41.mp3,,why
+en-ffe60672,en,"Move this Knight to capture the purple King!",audio/en/en-ffe60672.mp3,,why
+vi-837f0458,vi,"Đi bạn Hoàng Hậu này để chiếu hết Vua tím nhé!",audio/vi/vi-837f0458.mp3,,why
+en-585c17ba,en,"Move this Queen to checkmate the purple King!",audio/en/en-585c17ba.mp3,,why
+vi-5db1ba1e,vi,"Đi bạn Hoàng Hậu này để lấy ngôi sao nhé!",audio/vi/vi-5db1ba1e.mp3,,why
+en-a94f8c2c,en,"Move this Queen to get the star!",audio/en/en-a94f8c2c.mp3,,why
+vi-98f4c445,vi,"Đi bạn Hoàng Hậu này để về đích và biến thành Hoàng Hậu nhé!",audio/vi/vi-98f4c445.mp3,,why
+en-49895407,en,"Move this Queen to reach the end and become a Queen!",audio/en/en-49895407.mp3,,why
+vi-c1ad7c01,vi,"Đi bạn Hoàng Hậu này để chiếu Vua tím nhé!",audio/vi/vi-c1ad7c01.mp3,,why
+en-4e04701d,en,"Move this Queen to check the purple King!",audio/en/en-4e04701d.mp3,,why
+vi-0c693860,vi,"Đi bạn Hoàng Hậu này để cứu Vua của mình nhé!",audio/vi/vi-0c693860.mp3,,why
+en-1578b361,en,"Move this Queen to save our King!",audio/en/en-1578b361.mp3,,why
+vi-c28121ad,vi,"Đi bạn Hoàng Hậu này để chạy khỏi nguy hiểm nhé!",audio/vi/vi-c28121ad.mp3,,why
+en-e1ba6bd4,en,"Move this Queen to get away from danger!",audio/en/en-e1ba6bd4.mp3,,why
+vi-681732d3,vi,"Đi bạn Hoàng Hậu này theo mũi tên hồng, đó là một nước đi tốt nhé!",audio/vi/vi-681732d3.mp3,,why
+en-875ce983,en,"Move this Queen along the pink arrow, that is a good move!",audio/en/en-875ce983.mp3,,why
+vi-e7236a3c,vi,"Đi bạn Hoàng Hậu này để bắt bạn Tốt tím nhé!",audio/vi/vi-e7236a3c.mp3,,why
+en-6889fc98,en,"Move this Queen to capture the purple Pawn!",audio/en/en-6889fc98.mp3,,why
+vi-53ce80fc,vi,"Đi bạn Hoàng Hậu này để bắt bạn Xe tím nhé!",audio/vi/vi-53ce80fc.mp3,,why
+en-5746501d,en,"Move this Queen to capture the purple Rook!",audio/en/en-5746501d.mp3,,why
+vi-b7a41c71,vi,"Đi bạn Hoàng Hậu này để bắt bạn Tượng tím nhé!",audio/vi/vi-b7a41c71.mp3,,why
+en-aae70d09,en,"Move this Queen to capture the purple Bishop!",audio/en/en-aae70d09.mp3,,why
+vi-7953e725,vi,"Đi bạn Hoàng Hậu này để bắt bạn Mã tím nhé!",audio/vi/vi-7953e725.mp3,,why
+en-ace5f18d,en,"Move this Queen to capture the purple Knight!",audio/en/en-ace5f18d.mp3,,why
+vi-8d3553ad,vi,"Đi bạn Hoàng Hậu này để bắt bạn Hoàng Hậu tím nhé!",audio/vi/vi-8d3553ad.mp3,,why
+en-1bac1402,en,"Move this Queen to capture the purple Queen!",audio/en/en-1bac1402.mp3,,why
+vi-2ad9d5bb,vi,"Đi bạn Hoàng Hậu này để bắt bạn Vua tím nhé!",audio/vi/vi-2ad9d5bb.mp3,,why
+en-9062cdc3,en,"Move this Queen to capture the purple King!",audio/en/en-9062cdc3.mp3,,why
+vi-83105076,vi,"Đi bạn Vua này để chiếu hết Vua tím nhé!",audio/vi/vi-83105076.mp3,,why
+en-4eb88399,en,"Move this King to checkmate the purple King!",audio/en/en-4eb88399.mp3,,why
+vi-26968148,vi,"Đi bạn Vua này để lấy ngôi sao nhé!",audio/vi/vi-26968148.mp3,,why
+en-b407ad45,en,"Move this King to get the star!",audio/en/en-b407ad45.mp3,,why
+vi-74995e33,vi,"Đi bạn Vua này để về đích và biến thành Hoàng Hậu nhé!",audio/vi/vi-74995e33.mp3,,why
+en-d1ea53d2,en,"Move this King to reach the end and become a Queen!",audio/en/en-d1ea53d2.mp3,,why
+vi-c403a5d3,vi,"Đi bạn Vua này để chiếu Vua tím nhé!",audio/vi/vi-c403a5d3.mp3,,why
+en-2b85a9c6,en,"Move this King to check the purple King!",audio/en/en-2b85a9c6.mp3,,why
+vi-7a988d3e,vi,"Đi bạn Vua này để cứu Vua của mình nhé!",audio/vi/vi-7a988d3e.mp3,,why
+en-7530ecbe,en,"Move this King to save our King!",audio/en/en-7530ecbe.mp3,,why
+vi-894d307b,vi,"Đi bạn Vua này để chạy khỏi nguy hiểm nhé!",audio/vi/vi-894d307b.mp3,,why
+en-dfe304fd,en,"Move this King to get away from danger!",audio/en/en-dfe304fd.mp3,,why
+vi-7f49371d,vi,"Đi bạn Vua này theo mũi tên hồng, đó là một nước đi tốt nhé!",audio/vi/vi-7f49371d.mp3,,why
+en-f48cc61e,en,"Move this King along the pink arrow, that is a good move!",audio/en/en-f48cc61e.mp3,,why
+vi-6c9f1242,vi,"Đi bạn Vua này để bắt bạn Tốt tím nhé!",audio/vi/vi-6c9f1242.mp3,,why
+en-76d263af,en,"Move this King to capture the purple Pawn!",audio/en/en-76d263af.mp3,,why
+vi-56a0a89e,vi,"Đi bạn Vua này để bắt bạn Xe tím nhé!",audio/vi/vi-56a0a89e.mp3,,why
+en-e01c9ca6,en,"Move this King to capture the purple Rook!",audio/en/en-e01c9ca6.mp3,,why
+vi-71194b43,vi,"Đi bạn Vua này để bắt bạn Tượng tím nhé!",audio/vi/vi-71194b43.mp3,,why
+en-f6b84a2e,en,"Move this King to capture the purple Bishop!",audio/en/en-f6b84a2e.mp3,,why
+vi-4b01401b,vi,"Đi bạn Vua này để bắt bạn Mã tím nhé!",audio/vi/vi-4b01401b.mp3,,why
+en-e1b615e2,en,"Move this King to capture the purple Knight!",audio/en/en-e1b615e2.mp3,,why
+vi-1c72e567,vi,"Đi bạn Vua này để bắt bạn Hoàng Hậu tím nhé!",audio/vi/vi-1c72e567.mp3,,why
+en-290e1abb,en,"Move this King to capture the purple Queen!",audio/en/en-290e1abb.mp3,,why
+vi-4976eaa5,vi,"Đi bạn Vua này để bắt bạn Vua tím nhé!",audio/vi/vi-4976eaa5.mp3,,why
+en-cd91e6d8,en,"Move this King to capture the purple King!",audio/en/en-cd91e6d8.mp3,,why
