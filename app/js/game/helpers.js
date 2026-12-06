@@ -8,7 +8,7 @@ const on = id => $(id).classList.contains("on");
 const two = (vi, en) => (ui() === "vi" ? vi : en);
 function show(id) {
   for (const s of document.querySelectorAll(".screen")) s.classList.toggle("on", s.id === id);
-  $("win").classList.remove("on"); $("numPad").hidden = true;
+  $("win").classList.remove("on"); $("numPad").hidden = true; $("reviewBar").hidden = true; $("game").classList.remove("review");
   $("whoBtn").style.display = id === "world" ? "" : "none";
   clearTimeout(idleT);
 }

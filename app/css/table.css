@@ -105,3 +105,15 @@ body:has(#game.on.table) #gear,body:has(#game.on.table) #soundSlot{display:none}
 .st-card.pop .st-e{animation:stPop .6s ease}
 @keyframes stPop{40%{transform:scale(1.35) rotate(-8deg)}}
 @media (orientation:portrait),(max-width:760px){#stGrid{grid-template-columns:repeat(2,minmax(0,170px))}}
+
+/* ---------- game review ---------- */
+#reviewBar { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+#reviewBar[hidden] { display: none; }
+#reviewBar .icon-btn:disabled { opacity: .35; }
+#rvCount { min-width: 96px; white-space: nowrap; text-align: center; font-weight: 800; font-size: 1.15rem; color: #2a2f5a; }
+#game.review #hintBtn { display: none; }
+#replayBtn { font-size: 1.5rem; }
+#replayBtn[hidden], #winReplay[hidden] { display: none; }
+.tp-replay { display: none; }
+#game.table .tp.over .tp-replay { display: inline-flex; }

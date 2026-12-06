@@ -66,6 +66,7 @@ const Table = (() => {
     const b = e.target.closest("[data-act]"); if (!b || !G || !G.pvp) return;
     const side = b.closest(".tp").dataset.side, act = b.dataset.act;
     if (act === "hear") { if (lastMsg) say(lastMsg); return; }
+    if (act === "replay") { if (G.over && Replay.last) Replay.open(Replay.last); else sfx.no(); return; }
     if (act === "hint") { if (G.pvp.turn !== side || G.over || G.busy) { sfx.no(); return; } return pvpHint(); }
     /* leaving or restarting a game in progress needs a second tap, so a stray hand does not end it */
     if (!G.over && !b.dataset.sure) { sfx.tap(); arm(b); return; }

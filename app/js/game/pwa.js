@@ -17,7 +17,13 @@ const Pwa = (() => {
   window.addEventListener("appinstalled", () => { deferred = null; installNote(); });
   $("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; installNote(); };
 
-  function offerUpdate(w) { waiting = w; $("updateBtn").hidden = false; }
+  /* a new version goes live by itself when nobody is in the middle of a level: on the home screen,
+     or while the app is in the background; otherwise the button waits on the home screen */
+  const idle = () => on("home") || document.visibilityState === "hidden";
+  function apply() { if (waiting && idle()) waiting.postMessage("skipWaiting"); }
+  function offerUpdate(w) { waiting = w; $("updateBtn").hidden = false; apply(); }
+  document.addEventListener("visibilitychange", apply);
+  new MutationObserver(apply).observe($("home"), { attributes: true, attributeFilter: ["class"] });
   $("updateBtn").onclick = () => { if (waiting) waiting.postMessage("skipWaiting"); else location.reload(); };
   if ("serviceWorker" in navigator && location.protocol !== "file:" && !window.claude) {
     let reloading = false;
@@ -29,6 +35,8 @@ const Pwa = (() => {
         w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) offerUpdate(w); });
       });
       setInterval(() => reg.update().catch(() => {}), 6 * 3600 * 1000);
+      /* coming back to the app (a tablet left open for days) looks for a new version too */
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
     }).catch(() => {});
   }
   /* keep saved progress from being cleared when the device runs low on space */

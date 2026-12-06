@@ -37,7 +37,7 @@
 
 <section class="screen" id="world">
   <h2 id="worldTitle">Vương Quốc Cờ Nhí</h2>
-  <div id="coachRow"><button class="big-btn" id="coachBtn" aria-label="Rồng Nhỏ gợi ý / Dragon suggests">▶</button><button class="block" id="stickerBtn" type="button" aria-label="Sổ nhãn dán / Sticker book">📒 <span id="starWallet"></span></button><span id="goal" aria-label="Mục tiêu hôm nay / Today&apos;s goal"></span></div>
+  <div id="coachRow"><button class="big-btn" id="coachBtn" aria-label="Rồng Nhỏ gợi ý / Dragon suggests">▶</button><button class="block" id="replayBtn" type="button" hidden aria-label="Xem lại ván vừa chơi / Watch the last game again">🎬</button><button class="block" id="stickerBtn" type="button" aria-label="Sổ nhãn dán / Sticker book">📒 <span id="starWallet"></span></button><span id="goal" aria-label="Mục tiêu hôm nay / Today&apos;s goal"></span></div>
   <div id="lands"></div>
   <div id="worldTalk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
 </section>
@@ -96,6 +96,13 @@
   </div>
   <div id="stage"><div id="wordChip" aria-hidden="true"></div></div>
   <div id="numPad" hidden></div>
+  <div id="reviewBar" hidden>
+    <button class="block icon-btn" id="rvExit" type="button" aria-label="Thoát xem lại / Stop watching">✖</button>
+    <button class="block icon-btn" id="rvPrev" type="button" aria-label="Nước trước / Previous move">◀</button>
+    <span id="rvCount"></span>
+    <button class="block icon-btn" id="rvNext" type="button" aria-label="Nước sau / Next move">▶</button>
+    <button class="block icon-btn" id="rvPlay" type="button" aria-label="Tự xem / Play all">⏯</button>
+  </div>
   <div id="tablePanels">
     <div class="tp" id="tpB" data-side="b"><div class="tp-inner">
       <div class="tp-head"><span class="tp-dot">🟣</span><span class="tp-name"></span><span class="tp-turn"></span></div>
@@ -106,6 +113,7 @@
         <button class="block icon-btn" data-act="retry" type="button" aria-label="Ván mới / New game">🔄</button>
         <button class="block icon-btn" data-act="hint" type="button" aria-label="Gợi ý / Hint">💡</button>
         <button class="block icon-btn" data-act="hear" type="button" aria-label="Nghe lại / Hear again">🔊</button>
+        <button class="block icon-btn tp-replay" data-act="replay" type="button" aria-label="Xem lại ván / Watch again">🎬</button>
       </div>
     </div></div>
     <div class="tp" id="tpW" data-side="w"><div class="tp-inner">
@@ -117,6 +125,7 @@
         <button class="block icon-btn" data-act="retry" type="button" aria-label="Ván mới / New game">🔄</button>
         <button class="block icon-btn" data-act="hint" type="button" aria-label="Gợi ý / Hint">💡</button>
         <button class="block icon-btn" data-act="hear" type="button" aria-label="Nghe lại / Hear again">🔊</button>
+        <button class="block icon-btn tp-replay" data-act="replay" type="button" aria-label="Xem lại ván / Watch again">🎬</button>
       </div>
     </div></div>
   </div>
@@ -127,6 +136,7 @@
     <div class="stars">⭐</div>
     <div class="row">
       <button class="block icon-btn" id="winMap" aria-label="Về làng / Back to levels">🏠</button>
+      <button class="block icon-btn" id="winReplay" hidden aria-label="Xem lại ván / Watch again">🎬</button>
       <button class="big-btn" id="winNext" aria-label="Màn tiếp / Next level">▶</button>
     </div>
   </div>
@@ -264,6 +274,7 @@
 <script src="js/core/chess.js"></script>
 <script src="js/core/levels.js"></script>
 <script src="js/core/vocab.js"></script>
+<script src="js/core/review.js"></script>
 <script src="js/core/profile-io.js"></script>
 <script src="js/core/voice-lines.js"></script>
 <script src="js/core/cloud-sync.js"></script>
@@ -279,6 +290,7 @@
 <script src="js/game/play.js"></script>
 <script src="js/game/garden.js"></script>
 <script src="js/game/stickers.js"></script>
+<script src="js/game/replay.js"></script>
 <script src="js/game/duo.js"></script>
 <script src="js/game/table.js"></script>
 <script src="js/game/coach.js"></script>

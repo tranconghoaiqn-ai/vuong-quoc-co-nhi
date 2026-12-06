@@ -97,7 +97,7 @@ test("parent corner shows backup, install help and the praise recording studio",
   await page.eval(`openParent(); 1`);
   await until(`$("parent").classList.contains("on")`);
   const r = await page.eval(`({ install: $("installNote").textContent.length > 10, version: $("appVersion").textContent, sync: $("syncNote").textContent })`);
-  assert.ok(r.install); assert.match(r.version, /1\.3\.0/); assert.match(r.sync, /Sao lưu/);
+  assert.ok(r.install); assert.match(r.version, /1\.4\.0/); assert.match(r.sync, /Sao lưu/);
   await page.eval(`$("exportBtn").click(); 1`);
   assert.match(await page.eval(`$("backupNote").textContent`), /co-nhi-tien-do-/);
   await snap("parent-corner");
@@ -246,6 +246,36 @@ test("the sticker book trades 2 stars for a sticker and keeps it in the backup",
   const exp = await page.eval("JSON.stringify(ProfileIO.makeExport(DATA, APP.version))");
   assert.match(exp, /"stickers":\["animals-0"\]|"stickers":\["[a-z]+-\d"\]/);
   await snap("stickers");
+  assert.deepEqual(errors, []);
+});
+
+test("game review: a finished arena game is kept and replayed move by move with comments", { skip }, async () => {
+  await page.size(1280, 800);
+  await page.eval(`openWorld(true); startLevel("a", 0, false, true); 1`);
+  await until("on('game') && G && G.lv.arena");
+  /* plays three white moves and the bot's answers straight through the rules, then ends the game */
+  await page.eval(`(() => {
+    G.hist = [];
+    for (let k = 0; k < 6; k++) { const side = k % 2 ? "b" : "w", ms = Chess.legal(G.s, side); if (!ms.length) break; const m = ms[0]; G.hist.push(m); G.s = Chess.apply(G.s, m); }
+    fail(T.draw);
+  })(); 1`);
+  assert.ok(await page.eval("me().replays.length >= 1"));
+  assert.equal(await page.eval(`(openWorld(true), $("replayBtn").hidden)`), false, "the 🎬 button shows on the map");
+  await page.eval(`$("replayBtn").click(); 1`);
+  await until("on('game') && Replay.on && !$('reviewBar').hidden");
+  const n = await page.eval("Replay.notes.length");
+  assert.ok(n >= 2);
+  await page.eval(`$("rvNext").click(); 1`);
+  await until("Replay.at === 1 && !G.busy");
+  await page.eval(`$("rvNext").click(); 1`);
+  await until("Replay.at === 2 && !G.busy");
+  assert.match(await page.eval(`$("rvCount").textContent`), /2 \/ /);
+  await snap("review");
+  await page.eval(`$("rvPrev").click(); 1`);
+  assert.equal(await page.eval("Replay.at"), 1);
+  await page.eval(`$("toLand").click(); 1`);
+  await until("on('world')");
+  assert.equal(await page.eval(`$("reviewBar").hidden`), true);
   assert.deepEqual(errors, []);
 });
 

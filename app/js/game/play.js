@@ -194,6 +194,7 @@ async function doMove(m, remote) {
   const before = G.s.sq[m.from], was = before.t, side = before.s, token = G;
   const ev = { cap: m.cap !== undefined, star: false, promo: false };
   if (ev.cap) { if (G.pvp) G.pvp.caps[side].push(G.s.sq[m.cap].t); V.remove(m.cap); }
+  if (G.lv.bot || G.pvp) (G.hist = G.hist || []).push(m);
   G.s = Chess.apply(G.s, m); G.n++;
   if (G.pvp && G.pvp.mode === "net" && !remote) sendMove(m);
   if (side === "w") { G.hint = 0; const p = me(); if (p) { stat(p).moves++; dayLog(p).moves++; } }
@@ -269,6 +270,7 @@ function fail(msg, lost) {
     save();
   }
   Bridge.emit("level-fail", { key: G.key, lost: !!lost });
+  Replay.keep(lost ? "lose" : "draw");
   if (G.lv.arena && lost) { mood("🤗"); say({ vi: msg.vi + " " + T.botWon.vi, en: msg.en + " " + T.botWon.en }); } else say(msg);
   const token = G;
   setTimeout(() => { if (G === token && on("game")) startLevel(token.li, token.i, false); }, G.lv.arena ? 7000 : 4500);
@@ -289,12 +291,13 @@ function win(ev) {
   }
   failedKey = null;
   Bridge.emit("level-win", { key: G.key, moves: G.n, done: p ? Object.keys(p.done).length : 0, total: TOTAL });
+  Replay.keep("win"); $("winReplay").hidden = !(G.hist && G.hist.length >= 2);
   sfx.win(); confetti(); V.cheer(); mood("👏");
   const tail = G.lv.arena ? T.botLost : last ? T.landDone : G.goalHit ? TD.goalDone : rand(T.win);
   const head = G.lv.goal === "mate" ? T.mateWin : ev.promo ? T.promo : null;
   say(head ? { vi: head.vi + " " + tail.vi, en: head.en + " " + tail.en } : tail);
   $("winNext").style.display = last || (G.li === "a" && !botOpen(p || { done: {} }, G.i + 1)) ? "none" : "";
-  setTimeout(() => { if (G && G.over) $("win").classList.add("on"); }, 1500);
+  const winTk = G; setTimeout(() => { if (G === winTk && G.over && on("game")) $("win").classList.add("on"); }, 1500);
 }
 function confetti() {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;

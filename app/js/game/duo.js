@@ -92,10 +92,11 @@ function pvpHint() {
 function pvpEnd(msg, winner) {
   G.over = true; sfx.win(); confetti(); V.cheer(); say(msg);
   const p = me(); if (p) { dayLog(p).duo = (dayLog(p).duo || 0) + 1; save(); }
+  Replay.keep(winner || "draw"); $("winReplay").hidden = !(G.hist && G.hist.length >= 2);
   Bridge.emit("duo-end", { kind: G.pvp.kind, winner: winner || null, moves: G.n });
   if (G.pvp.table) return Table.end(winner);
   $("winNext").style.display = "none";
-  setTimeout(() => { if (G && G.over) $("win").classList.add("on"); }, 1500);
+  const winTk = G; setTimeout(() => { if (G === winTk && G.over && on("game")) $("win").classList.add("on"); }, 1500);
 }
 function pvpAfter(side, ev) {
   const s = G.s, opp = side === "w" ? "b" : "w", winMsg = side === "w" ? TD.wWin : TD.bWin;

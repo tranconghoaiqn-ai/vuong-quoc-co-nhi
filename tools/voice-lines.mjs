@@ -13,13 +13,13 @@ const require = createRequire(import.meta.url);
 
 export function loadGameText() {
   const ctx = vm.createContext({});
-  for (const f of ["js/core/levels.js", "js/core/vocab.js", "js/game/text.js"]) vm.runInContext(readFileSync(join(APP, f), "utf8"), ctx, { filename: f });
-  return vm.runInContext("({ PN, T, TD, LANDS, BOTS, VOCAB })", ctx);
+  for (const f of ["js/core/levels.js", "js/core/vocab.js", "js/core/chess.js", "js/core/review.js", "js/game/text.js"]) vm.runInContext(readFileSync(join(APP, f), "utf8"), ctx, { filename: f });
+  return vm.runInContext("({ PN, T, TD, LANDS, BOTS, VOCAB, Review })", ctx);
 }
 
 export function collectLines() {
   const VL = require(join(APP, "js/core/voice-lines.js"));
-  const { PN, T, TD, LANDS, BOTS, VOCAB } = loadGameText();
+  const { PN, T, TD, LANDS, BOTS, VOCAB, Review } = loadGameText();
   const out = new Map();
   const add = (lang, text, src) => { for (const s of VL.sentences(text)) { const id = VL.lineId(lang, s); if (!out.has(id)) out.set(id, { id, lang, text: s, src }); } };
   const both = (o, src) => { if (o && o.vi) add("vi", o.vi, src); if (o && o.en) add("en", o.en, src); };
@@ -78,6 +78,8 @@ export function collectLines() {
   both({ vi: "Mỗi " + COST + " ngôi sao đổi được một nhãn dán. Chọn nhãn dán bạn thích nào!", en: "Every " + COST + " stars buy one sticker. Pick one you like!" }, "sticker");
   for (let need = 1; need <= COST; need++) both({ vi: "Cần thêm " + need + " ngôi sao nữa. Qua thêm màn chơi để có sao nhé!", en: "You need " + need + " more " + (need > 1 ? "stars" : "star") + ". Finish more levels to earn stars!" }, "sticker");
   both({ vi: "Sổ nhãn dán của bạn đây! Chạm vào nhãn dán để nghe tên nhé.", en: "Here is your sticker book! Tap a sticker to hear its name." }, "sticker");
+  /* game review: Little Dragon's comment on each kind of move, for every piece and side */
+  Review.phrases().forEach(m => both(m, "review"));
   LANDS.filter(L => L.free).forEach(L => L.levels.forEach(lv => both(lv.t, "level")));
   return [...out.values()];
 }

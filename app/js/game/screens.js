@@ -72,7 +72,7 @@ function openWorld(quiet) {
   ab.classList.add("wide"); ab.onclick = () => { sfx.tap(); openArena(); }; box.append(ab);
   const db2 = card(DUO.css, "🤝", null, tx(TD.title), freshRoom() && MATCH.host !== DEV ? "📡" : "👫", true, false);
   db2.classList.add("wide"); db2.onclick = () => { sfx.tap(); openDuo(); }; box.append(db2);
-  Stickers.wallet();
+  Stickers.wallet(); Replay.button();
   const c = coachPick(p), done = dayLog(p).done, st = streak(p);
   $("coachBtn").textContent = "▶ " + c.label;
   $("coachBtn").onclick = () => { sfx.tap(); if (c.ease) lvLog(p, c.ease).eased = true; startLevel(c.li, c.i, true); };
