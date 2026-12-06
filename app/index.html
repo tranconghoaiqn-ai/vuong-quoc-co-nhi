@@ -37,7 +37,7 @@
 
 <section class="screen" id="world">
   <h2 id="worldTitle">Vương Quốc Cờ Nhí</h2>
-  <div id="coachRow"><button class="big-btn" id="coachBtn" aria-label="Rồng Nhỏ gợi ý / Dragon suggests">▶</button><span id="goal" aria-label="Mục tiêu hôm nay / Today&apos;s goal"></span></div>
+  <div id="coachRow"><button class="big-btn" id="coachBtn" aria-label="Rồng Nhỏ gợi ý / Dragon suggests">▶</button><button class="block" id="stickerBtn" type="button" aria-label="Sổ nhãn dán / Sticker book">📒 <span id="starWallet"></span></button><span id="goal" aria-label="Mục tiêu hôm nay / Today&apos;s goal"></span></div>
   <div id="lands"></div>
   <div id="worldTalk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
 </section>
@@ -74,6 +74,14 @@
   </div>
 </section>
 
+<section class="screen" id="stickers">
+  <button class="block icon-btn back" id="stBack" aria-label="Về bản đồ / Back to map">🗺️</button>
+  <h2 id="stTitle">Sổ Nhãn Dán</h2>
+  <div id="stWallet"></div>
+  <div id="stTabs"></div>
+  <div id="stGrid"></div>
+</section>
+
 <section class="screen" id="game">
   <canvas id="board3d"></canvas>
   <div id="side">
@@ -87,6 +95,7 @@
     <div class="bubble" aria-live="polite"></div>
   </div>
   <div id="stage"><div id="wordChip" aria-hidden="true"></div></div>
+  <div id="numPad" hidden></div>
   <div id="tablePanels">
     <div class="tp" id="tpB" data-side="b"><div class="tp-inner">
       <div class="tp-head"><span class="tp-dot">🟣</span><span class="tp-name"></span><span class="tp-turn"></span></div>
@@ -254,6 +263,7 @@
 <script src="js/vendor/supabase.min.js"></script>
 <script src="js/core/chess.js"></script>
 <script src="js/core/levels.js"></script>
+<script src="js/core/vocab.js"></script>
 <script src="js/core/profile-io.js"></script>
 <script src="js/core/voice-lines.js"></script>
 <script src="js/core/cloud-sync.js"></script>
@@ -267,6 +277,8 @@
 <script src="js/game/board3d.js"></script>
 <script src="js/game/screens.js"></script>
 <script src="js/game/play.js"></script>
+<script src="js/game/garden.js"></script>
+<script src="js/game/stickers.js"></script>
 <script src="js/game/duo.js"></script>
 <script src="js/game/table.js"></script>
 <script src="js/game/coach.js"></script>

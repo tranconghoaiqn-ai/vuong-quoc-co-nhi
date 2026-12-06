@@ -2,7 +2,7 @@
 /* ================= 3D world ================= */
 const V = (() => {
   let renderer, scene, camera, boardG, markG, hintG, envG, dragon, ray, canvas, cols = 1, rows = 1, ok = false, zoomK = 1;
-  const pieces = new Map(), stars = new Map(), tweens = [], clouds = [], sparks = [];
+  const pieces = new Map(), stars = new Map(), balloons = new Map(), tweens = [], clouds = [], sparks = [];
   let selIdx = -1, onTap = null, flipped = false;
   /* table view: two players face to face over a tablet. yaw turns the camera around the board (0 = from white's side),
      roll turns the picture on screen (0 = the player sits at the bottom edge, PI/2 = at the left edge). */
@@ -169,7 +169,7 @@ const V = (() => {
   }
   function build(s, starSet, lv, tile, flip) {
     if (!ok) return;
-    boardG.clear(); pieces.clear(); stars.clear(); tweens.length = 0; sparks.length = 0; selIdx = -1;
+    boardG.clear(); pieces.clear(); stars.clear(); balloons.clear(); tweens.length = 0; sparks.length = 0; selIdx = -1;
     cols = s.cols; rows = s.rows; flipped = !!flip; boardG.rotation.y = flipped ? Math.PI : 0;
     buildEnv(tile);
     const frame = new THREE.Mesh(new THREE.BoxGeometry(cols + .7, .36, rows + .7), mat(0xc4853f, { roughness: .6 })); frame.position.y = -.4; frame.receiveShadow = true; frame.castShadow = true; boardG.add(frame);
@@ -203,6 +203,22 @@ const V = (() => {
     const m = new THREE.Mesh(starGeo, mat(0xffc21a, { emissive: 0xd98a00, emissiveIntensity: .55, roughness: .25 }));
     m.position.set(px(i), .5, pz(i)); m.castShadow = true; m.userData.idx = i; boardG.add(m); stars.set(i, m);
   }
+  /* Word Garden balloons: a coloured ball on a string, tappable like a square */
+  function balloon(i, color) {
+    if (!ok) return;
+    const g = new THREE.Group(); g.position.set(px(i), 0, pz(i)); g.userData.idx = i;
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(.3, 24, 18), mat(color, { roughness: .25 })); ball.scale.y = 1.15; ball.position.y = .78; ball.castShadow = true; ball.userData.idx = i; g.add(ball);
+    const knot = new THREE.Mesh(new THREE.ConeGeometry(.06, .08, 8), mat(color)); knot.position.y = .42; knot.rotation.x = Math.PI; g.add(knot);
+    const str = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .4, 4), basic(0x6b7090)); str.position.y = .2; g.add(str);
+    const shine = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), basic(0xffffff, { transparent: true, opacity: .7 })); shine.position.set(-.1, .92, .2); g.add(shine);
+    g.userData.phase = i * .7; boardG.add(g); balloons.set(i, g);
+  }
+  function pop(i, color) {
+    const g = balloons.get(i); if (!ok || !g) return; balloons.delete(i); g.userData.idx = undefined; burst(i, color || 0xffffff);
+    tween(260, k => { g.scale.setScalar(1 + k * .6); g.position.y = k * .4; }).then(() => boardG.remove(g));
+  }
+  function clearBalloons() { balloons.forEach(g => boardG.remove(g)); balloons.clear(); }
+  function wiggle(i) { const g = balloons.get(i); if (ok && g) tween(500, k => { g.rotation.z = Math.sin(k * Math.PI * 4) * .25 * (1 - k); }); }
   function tween(dur, fn) { return new Promise(res => tweens.push({ s: performance.now(), dur, fn, res })); }
   function burst(i, color) {
     if (!ok) return;
@@ -281,6 +297,7 @@ const V = (() => {
       u.blink -= dt;
       if (u.blink < 0) { const c = u.blink > -.14; for (const e of u.eyes) e.scale.y = c ? .12 : 1; if (!c) u.blink = 2.5 + Math.random() * 5; }
     });
+    balloons.forEach(g => { g.position.y = Math.sin(sec * 1.8 + g.userData.phase) * .06; });
     stars.forEach(m => { m.rotation.y = sec * 1.6; m.position.y = .5 + Math.sin(sec * 2.4 + m.position.x) * .07; });
     for (const g of [markG, hintG]) if (g) for (const m of g.children) if (!m.userData.still) m.scale.setScalar(1 + Math.sin(sec * (m.userData.fast ? 11 : 5)) * (m.userData.fast ? .26 : .13));
     for (let i = sparks.length - 1; i >= 0; i--) {
@@ -298,6 +315,6 @@ const V = (() => {
     }
     renderer.render(scene, camera);
   }
-  return { init, build, fit, setView, move, remove, promote, takeStar, marks, hint, select, nudge, shake, cheer, burst, portrait, set onTap(f) { onTap = f; }, get ok() { return ok; } };
+  return { init, build, fit, setView, balloon, pop, clearBalloons, wiggle, star: addStar, move, remove, promote, takeStar, marks, hint, select, nudge, shake, cheer, burst, portrait, set onTap(f) { onTap = f; }, get ok() { return ok; } };
 })();
 

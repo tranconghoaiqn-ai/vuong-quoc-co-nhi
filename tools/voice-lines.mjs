@@ -13,13 +13,13 @@ const require = createRequire(import.meta.url);
 
 export function loadGameText() {
   const ctx = vm.createContext({});
-  for (const f of ["js/core/levels.js", "js/game/text.js"]) vm.runInContext(readFileSync(join(APP, f), "utf8"), ctx, { filename: f });
-  return vm.runInContext("({ PN, T, TD, LANDS, BOTS })", ctx);
+  for (const f of ["js/core/levels.js", "js/core/vocab.js", "js/game/text.js"]) vm.runInContext(readFileSync(join(APP, f), "utf8"), ctx, { filename: f });
+  return vm.runInContext("({ PN, T, TD, LANDS, BOTS, VOCAB })", ctx);
 }
 
 export function collectLines() {
   const VL = require(join(APP, "js/core/voice-lines.js"));
-  const { PN, T, TD, LANDS, BOTS } = loadGameText();
+  const { PN, T, TD, LANDS, BOTS, VOCAB } = loadGameText();
   const out = new Map();
   const add = (lang, text, src) => { for (const s of VL.sentences(text)) { const id = VL.lineId(lang, s); if (!out.has(id)) out.set(id, { id, lang, text: s, src }); } };
   const both = (o, src) => { if (o && o.vi) add("vi", o.vi, src); if (o && o.en) add("en", o.en, src); };
@@ -44,6 +44,41 @@ export function collectLines() {
     ["để chiếu Vua tím", "to check the purple King"], ["để cứu Vua của mình", "to save our King"], ["để chạy khỏi nguy hiểm", "to get away from danger"],
     ["theo mũi tên hồng, đó là một nước đi tốt", "along the pink arrow, that is a good move"]].concat(pieces.map(q => ["để bắt bạn " + PN[q].vi + " tím", "to capture the purple " + PN[q].en]));
   pieces.forEach(k => reasons.forEach(([vi, en]) => both({ vi: "Đi bạn " + PN[k].vi + " này " + vi + " nhé!", en: "Move this " + PN[k].en + " " + en + "!" }, "why")));
+  /* Word Garden: the same sentences garden.js and stickers.js build */
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1), rights = T.right;
+  const C = Object.values(VOCAB.COLORS), D = Object.values(VOCAB.DIRS), N = VOCAB.NUMBERS;
+  for (const c of C) {
+    both({ vi: "Quả bóng màu " + c.vi + " ở đâu? Chạm vào quả bóng màu " + c.vi + " nào!", en: "Where is the " + c.en + " balloon? Tap the " + c.en + " balloon!" }, "garden");
+    both({ vi: "Đây là màu " + c.vi + ". Mình tìm màu " + c.vi + " nhé!", en: "This is " + c.en + ". Let's find " + c.en + "!" }, "garden");
+    ["Màu " + c.vi + " tiếng Anh là", "Màu " + c.vi + " là", "Đây là màu " + c.vi + ",", "Mình tìm màu"].forEach(t => add("vi", t, "garden"));
+    add("en", c.en + ".", "garden"); add("en", c.en, "garden");
+  }
+  for (const d of D) {
+    both({ vi: "Đưa Đức Vua đi " + d.vi + " một ô nào!", en: "Move the King one square " + d.en + "!" }, "garden");
+    both({ vi: "Vua đã đi " + d.vi + ".", en: "The King went " + d.en + "." }, "garden");
+    both({ vi: "Đó là đi " + d.vi + ". Mình cần đi " + d.vi + " nhé!", en: "That is " + d.en + ". We need to go " + d.en + "!" }, "garden");
+    [cap(d.vi) + " tiếng Anh là", cap(d.vi) + " là", "Đưa Vua đi", "Đó là đi " + d.vi + ",", "Mình cần đi"].forEach(t => add("vi", t, "garden"));
+    add("en", d.en + ".", "garden"); add("en", d.en, "garden");
+  }
+  both({ vi: "Có mấy ngôi sao? Đếm cùng Rồng Nhỏ rồi chạm vào số đúng nhé!", en: "How many stars? Count with Little Dragon, then tap the number!" }, "garden");
+  for (let n = 1; n < N.length; n++) {
+    const vis = N.slice(1, n + 1), w = N[n];
+    both({ vi: cap(vis.map(x => x.vi).join(", ")) + "! " + cap(w.vi) + " ngôi sao.", en: cap(vis.map(x => x.en).join(", ")) + "! " + cap(w.en) + (n > 1 ? " stars." : " star.") }, "garden");
+    both({ vi: "Đó là số " + w.vi + ". Chưa đúng rồi, mình đếm lại thật chậm nhé!", en: "That is " + w.en + ". Not quite, let's count again slowly!" }, "garden");
+    add("vi", "Đúng rồi! Có " + w.vi + " ngôi sao.", "garden");
+  }
+  rights.forEach(r => both(r, "garden"));
+  for (const it of VOCAB.STICKERS.flatMap(a => a.items)) {
+    both({ vi: cap(it.vi) + ".", en: cap(it.en) + "." }, "sticker");
+    both({ vi: "Bạn có nhãn dán mới: " + it.vi + "!", en: "A new sticker: " + it.en + "!" }, "sticker");
+    add("vi", cap(it.vi) + " tiếng Anh là", "sticker"); add("en", it.en + ".", "sticker");
+  }
+  add("vi", "Nhãn dán mới!", "sticker");
+  const COST = VOCAB.STICKER_COST;
+  both({ vi: "Mỗi " + COST + " ngôi sao đổi được một nhãn dán. Chọn nhãn dán bạn thích nào!", en: "Every " + COST + " stars buy one sticker. Pick one you like!" }, "sticker");
+  for (let need = 1; need <= COST; need++) both({ vi: "Cần thêm " + need + " ngôi sao nữa. Qua thêm màn chơi để có sao nhé!", en: "You need " + need + " more " + (need > 1 ? "stars" : "star") + ". Finish more levels to earn stars!" }, "sticker");
+  both({ vi: "Sổ nhãn dán của bạn đây! Chạm vào nhãn dán để nghe tên nhé.", en: "Here is your sticker book! Tap a sticker to hear its name." }, "sticker");
+  LANDS.filter(L => L.free).forEach(L => L.levels.forEach(lv => both(lv.t, "level")));
   return [...out.values()];
 }
 

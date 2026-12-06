@@ -40,3 +40,8 @@ test("merging an older file keeps local settings", () => {
 test("file name carries the date", () => {
   assert.match(ProfileIO.fileName(Date.UTC(2026, 11, 6, 12)), /^co-nhi-tien-do-2026-12-0[67]\.json$/);
 });
+
+test("merging keeps stickers bought on either device", () => {
+  const m = ProfileIO.mergeData({ profiles: [kid("a", {}, { stickers: ["animals-0"], upd: 1 })], settings: {}, ts: 1 }, { profiles: [kid("a", {}, { stickers: ["fruits-2"], upd: 2 })], settings: {}, ts: 2 });
+  assert.deepEqual(m.profiles[0].stickers.sort(), ["animals-0", "fruits-2"]);
+});

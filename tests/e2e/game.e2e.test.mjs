@@ -47,7 +47,7 @@ test("a parent can add a child profile and reach the map", { skip }, async () =>
   await page.eval(`document.querySelector(".who-card.add").click(); $("nameInput").value = "Bin"; $("addForm").requestSubmit(); 1`);
   await until("on('world')");
   assert.equal(await page.eval("me().name"), "Bin");
-  assert.equal(await page.eval("document.querySelectorAll('#lands .land-card').length"), 8);
+  assert.equal(await page.eval("document.querySelectorAll('#lands .land-card').length"), 9);
 });
 
 test("every level and every arena friend opens without errors", { skip }, async () => {
@@ -97,7 +97,7 @@ test("parent corner shows backup, install help and the praise recording studio",
   await page.eval(`openParent(); 1`);
   await until(`$("parent").classList.contains("on")`);
   const r = await page.eval(`({ install: $("installNote").textContent.length > 10, version: $("appVersion").textContent, sync: $("syncNote").textContent })`);
-  assert.ok(r.install); assert.match(r.version, /1\.2\.0/); assert.match(r.sync, /Sao lưu/);
+  assert.ok(r.install); assert.match(r.version, /1\.3\.0/); assert.match(r.sync, /Sao lưu/);
   await page.eval(`$("exportBtn").click(); 1`);
   assert.match(await page.eval(`$("backupNote").textContent`), /co-nhi-tien-do-/);
   await snap("parent-corner");
@@ -200,6 +200,53 @@ test("side by side keeps the classic layout", { skip }, async () => {
   await until("on('game')");
   assert.equal(await page.eval(`$("game").classList.contains("table")`), false);
   assert.equal(await page.eval(`getComputedStyle($("side")).display !== "none"`), true);
+});
+
+async function gardenRounds(li, i, answer) {
+  await page.eval(`openWorld(true); startLevel(${li}, ${i}); 1`);
+  await until("on('game') && G.key === " + JSON.stringify(li + "-" + i) + " || on('game') && G.li === " + li + " && G.i === " + i);
+  for (let k = 0; k < 8; k++) {
+    await until("G.over || (G.want && !G.busy)", 20000);
+    if (await page.eval("G.over")) break;
+    await page.eval(answer);
+  }
+  await until("G.over", 20000);
+  return page.eval("!!me().done[G.key]");
+}
+test("Word Garden: balloons by colour, counting stars, moving the King by direction", { skip }, async () => {
+  await page.size(1280, 800);
+  const li = await page.eval("LANDS.findIndex(L => L.free)");
+  assert.ok(li > 0, "Word Garden land is missing");
+  await page.eval(`openWorld(true); startLevel(${li}, 0); 1`);
+  await until("on('game') && G.want && !G.busy", 20000);
+  const wrong0 = await page.eval("stat(me()).wrong");
+  await page.eval(`(() => { for (const [i, k] of G.items) if (k !== G.want) return Garden.tap(i); })(); 1`);
+  assert.equal(await page.eval("stat(me()).wrong"), wrong0 + 1, "a wrong balloon should count as a mistake");
+  assert.equal(await page.eval("G.left"), 3, "a wrong balloon must not count as a round");
+  await snap("garden-color");
+  assert.equal(await gardenRounds(li, 0, `(() => { for (const [i, k] of G.items) if (k === G.want) return Garden.tap(i); })(); 1`), true);
+  await page.eval(`$("win").classList.remove("on"); 1`);
+  assert.equal(await gardenRounds(li, 1, `(() => { if ($("numPad").hidden) throw new Error("number pad hidden"); $("numPad").children[G.want - 1].click(); })(); 1`), true);
+  await page.eval(`$("win").classList.remove("on"); 1`);
+  await snap("garden-count");
+  assert.equal(await gardenRounds(li, 2, `(() => { const d = VOCAB.DIRS[G.want], c = G.s.cols; Garden.tap((Math.floor(G.king / c) + d.dr) * c + (G.king % c) + d.dc); })(); 1`), true);
+  await page.eval(`$("win").classList.remove("on"); 1`);
+  assert.deepEqual(errors, []);
+});
+
+test("the sticker book trades 2 stars for a sticker and keeps it in the backup", { skip }, async () => {
+  await page.eval("Stickers.open(); 1");
+  await until("on('stickers')");
+  const before = await page.eval("Stickers.balance(me())");
+  assert.ok(before >= 2, "expected at least 2 stars, got " + before);
+  await page.eval(`document.querySelector("#stGrid .st-card.can").click(); 1`);
+  assert.equal(await page.eval("me().stickers.length"), 1);
+  assert.equal(await page.eval("Stickers.balance(me())"), before - 2);
+  assert.equal(await page.eval(`document.querySelectorAll("#stGrid .st-card.has").length`), 1);
+  const exp = await page.eval("JSON.stringify(ProfileIO.makeExport(DATA, APP.version))");
+  assert.match(exp, /"stickers":\["animals-0"\]|"stickers":\["[a-z]+-\d"\]/);
+  await snap("stickers");
+  assert.deepEqual(errors, []);
 });
 
 test("the service worker caches every file for offline play", { skip }, async () => {

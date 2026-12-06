@@ -55,8 +55,8 @@ Theo `HUONG-DAN-GITHUB-PAGES.md`. Sau đó cài lên Tab S9 Ultra và máy tính
 
 ### Giai đoạn 3: nội dung và hình ảnh (2 đến 4 tuần)
 - Làm lại Rồng Nhỏ và quân cờ (mô hình glTF thay cho hình ghép), thêm nhạc nền có nút tắt.
-- Phim ngắn cho từng quân, từ vựng mới (màu, số đếm, hướng đi) dùng lại khung trò chơi gọi tên.
-- Xem lại ván đấu có Rồng Nhỏ nhận xét (đã lưu được nước đi trong chế độ hai máy, mở rộng sang mọi ván), nhãn dán đổi bằng sao.
+- Đã làm (v1.3.0, 06/12/2026): vùng đất **Vườn Từ Vựng** (8 màn: bóng bay theo màu, đếm sao bấm số, đưa Vua đi lên/xuống/trái/phải), mở sẵn không cần qua vùng trước; **Sổ Nhãn Dán** 3 album × 8 nhãn, 2⭐ một nhãn, chạm để nghe tên tiếng Anh, nhãn dán được sao lưu và đồng bộ.
+- Còn lại: phim ngắn cho từng quân, xem lại ván đấu có Rồng Nhỏ nhận xét.
 - Nên nâng Three.js lên bản mới và chuyển sang ES module ở giai đoạn này, có test bảo vệ.
 
 ### Giai đoạn 4a: tài khoản gia đình và đồng bộ (đã làm, 06/12/2026)

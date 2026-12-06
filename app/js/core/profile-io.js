@@ -40,6 +40,7 @@
     p.done = Object.assign({}, older.done || {}, newer.done || {});
     ["games", "wins", "created"].forEach(function (k) { if (k in a || k in b) p[k] = k === "created" ? Math.min(a[k] || Infinity, b[k] || Infinity) : num(a[k], b[k]); });
     if (p.created === Infinity) delete p.created;
+    if (a.stickers || b.stickers) p.stickers = Array.from(new Set([].concat(older.stickers || [], newer.stickers || [])));
     if (a.st || b.st) { p.st = {}; var ks = Object.keys(Object.assign({}, a.st || {}, b.st || {})); ks.forEach(function (k) { p.st[k] = num((a.st || {})[k], (b.st || {})[k]); }); }
     if (a.lv || b.lv) {
       p.lv = {};

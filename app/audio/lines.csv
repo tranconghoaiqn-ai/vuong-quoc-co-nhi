@@ -391,6 +391,40 @@ vi-23e0d4d2,vi,"Đây là ván cờ vua thật với đầy đủ các quân!",a
 vi-5fe812bc,vi,"Rồng Nhỏ luôn ở bên giúp bạn.",audio/vi/vi-5fe812bc.mp3,,level
 en-d14c35ef,en,"This is a real chess game with all the pieces!",audio/en/en-d14c35ef.mp3,,level
 en-31206d8e,en,"Little Dragon is here to help you.",audio/en/en-31206d8e.mp3,,level
+vi-07ab60e7,vi,"Hôm nay mình học tiếp ở Vườn Từ Vựng nhé!",audio/vi/vi-07ab60e7.mp3,,coachNext
+en-16c96ab8,en,"Today let's keep learning in Word Garden!",audio/en/en-16c96ab8.mp3,,coachNext
+vi-b5f42bca,vi,"Chào mừng tới Vườn Từ Vựng!",audio/vi/vi-b5f42bca.mp3,,level
+vi-de0a0fc1,vi,"Hôm nay mình học tên các màu bằng tiếng Anh.",audio/vi/vi-de0a0fc1.mp3,,level
+vi-a961742d,vi,"Nghe Rồng Nhỏ gọi màu, rồi chạm vào quả bóng đúng màu nhé!",audio/vi/vi-a961742d.mp3,,level
+en-207cd734,en,"Welcome to the Word Garden!",audio/en/en-207cd734.mp3,,level
+en-178fa799,en,"Today we learn colours in English.",audio/en/en-178fa799.mp3,,level
+en-56a34d06,en,"Listen to Little Dragon, then tap the balloon of that colour!",audio/en/en-56a34d06.mp3,,level
+vi-49dff26a,vi,"Mình cùng đếm ngôi sao bằng tiếng Anh nhé!",audio/vi/vi-49dff26a.mp3,,level
+vi-3620a4ff,vi,"Đếm xong, chạm vào con số đúng ở dưới.",audio/vi/vi-3620a4ff.mp3,,level
+en-305771c2,en,"Let's count the stars in English!",audio/en/en-305771c2.mp3,,level
+en-2e9c0f4f,en,"Then tap the right number below.",audio/en/en-2e9c0f4f.mp3,,level
+vi-3f4a03bc,vi,"Đức Vua muốn đi dạo!",audio/vi/vi-3f4a03bc.mp3,,level
+vi-7f1170da,vi,"Nghe Rồng Nhỏ nói hướng, rồi chạm vào ô để đưa Vua đi đúng hướng nhé.",audio/vi/vi-7f1170da.mp3,,level
+en-f39eee24,en,"The King wants a walk!",audio/en/en-f39eee24.mp3,,level
+en-2ff918b4,en,"Listen for the direction, then tap a square to move the King that way.",audio/en/en-2ff918b4.mp3,,level
+vi-c1558558,vi,"Thêm hai màu mới: xanh lá và tím.",audio/vi/vi-c1558558.mp3,,level
+vi-117c0ecc,vi,"Tìm đúng quả bóng nào!",audio/vi/vi-117c0ecc.mp3,,level
+en-446fdf71,en,"Two new colours: green and purple.",audio/en/en-446fdf71.mp3,,level
+en-4e6e1d96,en,"Find the right balloon!",audio/en/en-4e6e1d96.mp3,,level
+vi-99d77f55,vi,"Lần này có tới năm ngôi sao.",audio/vi/vi-99d77f55.mp3,,level
+vi-2c1c1a52,vi,"Đếm thật chậm nhé!",audio/vi/vi-2c1c1a52.mp3,,level
+en-e5ce4fe9,en,"This time there can be five stars.",audio/en/en-e5ce4fe9.mp3,,level
+en-c0378510,en,"Count slowly!",audio/en/en-c0378510.mp3,,level
+vi-715eaf3b,vi,"Bây giờ Vua đi được cả sang trái và sang phải.",audio/vi/vi-715eaf3b.mp3,,level
+vi-f49a95a8,vi,"Nghe kỹ nhé!",audio/vi/vi-f49a95a8.mp3,,level
+en-e042f21a,en,"Now the King can go left and right too.",audio/en/en-e042f21a.mp3,,level
+en-31cd1a51,en,"Listen carefully!",audio/en/en-31cd1a51.mp3,,level
+vi-9f032138,vi,"Vườn bóng bảy màu!",audio/vi/vi-9f032138.mp3,,level
+vi-5b6a1cb8,vi,"Thêm màu cam và màu hồng.",audio/vi/vi-5b6a1cb8.mp3,,level
+en-3bc7d107,en,"A rainbow garden!",audio/en/en-3bc7d107.mp3,,level
+en-d8ccaeb2,en,"Orange and pink join in.",audio/en/en-d8ccaeb2.mp3,,level
+vi-080a573b,vi,"Thử thách cuối: đếm tới sáu ngôi sao!",audio/vi/vi-080a573b.mp3,,level
+en-f208238e,en,"Last challenge: count up to six stars!",audio/en/en-f208238e.mp3,,level
 vi-857c71c3,vi,"Thử chạm vào bạn Tốt đang nhảy xem!",audio/vi/vi-857c71c3.mp3,,hint2
 en-d17a3e80,en,"Try tapping the Pawn that is hopping!",audio/en/en-d17a3e80.mp3,,hint2
 vi-e4a25c31,vi,"Thử chạm vào bạn Xe đang nhảy xem!",audio/vi/vi-e4a25c31.mp3,,hint2
@@ -667,3 +701,368 @@ vi-1c72e567,vi,"Đi bạn Vua này để bắt bạn Hoàng Hậu tím nhé!",au
 en-290e1abb,en,"Move this King to capture the purple Queen!",audio/en/en-290e1abb.mp3,,why
 vi-4976eaa5,vi,"Đi bạn Vua này để bắt bạn Vua tím nhé!",audio/vi/vi-4976eaa5.mp3,,why
 en-cd91e6d8,en,"Move this King to capture the purple King!",audio/en/en-cd91e6d8.mp3,,why
+vi-fee9d3cd,vi,"Quả bóng màu đỏ ở đâu?",audio/vi/vi-fee9d3cd.mp3,,garden
+vi-3b4ce0ed,vi,"Chạm vào quả bóng màu đỏ nào!",audio/vi/vi-3b4ce0ed.mp3,,garden
+en-66e5e555,en,"Where is the red balloon?",audio/en/en-66e5e555.mp3,,garden
+en-41978a07,en,"Tap the red balloon!",audio/en/en-41978a07.mp3,,garden
+vi-33937e0d,vi,"Đây là màu đỏ.",audio/vi/vi-33937e0d.mp3,,garden
+vi-019ebe94,vi,"Mình tìm màu đỏ nhé!",audio/vi/vi-019ebe94.mp3,,garden
+en-938bf3f1,en,"This is red.",audio/en/en-938bf3f1.mp3,,garden
+en-6200a32e,en,"Let's find red!",audio/en/en-6200a32e.mp3,,garden
+vi-cc12bcf2,vi,"Màu đỏ tiếng Anh là",audio/vi/vi-cc12bcf2.mp3,,garden
+vi-d4c8355c,vi,"Màu đỏ là",audio/vi/vi-d4c8355c.mp3,,garden
+vi-31937ae7,vi,"Đây là màu đỏ,",audio/vi/vi-31937ae7.mp3,,garden
+vi-546564cc,vi,"Mình tìm màu",audio/vi/vi-546564cc.mp3,,garden
+en-350addad,en,"red.",audio/en/en-350addad.mp3,,garden
+en-e6e22b91,en,"red",audio/en/en-e6e22b91.mp3,,garden
+vi-4612c012,vi,"Quả bóng màu vàng ở đâu?",audio/vi/vi-4612c012.mp3,,garden
+vi-39c03646,vi,"Chạm vào quả bóng màu vàng nào!",audio/vi/vi-39c03646.mp3,,garden
+en-0052420c,en,"Where is the yellow balloon?",audio/en/en-0052420c.mp3,,garden
+en-44f4f70a,en,"Tap the yellow balloon!",audio/en/en-44f4f70a.mp3,,garden
+vi-c0493bda,vi,"Đây là màu vàng.",audio/vi/vi-c0493bda.mp3,,garden
+vi-29e32bff,vi,"Mình tìm màu vàng nhé!",audio/vi/vi-29e32bff.mp3,,garden
+en-c1d5a848,en,"This is yellow.",audio/en/en-c1d5a848.mp3,,garden
+en-9a35d387,en,"Let's find yellow!",audio/en/en-9a35d387.mp3,,garden
+vi-2c2ebcc1,vi,"Màu vàng tiếng Anh là",audio/vi/vi-2c2ebcc1.mp3,,garden
+vi-fee1e2ff,vi,"Màu vàng là",audio/vi/vi-fee1e2ff.mp3,,garden
+vi-be4938b4,vi,"Đây là màu vàng,",audio/vi/vi-be4938b4.mp3,,garden
+en-8cff24b4,en,"yellow.",audio/en/en-8cff24b4.mp3,,garden
+en-c5eb08d2,en,"yellow",audio/en/en-c5eb08d2.mp3,,garden
+vi-a4c035da,vi,"Quả bóng màu xanh dương ở đâu?",audio/vi/vi-a4c035da.mp3,,garden
+vi-fb2f7956,vi,"Chạm vào quả bóng màu xanh dương nào!",audio/vi/vi-fb2f7956.mp3,,garden
+en-298c7b08,en,"Where is the blue balloon?",audio/en/en-298c7b08.mp3,,garden
+en-2d7d793e,en,"Tap the blue balloon!",audio/en/en-2d7d793e.mp3,,garden
+vi-1f50970a,vi,"Đây là màu xanh dương.",audio/vi/vi-1f50970a.mp3,,garden
+vi-87f7aca7,vi,"Mình tìm màu xanh dương nhé!",audio/vi/vi-87f7aca7.mp3,,garden
+en-5e36a5c8,en,"This is blue.",audio/en/en-5e36a5c8.mp3,,garden
+en-6a77ce63,en,"Let's find blue!",audio/en/en-6a77ce63.mp3,,garden
+vi-afca4c79,vi,"Màu xanh dương tiếng Anh là",audio/vi/vi-afca4c79.mp3,,garden
+vi-dd7cd3e7,vi,"Màu xanh dương là",audio/vi/vi-dd7cd3e7.mp3,,garden
+vi-1d5093e4,vi,"Đây là màu xanh dương,",audio/vi/vi-1d5093e4.mp3,,garden
+en-93eb8fb4,en,"blue.",audio/en/en-93eb8fb4.mp3,,garden
+en-f77bd1d2,en,"blue",audio/en/en-f77bd1d2.mp3,,garden
+vi-cffc2ddb,vi,"Quả bóng màu xanh lá ở đâu?",audio/vi/vi-cffc2ddb.mp3,,garden
+vi-badf3adb,vi,"Chạm vào quả bóng màu xanh lá nào!",audio/vi/vi-badf3adb.mp3,,garden
+en-00a46779,en,"Where is the green balloon?",audio/en/en-00a46779.mp3,,garden
+en-4f608793,en,"Tap the green balloon!",audio/en/en-4f608793.mp3,,garden
+vi-b344d11f,vi,"Đây là màu xanh lá.",audio/vi/vi-b344d11f.mp3,,garden
+vi-ccfebba8,vi,"Mình tìm màu xanh lá nhé!",audio/vi/vi-ccfebba8.mp3,,garden
+en-71f58ab5,en,"This is green.",audio/en/en-71f58ab5.mp3,,garden
+en-b5d22a12,en,"Let's find green!",audio/en/en-b5d22a12.mp3,,garden
+vi-ccf8a1fe,vi,"Màu xanh lá tiếng Anh là",audio/vi/vi-ccf8a1fe.mp3,,garden
+vi-06c8e250,vi,"Màu xanh lá là",audio/vi/vi-06c8e250.mp3,,garden
+vi-b544d445,vi,"Đây là màu xanh lá,",audio/vi/vi-b544d445.mp3,,garden
+en-94ffc851,en,"green.",audio/en/en-94ffc851.mp3,,garden
+en-fe6fcd25,en,"green",audio/en/en-fe6fcd25.mp3,,garden
+vi-8924e591,vi,"Quả bóng màu tím ở đâu?",audio/vi/vi-8924e591.mp3,,garden
+vi-2cafed01,vi,"Chạm vào quả bóng màu tím nào!",audio/vi/vi-2cafed01.mp3,,garden
+en-c21405ce,en,"Where is the purple balloon?",audio/en/en-c21405ce.mp3,,garden
+en-45f1b088,en,"Tap the purple balloon!",audio/en/en-45f1b088.mp3,,garden
+vi-48ee99f9,vi,"Đây là màu tím.",audio/vi/vi-48ee99f9.mp3,,garden
+vi-114bf8ca,vi,"Mình tìm màu tím nhé!",audio/vi/vi-114bf8ca.mp3,,garden
+en-3cff86a6,en,"This is purple.",audio/en/en-3cff86a6.mp3,,garden
+en-ab0ec2dd,en,"Let's find purple!",audio/en/en-ab0ec2dd.mp3,,garden
+vi-dbf0f544,vi,"Màu tím tiếng Anh là",audio/vi/vi-dbf0f544.mp3,,garden
+vi-38bbabf6,vi,"Màu tím là",audio/vi/vi-38bbabf6.mp3,,garden
+vi-46ee96d3,vi,"Đây là màu tím,",audio/vi/vi-46ee96d3.mp3,,garden
+en-133fd262,en,"purple.",audio/en/en-133fd262.mp3,,garden
+en-193e6978,en,"purple",audio/en/en-193e6978.mp3,,garden
+vi-31cd83d2,vi,"Quả bóng màu cam ở đâu?",audio/vi/vi-31cd83d2.mp3,,garden
+vi-09dbff02,vi,"Chạm vào quả bóng màu cam nào!",audio/vi/vi-09dbff02.mp3,,garden
+en-a266a0a6,en,"Where is the orange balloon?",audio/en/en-a266a0a6.mp3,,garden
+en-e83eb0c8,en,"Tap the orange balloon!",audio/en/en-e83eb0c8.mp3,,garden
+vi-25fadebe,vi,"Đây là màu cam.",audio/vi/vi-25fadebe.mp3,,garden
+vi-a6f59021,vi,"Mình tìm màu cam nhé!",audio/vi/vi-a6f59021.mp3,,garden
+en-442e0572,en,"This is orange.",audio/en/en-442e0572.mp3,,garden
+en-2f283f15,en,"Let's find orange!",audio/en/en-2f283f15.mp3,,garden
+vi-4f8049c7,vi,"Màu cam tiếng Anh là",audio/vi/vi-4f8049c7.mp3,,garden
+vi-43065c7d,vi,"Màu cam là",audio/vi/vi-43065c7d.mp3,,garden
+vi-23fadb98,vi,"Đây là màu cam,",audio/vi/vi-23fadb98.mp3,,garden
+en-ecd41466,en,"orange.",audio/en/en-ecd41466.mp3,,garden
+en-45fb71ec,en,"orange",audio/en/en-45fb71ec.mp3,,garden
+vi-f19fd6e7,vi,"Quả bóng màu hồng ở đâu?",audio/vi/vi-f19fd6e7.mp3,,garden
+vi-f1110bfb,vi,"Chạm vào quả bóng màu hồng nào!",audio/vi/vi-f1110bfb.mp3,,garden
+en-bf30f928,en,"Where is the pink balloon?",audio/en/en-bf30f928.mp3,,garden
+en-c0a4040e,en,"Tap the pink balloon!",audio/en/en-c0a4040e.mp3,,garden
+vi-60388c5f,vi,"Đây là màu hồng.",audio/vi/vi-60388c5f.mp3,,garden
+vi-7e5c03fe,vi,"Mình tìm màu hồng nhé!",audio/vi/vi-7e5c03fe.mp3,,garden
+en-57c2c7cc,en,"This is pink.",audio/en/en-57c2c7cc.mp3,,garden
+en-1f074203,en,"Let's find pink!",audio/en/en-1f074203.mp3,,garden
+vi-fcf55290,vi,"Màu hồng tiếng Anh là",audio/vi/vi-fcf55290.mp3,,garden
+vi-d668dd5a,vi,"Màu hồng là",audio/vi/vi-d668dd5a.mp3,,garden
+vi-62388f85,vi,"Đây là màu hồng,",audio/vi/vi-62388f85.mp3,,garden
+en-737c89c8,en,"pink.",audio/en/en-737c89c8.mp3,,garden
+en-5ee08c36,en,"pink",audio/en/en-5ee08c36.mp3,,garden
+vi-774d42af,vi,"Quả bóng màu trắng ở đâu?",audio/vi/vi-774d42af.mp3,,garden
+vi-18c2cbc3,vi,"Chạm vào quả bóng màu trắng nào!",audio/vi/vi-18c2cbc3.mp3,,garden
+en-eef06573,en,"Where is the white balloon?",audio/en/en-eef06573.mp3,,garden
+en-5ea44981,en,"Tap the white balloon!",audio/en/en-5ea44981.mp3,,garden
+vi-b37ebb37,vi,"Đây là màu trắng.",audio/vi/vi-b37ebb37.mp3,,garden
+vi-5f21363c,vi,"Mình tìm màu trắng nhé!",audio/vi/vi-5f21363c.mp3,,garden
+en-b39ddfef,en,"This is white.",audio/en/en-b39ddfef.mp3,,garden
+en-0498f808,en,"Let's find white!",audio/en/en-0498f808.mp3,,garden
+vi-8393d70a,vi,"Màu trắng tiếng Anh là",audio/vi/vi-8393d70a.mp3,,garden
+vi-7778cd64,vi,"Màu trắng là",audio/vi/vi-7778cd64.mp3,,garden
+vi-b57ebe5d,vi,"Đây là màu trắng,",audio/vi/vi-b57ebe5d.mp3,,garden
+en-3abf7353,en,"white.",audio/en/en-3abf7353.mp3,,garden
+en-e220df6f,en,"white",audio/en/en-e220df6f.mp3,,garden
+vi-1e710489,vi,"Đưa Đức Vua đi lên trên một ô nào!",audio/vi/vi-1e710489.mp3,,garden
+en-5c89c1ee,en,"Move the King one square up!",audio/en/en-5c89c1ee.mp3,,garden
+vi-9578dc56,vi,"Vua đã đi lên trên.",audio/vi/vi-9578dc56.mp3,,garden
+en-6fcc00e7,en,"The King went up.",audio/en/en-6fcc00e7.mp3,,garden
+vi-d9101217,vi,"Đó là đi lên trên.",audio/vi/vi-d9101217.mp3,,garden
+vi-9eb57105,vi,"Mình cần đi lên trên nhé!",audio/vi/vi-9eb57105.mp3,,garden
+en-196f5f68,en,"That is up.",audio/en/en-196f5f68.mp3,,garden
+en-de5eb42b,en,"We need to go up!",audio/en/en-de5eb42b.mp3,,garden
+vi-d50e8700,vi,"Lên trên tiếng Anh là",audio/vi/vi-d50e8700.mp3,,garden
+vi-f4c1354a,vi,"Lên trên là",audio/vi/vi-f4c1354a.mp3,,garden
+vi-81ae207f,vi,"Đưa Vua đi",audio/vi/vi-81ae207f.mp3,,garden
+vi-db10153d,vi,"Đó là đi lên trên,",audio/vi/vi-db10153d.mp3,,garden
+vi-43fa5a7f,vi,"Mình cần đi",audio/vi/vi-43fa5a7f.mp3,,garden
+en-36fc9383,en,"up.",audio/en/en-36fc9383.mp3,,garden
+en-64f01c7f,en,"up",audio/en/en-64f01c7f.mp3,,garden
+vi-49e3b206,vi,"Đưa Đức Vua đi xuống dưới một ô nào!",audio/vi/vi-49e3b206.mp3,,garden
+en-b5e5e8dd,en,"Move the King one square down!",audio/en/en-b5e5e8dd.mp3,,garden
+vi-22841cd9,vi,"Vua đã đi xuống dưới.",audio/vi/vi-22841cd9.mp3,,garden
+en-dbf5e698,en,"The King went down.",audio/en/en-dbf5e698.mp3,,garden
+vi-ec287d7c,vi,"Đó là đi xuống dưới.",audio/vi/vi-ec287d7c.mp3,,garden
+vi-7036808a,vi,"Mình cần đi xuống dưới nhé!",audio/vi/vi-7036808a.mp3,,garden
+en-66e5cec3,en,"That is down.",audio/en/en-66e5cec3.mp3,,garden
+en-abbcec34,en,"We need to go down!",audio/en/en-abbcec34.mp3,,garden
+vi-e175b4ef,vi,"Xuống dưới tiếng Anh là",audio/vi/vi-e175b4ef.mp3,,garden
+vi-0bf56fb5,vi,"Xuống dưới là",audio/vi/vi-0bf56fb5.mp3,,garden
+vi-ee2880a2,vi,"Đó là đi xuống dưới,",audio/vi/vi-ee2880a2.mp3,,garden
+en-ba4197dc,en,"down.",audio/en/en-ba4197dc.mp3,,garden
+en-481d621a,en,"down",audio/en/en-481d621a.mp3,,garden
+vi-a75236fe,vi,"Đưa Đức Vua đi sang trái một ô nào!",audio/vi/vi-a75236fe.mp3,,garden
+en-728740a6,en,"Move the King one square left!",audio/en/en-728740a6.mp3,,garden
+vi-1af9a3ff,vi,"Vua đã đi sang trái.",audio/vi/vi-1af9a3ff.mp3,,garden
+en-05001e5f,en,"The King went left.",audio/en/en-05001e5f.mp3,,garden
+vi-d80e4da4,vi,"Đó là đi sang trái.",audio/vi/vi-d80e4da4.mp3,,garden
+vi-efc21d82,vi,"Mình cần đi sang trái nhé!",audio/vi/vi-efc21d82.mp3,,garden
+en-874e8c5c,en,"That is left.",audio/en/en-874e8c5c.mp3,,garden
+en-b437370b,en,"We need to go left!",audio/en/en-b437370b.mp3,,garden
+vi-54966791,vi,"Sang trái tiếng Anh là",audio/vi/vi-54966791.mp3,,garden
+vi-528b7a0f,vi,"Sang trái là",audio/vi/vi-528b7a0f.mp3,,garden
+vi-da0e50ca,vi,"Đó là đi sang trái,",audio/vi/vi-da0e50ca.mp3,,garden
+en-ac264f33,en,"left.",audio/en/en-ac264f33.mp3,,garden
+en-3a4f7fcf,en,"left",audio/en/en-3a4f7fcf.mp3,,garden
+vi-9d1ab11e,vi,"Đưa Đức Vua đi sang phải một ô nào!",audio/vi/vi-9d1ab11e.mp3,,garden
+en-fddee877,en,"Move the King one square right!",audio/en/en-fddee877.mp3,,garden
+vi-7e69c2e3,vi,"Vua đã đi sang phải.",audio/vi/vi-7e69c2e3.mp3,,garden
+en-f4f52fee,en,"The King went right.",audio/en/en-f4f52fee.mp3,,garden
+vi-fa137e04,vi,"Đó là đi sang phải.",audio/vi/vi-fa137e04.mp3,,garden
+vi-5fcdedca,vi,"Mình cần đi sang phải nhé!",audio/vi/vi-5fcdedca.mp3,,garden
+en-12891f6b,en,"That is right.",audio/en/en-12891f6b.mp3,,garden
+en-b4c34874,en,"We need to go right!",audio/en/en-b4c34874.mp3,,garden
+vi-054611b5,vi,"Sang phải tiếng Anh là",audio/vi/vi-054611b5.mp3,,garden
+vi-14d4777b,vi,"Sang phải là",audio/vi/vi-14d4777b.mp3,,garden
+vi-fc13812a,vi,"Đó là đi sang phải,",audio/vi/vi-fc13812a.mp3,,garden
+en-2430d42a,en,"right.",audio/en/en-2430d42a.mp3,,garden
+en-dd839d40,en,"right",audio/en/en-dd839d40.mp3,,garden
+vi-0abaa969,vi,"Có mấy ngôi sao?",audio/vi/vi-0abaa969.mp3,,garden
+vi-1b1f9ec6,vi,"Đếm cùng Rồng Nhỏ rồi chạm vào số đúng nhé!",audio/vi/vi-1b1f9ec6.mp3,,garden
+en-0c986377,en,"How many stars?",audio/en/en-0c986377.mp3,,garden
+en-5706a9c9,en,"Count with Little Dragon, then tap the number!",audio/en/en-5706a9c9.mp3,,garden
+vi-3210c5d5,vi,"Một!",audio/vi/vi-3210c5d5.mp3,,garden
+vi-524d168b,vi,"Một ngôi sao.",audio/vi/vi-524d168b.mp3,,garden
+en-d1b65661,en,"One!",audio/en/en-d1b65661.mp3,,garden
+en-2a216df0,en,"One star.",audio/en/en-2a216df0.mp3,,garden
+vi-2e376aa7,vi,"Đó là số một.",audio/vi/vi-2e376aa7.mp3,,garden
+vi-0cc1905e,vi,"Chưa đúng rồi, mình đếm lại thật chậm nhé!",audio/vi/vi-0cc1905e.mp3,,garden
+en-bda60e7d,en,"That is one.",audio/en/en-bda60e7d.mp3,,garden
+en-a0918206,en,"Not quite, let's count again slowly!",audio/en/en-a0918206.mp3,,garden
+vi-b44f8b7d,vi,"Có một ngôi sao.",audio/vi/vi-b44f8b7d.mp3,,garden
+vi-d40861ff,vi,"Một, hai!",audio/vi/vi-d40861ff.mp3,,garden
+vi-d16a4e8f,vi,"Hai ngôi sao.",audio/vi/vi-d16a4e8f.mp3,,garden
+en-a199818f,en,"One, two!",audio/en/en-a199818f.mp3,,garden
+en-695b8c85,en,"Two stars.",audio/en/en-695b8c85.mp3,,garden
+vi-b718f37b,vi,"Đó là số hai.",audio/vi/vi-b718f37b.mp3,,garden
+en-28f72b1f,en,"That is two.",audio/en/en-28f72b1f.mp3,,garden
+vi-fb2e3149,vi,"Có hai ngôi sao.",audio/vi/vi-fb2e3149.mp3,,garden
+vi-61d56324,vi,"Một, hai, ba!",audio/vi/vi-61d56324.mp3,,garden
+vi-7ebd2574,vi,"Ba ngôi sao.",audio/vi/vi-7ebd2574.mp3,,garden
+en-c0baa613,en,"One, two, three!",audio/en/en-c0baa613.mp3,,garden
+en-99412183,en,"Three stars.",audio/en/en-99412183.mp3,,garden
+vi-cff6334c,vi,"Đó là số ba.",audio/vi/vi-cff6334c.mp3,,garden
+en-6983cc1d,en,"That is three.",audio/en/en-6983cc1d.mp3,,garden
+vi-9ac7663e,vi,"Có ba ngôi sao.",audio/vi/vi-9ac7663e.mp3,,garden
+vi-53f205b1,vi,"Một, hai, ba, bốn!",audio/vi/vi-53f205b1.mp3,,garden
+vi-7d044c28,vi,"Bốn ngôi sao.",audio/vi/vi-7d044c28.mp3,,garden
+en-2ed27243,en,"One, two, three, four!",audio/en/en-2ed27243.mp3,,garden
+en-0adc8a03,en,"Four stars.",audio/en/en-0adc8a03.mp3,,garden
+vi-bf7d9b16,vi,"Đó là số bốn.",audio/vi/vi-bf7d9b16.mp3,,garden
+en-766c2c5b,en,"That is four.",audio/en/en-766c2c5b.mp3,,garden
+vi-72ba5bfa,vi,"Có bốn ngôi sao.",audio/vi/vi-72ba5bfa.mp3,,garden
+vi-0bd1c30f,vi,"Một, hai, ba, bốn, năm!",audio/vi/vi-0bd1c30f.mp3,,garden
+vi-6578e643,vi,"Năm ngôi sao.",audio/vi/vi-6578e643.mp3,,garden
+en-98d78b9f,en,"One, two, three, four, five!",audio/en/en-98d78b9f.mp3,,garden
+en-becc30eb,en,"Five stars.",audio/en/en-becc30eb.mp3,,garden
+vi-04eac083,vi,"Đó là số năm.",audio/vi/vi-04eac083.mp3,,garden
+en-291e7b8f,en,"That is five.",audio/en/en-291e7b8f.mp3,,garden
+vi-6f190b7d,vi,"Có năm ngôi sao.",audio/vi/vi-6f190b7d.mp3,,garden
+vi-8b68b6ba,vi,"Một, hai, ba, bốn, năm, sáu!",audio/vi/vi-8b68b6ba.mp3,,garden
+vi-399d4a7a,vi,"Sáu ngôi sao.",audio/vi/vi-399d4a7a.mp3,,garden
+en-0f2385b3,en,"One, two, three, four, five, six!",audio/en/en-0f2385b3.mp3,,garden
+en-e915ae73,en,"Six stars.",audio/en/en-e915ae73.mp3,,garden
+vi-bf4b0078,vi,"Đó là số sáu.",audio/vi/vi-bf4b0078.mp3,,garden
+en-9a1bf595,en,"That is six.",audio/en/en-9a1bf595.mp3,,garden
+vi-70630880,vi,"Có sáu ngôi sao.",audio/vi/vi-70630880.mp3,,garden
+vi-c60d715a,vi,"Con chó.",audio/vi/vi-c60d715a.mp3,,sticker
+en-e822d12a,en,"Dog.",audio/en/en-e822d12a.mp3,,sticker
+vi-33996e79,vi,"Bạn có nhãn dán mới: con chó!",audio/vi/vi-33996e79.mp3,,sticker
+en-96388bfb,en,"A new sticker: dog!",audio/en/en-96388bfb.mp3,,sticker
+vi-1b7cbfd2,vi,"Con chó tiếng Anh là",audio/vi/vi-1b7cbfd2.mp3,,sticker
+en-e7f5bb8a,en,"dog.",audio/en/en-e7f5bb8a.mp3,,sticker
+vi-534444f8,vi,"Con mèo.",audio/vi/vi-534444f8.mp3,,sticker
+en-561dc318,en,"Cat.",audio/en/en-561dc318.mp3,,sticker
+vi-66cae377,vi,"Bạn có nhãn dán mới: con mèo!",audio/vi/vi-66cae377.mp3,,sticker
+en-d977fc1d,en,"A new sticker: cat!",audio/en/en-d977fc1d.mp3,,sticker
+vi-982cbb6c,vi,"Con mèo tiếng Anh là",audio/vi/vi-982cbb6c.mp3,,sticker
+en-ef3e2bf8,en,"cat.",audio/en/en-ef3e2bf8.mp3,,sticker
+vi-595bd625,vi,"Con thỏ.",audio/vi/vi-595bd625.mp3,,sticker
+en-7dc95c90,en,"Rabbit.",audio/en/en-7dc95c90.mp3,,sticker
+vi-e60d325a,vi,"Bạn có nhãn dán mới: con thỏ!",audio/vi/vi-e60d325a.mp3,,sticker
+en-135c5a05,en,"A new sticker: rabbit!",audio/en/en-135c5a05.mp3,,sticker
+vi-489ad761,vi,"Con thỏ tiếng Anh là",audio/vi/vi-489ad761.mp3,,sticker
+en-3f24a970,en,"rabbit.",audio/en/en-3f24a970.mp3,,sticker
+vi-1ce6c66e,vi,"Gấu trúc.",audio/vi/vi-1ce6c66e.mp3,,sticker
+en-44d21e1c,en,"Panda.",audio/en/en-44d21e1c.mp3,,sticker
+vi-7b9ca515,vi,"Bạn có nhãn dán mới: gấu trúc!",audio/vi/vi-7b9ca515.mp3,,sticker
+en-0b3098a9,en,"A new sticker: panda!",audio/en/en-0b3098a9.mp3,,sticker
+vi-ff9bee5e,vi,"Gấu trúc tiếng Anh là",audio/vi/vi-ff9bee5e.mp3,,sticker
+en-5004607c,en,"panda.",audio/en/en-5004607c.mp3,,sticker
+vi-ad04a5bc,vi,"Con voi.",audio/vi/vi-ad04a5bc.mp3,,sticker
+en-339d1fb7,en,"Elephant.",audio/en/en-339d1fb7.mp3,,sticker
+vi-6baf23a7,vi,"Bạn có nhãn dán mới: con voi!",audio/vi/vi-6baf23a7.mp3,,sticker
+en-644ab43e,en,"A new sticker: elephant!",audio/en/en-644ab43e.mp3,,sticker
+vi-6c9c0ff8,vi,"Con voi tiếng Anh là",audio/vi/vi-6c9c0ff8.mp3,,sticker
+en-ab364017,en,"elephant.",audio/en/en-ab364017.mp3,,sticker
+vi-6d903475,vi,"Hươu cao cổ.",audio/vi/vi-6d903475.mp3,,sticker
+en-069b4a7c,en,"Giraffe.",audio/en/en-069b4a7c.mp3,,sticker
+vi-57a6a746,vi,"Bạn có nhãn dán mới: hươu cao cổ!",audio/vi/vi-57a6a746.mp3,,sticker
+en-2ebedfe9,en,"A new sticker: giraffe!",audio/en/en-2ebedfe9.mp3,,sticker
+vi-f3da9fb1,vi,"Hươu cao cổ tiếng Anh là",audio/vi/vi-f3da9fb1.mp3,,sticker
+en-d01eae5c,en,"giraffe.",audio/en/en-d01eae5c.mp3,,sticker
+vi-46ea0508,vi,"Con khỉ.",audio/vi/vi-46ea0508.mp3,,sticker
+en-efa0e25b,en,"Monkey.",audio/en/en-efa0e25b.mp3,,sticker
+vi-f1b799e7,vi,"Bạn có nhãn dán mới: con khỉ!",audio/vi/vi-f1b799e7.mp3,,sticker
+en-6cdf237a,en,"A new sticker: monkey!",audio/en/en-6cdf237a.mp3,,sticker
+vi-9099d03c,vi,"Con khỉ tiếng Anh là",audio/vi/vi-9099d03c.mp3,,sticker
+en-824cc2bb,en,"monkey.",audio/en/en-824cc2bb.mp3,,sticker
+vi-ede756dd,vi,"Chim cánh cụt.",audio/vi/vi-ede756dd.mp3,,sticker
+en-6802670c,en,"Penguin.",audio/en/en-6802670c.mp3,,sticker
+vi-b2d46f9a,vi,"Bạn có nhãn dán mới: chim cánh cụt!",audio/vi/vi-b2d46f9a.mp3,,sticker
+en-b371c6d9,en,"A new sticker: penguin!",audio/en/en-b371c6d9.mp3,,sticker
+vi-b4c3ea49,vi,"Chim cánh cụt tiếng Anh là",audio/vi/vi-b4c3ea49.mp3,,sticker
+en-6e310eec,en,"penguin.",audio/en/en-6e310eec.mp3,,sticker
+vi-24e877c2,vi,"Ô tô.",audio/vi/vi-24e877c2.mp3,,sticker
+en-d62309c6,en,"Car.",audio/en/en-d62309c6.mp3,,sticker
+vi-168b7951,vi,"Bạn có nhãn dán mới: ô tô!",audio/vi/vi-168b7951.mp3,,sticker
+en-657d55af,en,"A new sticker: car!",audio/en/en-657d55af.mp3,,sticker
+vi-6b3f61aa,vi,"Ô tô tiếng Anh là",audio/vi/vi-6b3f61aa.mp3,,sticker
+en-ef42a926,en,"car.",audio/en/en-ef42a926.mp3,,sticker
+vi-a5017b41,vi,"Xe buýt.",audio/vi/vi-a5017b41.mp3,,sticker
+en-9954538e,en,"Bus.",audio/en/en-9954538e.mp3,,sticker
+vi-3d1e76da,vi,"Bạn có nhãn dán mới: xe buýt!",audio/vi/vi-3d1e76da.mp3,,sticker
+en-15e46b67,en,"A new sticker: bus!",audio/en/en-15e46b67.mp3,,sticker
+vi-9e0bb1b5,vi,"Xe buýt tiếng Anh là",audio/vi/vi-9e0bb1b5.mp3,,sticker
+en-b273f2ee,en,"bus.",audio/en/en-b273f2ee.mp3,,sticker
+vi-cd9e26dd,vi,"Xe đạp.",audio/vi/vi-cd9e26dd.mp3,,sticker
+en-b5347517,en,"Bicycle.",audio/en/en-b5347517.mp3,,sticker
+vi-729f5f16,vi,"Bạn có nhãn dán mới: xe đạp!",audio/vi/vi-729f5f16.mp3,,sticker
+en-e95fa30e,en,"A new sticker: bicycle!",audio/en/en-e95fa30e.mp3,,sticker
+vi-49f09a49,vi,"Xe đạp tiếng Anh là",audio/vi/vi-49f09a49.mp3,,sticker
+en-b9c64777,en,"bicycle.",audio/en/en-b9c64777.mp3,,sticker
+vi-cd6ad97d,vi,"Máy bay.",audio/vi/vi-cd6ad97d.mp3,,sticker
+en-356ec462,en,"Airplane.",audio/en/en-356ec462.mp3,,sticker
+vi-eb7eb94e,vi,"Bạn có nhãn dán mới: máy bay!",audio/vi/vi-eb7eb94e.mp3,,sticker
+en-c7ec9593,en,"A new sticker: airplane!",audio/en/en-c7ec9593.mp3,,sticker
+vi-a53a0029,vi,"Máy bay tiếng Anh là",audio/vi/vi-a53a0029.mp3,,sticker
+en-e4a25dc2,en,"airplane.",audio/en/en-e4a25dc2.mp3,,sticker
+vi-c81063e7,vi,"Tàu hỏa.",audio/vi/vi-c81063e7.mp3,,sticker
+en-ed553ada,en,"Train.",audio/en/en-ed553ada.mp3,,sticker
+vi-a0d27b2c,vi,"Bạn có nhãn dán mới: tàu hỏa!",audio/vi/vi-a0d27b2c.mp3,,sticker
+en-8d23869b,en,"A new sticker: train!",audio/en/en-8d23869b.mp3,,sticker
+vi-2fd38477,vi,"Tàu hỏa tiếng Anh là",audio/vi/vi-2fd38477.mp3,,sticker
+en-24c68e3a,en,"train.",audio/en/en-24c68e3a.mp3,,sticker
+vi-482b1d20,vi,"Tên lửa.",audio/vi/vi-482b1d20.mp3,,sticker
+en-87e91204,en,"Rocket.",audio/en/en-87e91204.mp3,,sticker
+vi-a6e219c7,vi,"Bạn có nhãn dán mới: tên lửa!",audio/vi/vi-a6e219c7.mp3,,sticker
+en-3e0c9561,en,"A new sticker: rocket!",audio/en/en-3e0c9561.mp3,,sticker
+vi-a07432a4,vi,"Tên lửa tiếng Anh là",audio/vi/vi-a07432a4.mp3,,sticker
+en-2d7d40e4,en,"rocket.",audio/en/en-2d7d40e4.mp3,,sticker
+vi-598a1ff0,vi,"Thuyền buồm.",audio/vi/vi-598a1ff0.mp3,,sticker
+en-688a507d,en,"Sailboat.",audio/en/en-688a507d.mp3,,sticker
+vi-9b26f5d3,vi,"Bạn có nhãn dán mới: thuyền buồm!",audio/vi/vi-9b26f5d3.mp3,,sticker
+en-05ad97f8,en,"A new sticker: sailboat!",audio/en/en-05ad97f8.mp3,,sticker
+vi-52705674,vi,"Thuyền buồm tiếng Anh là",audio/vi/vi-52705674.mp3,,sticker
+en-c757735d,en,"sailboat.",audio/en/en-c757735d.mp3,,sticker
+vi-a22c9df2,vi,"Trực thăng.",audio/vi/vi-a22c9df2.mp3,,sticker
+en-9a39a80b,en,"Helicopter.",audio/en/en-9a39a80b.mp3,,sticker
+vi-92984005,vi,"Bạn có nhãn dán mới: trực thăng!",audio/vi/vi-92984005.mp3,,sticker
+en-fd07c1ba,en,"A new sticker: helicopter!",audio/en/en-fd07c1ba.mp3,,sticker
+vi-ab4fca1a,vi,"Trực thăng tiếng Anh là",audio/vi/vi-ab4fca1a.mp3,,sticker
+en-c17483eb,en,"helicopter.",audio/en/en-c17483eb.mp3,,sticker
+vi-ddc6cd3f,vi,"Quả táo.",audio/vi/vi-ddc6cd3f.mp3,,sticker
+en-55e21888,en,"Apple.",audio/en/en-55e21888.mp3,,sticker
+vi-e191c698,vi,"Bạn có nhãn dán mới: quả táo!",audio/vi/vi-e191c698.mp3,,sticker
+en-db1c7c1d,en,"A new sticker: apple!",audio/en/en-db1c7c1d.mp3,,sticker
+vi-97c2247f,vi,"Quả táo tiếng Anh là",audio/vi/vi-97c2247f.mp3,,sticker
+en-26a0ea68,en,"apple.",audio/en/en-26a0ea68.mp3,,sticker
+vi-bb8827ef,vi,"Quả chuối.",audio/vi/vi-bb8827ef.mp3,,sticker
+en-9d222a13,en,"Banana.",audio/en/en-9d222a13.mp3,,sticker
+vi-e32b5500,vi,"Bạn có nhãn dán mới: quả chuối!",audio/vi/vi-e32b5500.mp3,,sticker
+en-9f1fe612,en,"A new sticker: banana!",audio/en/en-9f1fe612.mp3,,sticker
+vi-ec5fb7ef,vi,"Quả chuối tiếng Anh là",audio/vi/vi-ec5fb7ef.mp3,,sticker
+en-1406ec73,en,"banana.",audio/en/en-1406ec73.mp3,,sticker
+vi-62836661,vi,"Dưa hấu.",audio/vi/vi-62836661.mp3,,sticker
+en-95b20c8e,en,"Watermelon.",audio/en/en-95b20c8e.mp3,,sticker
+vi-b85dce7e,vi,"Bạn có nhãn dán mới: dưa hấu!",audio/vi/vi-b85dce7e.mp3,,sticker
+en-dad613f7,en,"A new sticker: watermelon!",audio/en/en-dad613f7.mp3,,sticker
+vi-b6b28d15,vi,"Dưa hấu tiếng Anh là",audio/vi/vi-b6b28d15.mp3,,sticker
+en-8a8b5a6e,en,"watermelon.",audio/en/en-8a8b5a6e.mp3,,sticker
+vi-5c127f0c,vi,"Chùm nho.",audio/vi/vi-5c127f0c.mp3,,sticker
+en-2b21cac0,en,"Grapes.",audio/en/en-2b21cac0.mp3,,sticker
+vi-87a70dfb,vi,"Bạn có nhãn dán mới: chùm nho!",audio/vi/vi-87a70dfb.mp3,,sticker
+en-bd129745,en,"A new sticker: grapes!",audio/en/en-bd129745.mp3,,sticker
+vi-ef2e9b08,vi,"Chùm nho tiếng Anh là",audio/vi/vi-ef2e9b08.mp3,,sticker
+en-ce39de20,en,"grapes.",audio/en/en-ce39de20.mp3,,sticker
+vi-c4a93fd6,vi,"Dâu tây.",audio/vi/vi-c4a93fd6.mp3,,sticker
+en-23bbb36f,en,"Strawberry.",audio/en/en-23bbb36f.mp3,,sticker
+vi-55fdcc89,vi,"Bạn có nhãn dán mới: dâu tây!",audio/vi/vi-55fdcc89.mp3,,sticker
+en-5cde4686,en,"A new sticker: strawberry!",audio/en/en-5cde4686.mp3,,sticker
+vi-e72916f6,vi,"Dâu tây tiếng Anh là",audio/vi/vi-e72916f6.mp3,,sticker
+en-ef43404f,en,"strawberry.",audio/en/en-ef43404f.mp3,,sticker
+vi-4495e487,vi,"Quả xoài.",audio/vi/vi-4495e487.mp3,,sticker
+en-6b0ec2c6,en,"Mango.",audio/en/en-6b0ec2c6.mp3,,sticker
+vi-5f896a7c,vi,"Bạn có nhãn dán mới: quả xoài!",audio/vi/vi-5f896a7c.mp3,,sticker
+en-02b0c17f,en,"A new sticker: mango!",audio/en/en-02b0c17f.mp3,,sticker
+vi-9ba00f57,vi,"Quả xoài tiếng Anh là",audio/vi/vi-9ba00f57.mp3,,sticker
+en-fdb2bc26,en,"mango.",audio/en/en-fdb2bc26.mp3,,sticker
+vi-0931c686,vi,"Quả cam.",audio/vi/vi-0931c686.mp3,,sticker
+en-b0701586,en,"Orange.",audio/en/en-b0701586.mp3,,sticker
+vi-6bea4341,vi,"Bạn có nhãn dán mới: quả cam!",audio/vi/vi-6bea4341.mp3,,sticker
+en-ed4fcaff,en,"A new sticker: orange!",audio/en/en-ed4fcaff.mp3,,sticker
+vi-fb633ca6,vi,"Quả cam tiếng Anh là",audio/vi/vi-fb633ca6.mp3,,sticker
+vi-e5253829,vi,"Quả dứa.",audio/vi/vi-e5253829.mp3,,sticker
+en-f683e6d6,en,"Pineapple.",audio/en/en-f683e6d6.mp3,,sticker
+vi-8f6892fa,vi,"Bạn có nhãn dán mới: quả dứa!",audio/vi/vi-8f6892fa.mp3,,sticker
+en-0ba0cd4f,en,"A new sticker: pineapple!",audio/en/en-0ba0cd4f.mp3,,sticker
+vi-d3fa368d,vi,"Quả dứa tiếng Anh là",audio/vi/vi-d3fa368d.mp3,,sticker
+en-89cf76b6,en,"pineapple.",audio/en/en-89cf76b6.mp3,,sticker
+vi-bbb7d3ba,vi,"Nhãn dán mới!",audio/vi/vi-bbb7d3ba.mp3,,sticker
+vi-59704c6a,vi,"Mỗi 2 ngôi sao đổi được một nhãn dán.",audio/vi/vi-59704c6a.mp3,,sticker
+vi-dbc9a6f5,vi,"Chọn nhãn dán bạn thích nào!",audio/vi/vi-dbc9a6f5.mp3,,sticker
+en-9406e805,en,"Every 2 stars buy one sticker.",audio/en/en-9406e805.mp3,,sticker
+en-d1a81d8e,en,"Pick one you like!",audio/en/en-d1a81d8e.mp3,,sticker
+vi-9de7de19,vi,"Cần thêm 1 ngôi sao nữa.",audio/vi/vi-9de7de19.mp3,,sticker
+vi-d8d359b5,vi,"Qua thêm màn chơi để có sao nhé!",audio/vi/vi-d8d359b5.mp3,,sticker
+en-5da97063,en,"You need 1 more star.",audio/en/en-5da97063.mp3,,sticker
+en-29f852e0,en,"Finish more levels to earn stars!",audio/en/en-29f852e0.mp3,,sticker
+vi-7076b5c0,vi,"Cần thêm 2 ngôi sao nữa.",audio/vi/vi-7076b5c0.mp3,,sticker
+en-34b7fd87,en,"You need 2 more stars.",audio/en/en-34b7fd87.mp3,,sticker
+vi-e7ee4e01,vi,"Sổ nhãn dán của bạn đây!",audio/vi/vi-e7ee4e01.mp3,,sticker
+vi-929bb7ff,vi,"Chạm vào nhãn dán để nghe tên nhé.",audio/vi/vi-929bb7ff.mp3,,sticker
+en-efc5e208,en,"Here is your sticker book!",audio/en/en-efc5e208.mp3,,sticker
+en-188e51f5,en,"Tap a sticker to hear its name.",audio/en/en-188e51f5.mp3,,sticker

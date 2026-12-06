@@ -34,12 +34,13 @@ app/
   js/core/                không đụng tới giao diện, test được bằng Node
     chess.js              luật cờ mọi cỡ bàn, AI
     levels.js             vùng đất, màn chơi, bạn ở Đấu Trường
+    vocab.js              Vườn Từ Vựng (màu, số, hướng) và nhãn dán
     profile-io.js         xuất, nhập, gộp tiến độ
     voice-lines.js        cắt câu và mã file giọng thu
   js/config.js            phiên bản
   js/game/                từng phần của game, nạp theo thứ tự trong index.html
     text, storage, helpers, bridge, voice, board3d, screens, play, duo, table,
-    coach, playtime, buttons, parent, backup, studio, pwa, start
+    garden, stickers, coach, playtime, buttons, parent, backup, studio, pwa, start
 tests/                    test Node (node:test) và tests/e2e (Chrome không giao diện)
 tools/                    serve, stamp, voice-lines, make-icons
 ```
@@ -63,6 +64,7 @@ Mở game trong iframe với `?embed=1`. Game gửi sự kiện qua `postMessage
 | `ready` | `{ version }` |
 | `level-start` | `{ key, land, level }` |
 | `level-win` | `{ key, moves, done, total }` |
+| `sticker` | `{ id, total, of }` (bé vừa đổi sao lấy nhãn dán) |
 | `level-fail` | `{ key, lost }` |
 | `duo-start` / `duo-end` | `{ kind, mode, table }` / `{ kind, winner, moves }` |
 | `progress` | danh sách bé: tên, số màn đã qua, thắng/ván, phút chơi hôm nay và tổng |

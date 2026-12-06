@@ -78,3 +78,30 @@ body:has(#game.on.table) #gear,body:has(#game.on.table) #soundSlot{display:none}
 #acctPk[hidden],#acctPkAdd[hidden],#gateBio[hidden],#bioRow[hidden]{display:none}
 #acctPk{width:100%;margin:4px 0 8px}
 #gateBio{width:100%}
+
+/* Word Garden: number answers */
+#numPad{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:94%}
+#numPad[hidden]{display:none}
+.num-btn{width:96px;height:104px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--sun);box-shadow:0 8px 0 #c98f0a}
+.num-btn .d{font-size:52px;font-weight:800;line-height:1}
+.num-btn .w{font-size:15px;font-weight:700;line-height:1.1;text-align:center}
+@media (orientation:portrait),(max-width:760px){#numPad{bottom:10px}.num-btn{width:78px;height:88px}.num-btn .d{font-size:42px}}
+
+/* sticker book */
+#stickerBtn{font-size:26px;font-weight:800;padding:4px 20px;border-radius:999px}
+#stickers{flex-direction:column;align-items:center;gap:12px;padding-top:24px}
+#stickers h2{font-size:clamp(30px,4.6vw,54px);margin:0 100px;text-align:center}
+#stWallet{font-size:24px;font-weight:800;background:rgba(255,255,255,.8);border-radius:999px;padding:2px 18px}
+#stTabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.st-tab{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:700;font-size:20px;box-shadow:0 5px 0 rgba(43,47,91,.2)}
+.st-tab.sel{background:var(--sun)}
+#stGrid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:16px;align-content:center;overflow:auto;padding:8px}
+.st-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:28px;background:rgba(255,255,255,.55);border:4px dashed rgba(43,47,91,.25)}
+.st-card .st-e{font-size:72px;line-height:1.1;filter:grayscale(1) opacity(.35)}
+.st-card .st-n{font-weight:800;font-size:17px;text-align:center;line-height:1.1;min-height:2.2em}
+.st-card.can{border-color:var(--sun);background:rgba(255,255,255,.85)}
+.st-card.has{background:var(--paper);border:4px solid var(--sun);box-shadow:0 8px 0 rgba(43,47,91,.2)}
+.st-card.has .st-e{filter:none}
+.st-card.pop .st-e{animation:stPop .6s ease}
+@keyframes stPop{40%{transform:scale(1.35) rotate(-8deg)}}
+@media (orientation:portrait),(max-width:760px){#stGrid{grid-template-columns:repeat(2,minmax(0,170px))}}

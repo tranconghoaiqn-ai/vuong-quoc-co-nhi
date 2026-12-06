@@ -34,6 +34,7 @@ function startLevel(li, i, fresh, skipDemo) {
   const foe = $("foe");
   if (li === "a") { foe.style.display = ""; $("foeAv").textContent = BOTS[i].av; $("foeMood").textContent = "😄"; $("foeName").textContent = tx(BOTS[i].name); } else foe.style.display = "none";
   V.build(s, G.stars, lv, look(li).tile);
+  if (Garden.is(lv)) return Garden.start();
   if (lv.goal === "find") { G.left = lv.rounds; G.pool = []; s.sq.forEach((q, k) => { if (q) G.pool.push(q.t); }); s.stars.forEach(() => G.pool.push("*")); s.rocks.forEach(() => G.pool.push("#")); say(lv.t); const tk = G; setTimeout(() => { if (G === tk) nextFind(); }, 4200); return; }
   say(li === "a" ? T.botHi(BOTS[i].name) : lv.t); armIdle();
 }
@@ -131,7 +132,7 @@ function why(m) {
 }
 function hintStep() {
   if (G && G.pvp) return pvpHint();
-  if (!G || G.busy || G.over || G.lv.goal === "find" || G.demo) return;
+  if (!G || G.busy || G.over || VOCAB.WORD_GOALS.includes(G.lv.goal) || G.demo) return;
   const h = hintMove(); if (!h) return;
   const p = me(); if (p) { stat(p).hints++; dayLog(p).hints++; lvLog(p, G.key).hints++; }
   G.hint = Math.min(3, G.hint + 1);
@@ -169,6 +170,7 @@ function tap(idx) {
   if (G.demo) { const li = G.li; hush(); return startLevel(li, 0, false, true); }
   if (G.pvp) return tapPvp(idx);
   if (G.busy) return;
+  if (Garden.is(G.lv)) return Garden.tap(idx);
   if (G.lv.goal === "find") return tapFind(idx);
   armIdle();
   const p = G.s.sq[idx];
@@ -281,7 +283,7 @@ function win(ev) {
     if (G.lv.battle || G.lv.arena) { dl.games++; dl.wins++; }
     G.goalHit = dl.done === 3;
     if (failedKey === G.key) st.comebacks++;
-    if (!G.lv.bot && G.lv.goal !== "find") { const par = parOf(G.key, G.lv); if (par) { st.par += par; st.pmoves += Math.max(par, G.n); } }
+    if (!G.lv.bot && !VOCAB.WORD_GOALS.includes(G.lv.goal)) { const par = parOf(G.key, G.lv); if (par) { st.par += par; st.pmoves += Math.max(par, G.n); } }
     if (G.lv.battle || G.lv.arena) { p.games = (p.games || 0) + 1; p.wins = (p.wins || 0) + 1; p.bot = Math.min(5, (p.bot || 0) + .5); p.lossRow = 0; }
     save();
   }

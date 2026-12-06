@@ -44,7 +44,7 @@ $("cancelProfile").onclick = () => $("addProfile").classList.remove("on");
 const PORTRAIT = {};
 const landDone = (p, li) => LANDS[li].levels.filter((_, i) => p.done[li + "-" + i]).length;
 const landFull = (p, li) => landDone(p, li) >= LANDS[li].levels.length;
-const landOpen = (p, li) => li === 0 || S().unlock || landFull(p, li - 1);
+const landOpen = (p, li) => li === 0 || !!LANDS[li].free || S().unlock || landFull(p, li - 1);
 function botOpen(p, i) {
   if (S().unlock) return true;
   const b = BOTS[i];
@@ -72,6 +72,7 @@ function openWorld(quiet) {
   ab.classList.add("wide"); ab.onclick = () => { sfx.tap(); openArena(); }; box.append(ab);
   const db2 = card(DUO.css, "🤝", null, tx(TD.title), freshRoom() && MATCH.host !== DEV ? "📡" : "👫", true, false);
   db2.classList.add("wide"); db2.onclick = () => { sfx.tap(); openDuo(); }; box.append(db2);
+  Stickers.wallet();
   const c = coachPick(p), done = dayLog(p).done, st = streak(p);
   $("coachBtn").textContent = "▶ " + c.label;
   $("coachBtn").onclick = () => { sfx.tap(); if (c.ease) lvLog(p, c.ease).eased = true; startLevel(c.li, c.i, true); };
@@ -89,7 +90,7 @@ function openLand(li) {
   const box = $("houses"); box.textContent = "";
   L.levels.forEach((lv, i) => {
     const done = !!p.done[li + "-" + i], open = i === 0 || S().unlock || !!p.done[li + "-" + (i - 1)];
-    const b = el("button", "house" + (done ? " done" : ""), open ? (lv.goal === "find" ? "🔤" : String(i + 1)) : "🔒"); b.disabled = !open;
+    const b = el("button", "house" + (done ? " done" : ""), open ? ({ find: "🔤", color: "🎈", count: "🔢", dir: "🧭" }[lv.goal] || String(i + 1)) : "🔒"); b.disabled = !open;
     b.setAttribute("aria-label", two("Màn ", "Level ") + (i + 1));
     if (done) b.append(el("span", "badge", "⭐"));
     b.onclick = () => startLevel(li, i, true);
