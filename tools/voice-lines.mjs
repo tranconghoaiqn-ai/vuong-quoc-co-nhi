@@ -78,6 +78,8 @@ export function collectLines() {
   both({ vi: "Mỗi " + COST + " ngôi sao đổi được một nhãn dán. Chọn nhãn dán bạn thích nào!", en: "Every " + COST + " stars buy one sticker. Pick one you like!" }, "sticker");
   for (let need = 1; need <= COST; need++) both({ vi: "Cần thêm " + need + " ngôi sao nữa. Qua thêm màn chơi để có sao nhé!", en: "You need " + need + " more " + (need > 1 ? "stars" : "star") + ". Finish more levels to earn stars!" }, "sticker");
   both({ vi: "Sổ nhãn dán của bạn đây! Chạm vào nhãn dán để nghe tên nhé.", en: "Here is your sticker book! Tap a sticker to hear its name." }, "sticker");
+  both({ vi: "Nhờ bố mẹ giúp tạo hồ sơ mới nhé!", en: "Ask a grown-up to help make a new profile!" }, "profile");
+  both({ vi: "Nhà mình đã có đủ 8 hồ sơ rồi. Bố mẹ có thể xóa bớt trong góc phụ huynh nhé.", en: "There are already 8 profiles. A grown-up can remove one in the parent corner." }, "profile");
   /* game review: Little Dragon's comment on each kind of move, for every piece and side */
   Review.phrases().forEach(m => both(m, "review"));
   LANDS.filter(L => L.free).forEach(L => L.levels.forEach(lv => both(lv.t, "level")));

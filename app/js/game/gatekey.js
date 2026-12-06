@@ -34,13 +34,13 @@ const GateKey = (() => {
     if (e.target.checked) { try { await enable(); } catch (err) { e.target.checked = false; } }
     else try { localStorage.removeItem(KEY); } catch (err) {}
   };
-  $("gateBio").onclick = async () => { if (await unlock()) { $("gate").classList.remove("on"); openParent(); } };
+  $("gateBio").onclick = async () => { if (await unlock()) passGate(); };
   /* the gear opens the maths gate; with a key set, the device prompt comes up at once */
   const og = openGate;
   openGate = function () {
     const fresh = !$("gate").classList.contains("on");
     og(); $("gateBio").hidden = !(ok && stored());
-    if (fresh && ok && stored() && !openGate.busy) { openGate.busy = true; unlock().then(y => { openGate.busy = false; if (y && $("gate").classList.contains("on")) { $("gate").classList.remove("on"); openParent(); } }); }
+    if (fresh && ok && stored() && !openGate.busy) { openGate.busy = true; unlock().then(y => { openGate.busy = false; if (y && $("gate").classList.contains("on")) passGate(); }); }
   };
   $("gear").onclick = () => openGate();
   check();

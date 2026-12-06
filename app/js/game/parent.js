@@ -1,6 +1,9 @@
 "use strict";
 /* ================= parent corner: maths gate, settings, report ================= */
-let gateAns = 0, gateTyped = "";
+let gateAns = 0, gateTyped = "", gateThen = null;
+/* the gate opens the parent corner, or whatever a grown-up step asked for (adding a child) */
+function passGate() { $("gate").classList.remove("on"); const f = gateThen || openParent; gateThen = null; f(); }
+function askParent(then) { gateThen = then; openGate(); }
 function openGate() {
   const a = 3 + Math.floor(Math.random() * 7), b = 3 + Math.floor(Math.random() * 7);
   gateAns = a * b; gateTyped = ""; $("gateQ").textContent = a + " × " + b + " = ?"; $("gateIn").textContent = "";
@@ -9,13 +12,13 @@ function openGate() {
 $("gear").onclick = () => openGate();
 $("gatePad").addEventListener("click", e => {
   const k = e.target.dataset.k; if (!k) return;
-  if (k === "x") { $("gate").classList.remove("on"); return; }
+  if (k === "x") { $("gate").classList.remove("on"); gateThen = null; return; }
   if (k === "del") gateTyped = gateTyped.slice(0, -1);
-  else if (k === "ok") { if (Number(gateTyped) === gateAns) { $("gate").classList.remove("on"); openParent(); } else openGate(); return; }
+  else if (k === "ok") { if (Number(gateTyped) === gateAns) passGate(); else openGate(); return; }
   else if (gateTyped.length < 3) gateTyped += k;
   $("gateIn").textContent = gateTyped;
 });
-$("gateClose").onclick = () => $("gate").classList.remove("on");
+$("gateClose").onclick = () => { $("gate").classList.remove("on"); gateThen = null; };
 function report(p) {
   const s = stat(p), pct = (a, b) => (b > 0 ? Math.round(100 * Math.min(1, a / b)) : null);
   return [["Khả năng tập trung · Focus", pct(s.finished, s.started), "số màn chơi tới cùng / số màn đã mở"],

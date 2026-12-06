@@ -50,6 +50,24 @@ test("a parent can add a child profile and reach the map", { skip }, async () =>
   assert.equal(await page.eval("document.querySelectorAll('#lands .land-card').length"), 9);
 });
 
+test("only a grown-up can add a second child: the gate comes first, and there is a limit", { skip }, async () => {
+  await page.eval(`openProfiles(true); document.querySelector(".who-card.add").click(); 1`);
+  assert.equal(await page.eval(`$("gate").classList.contains("on")`), true, "the parent gate must open");
+  assert.equal(await page.eval(`$("addProfile").classList.contains("on")`), false, "the form must wait for the gate");
+  /* a wrong answer keeps the form closed */
+  await page.eval(`for (const k of ["1", "ok"]) document.querySelector('#gatePad [data-k="' + k + '"]').click(); 1`);
+  assert.equal(await page.eval(`$("addProfile").classList.contains("on")`), false);
+  await page.eval(`for (const k of [...String(gateAns), "ok"]) document.querySelector('#gatePad [data-k="' + k + '"]').click(); 1`);
+  assert.equal(await page.eval(`$("addProfile").classList.contains("on")`), true, "the right answer opens the form");
+  assert.equal(await page.eval(`$("parent").classList.contains("on")`), false, "not the parent corner");
+  await page.eval(`$("cancelProfile").click(); 1`);
+  const n = await page.eval("DATA.profiles.length");
+  await page.eval(`for (let k = DATA.profiles.length; k < MAX_PROFILES; k++) DATA.profiles.push({ id: "x" + k, name: "x", av: "🐱", done: {} }); openProfiles(true); document.querySelector(".who-card.add").click(); 1`);
+  assert.equal(await page.eval(`$("gate").classList.contains("on")`), false, "no gate past the limit");
+  await page.eval(`DATA.profiles.splice(${n}); openWorld(true); 1`);
+  assert.deepEqual(errors, []);
+});
+
 test("every level and every arena friend opens without errors", { skip }, async () => {
   const n = await page.eval(`(() => { let n = 0; LANDS.forEach((L, li) => L.levels.forEach((_, i) => { startLevel(li, i, false, true); n++; })); BOTS.forEach((_, i) => { startLevel("a", i, false, true); n++; }); return n; })()`);
   assert.ok(n > 40, "expected more than 40 levels, got " + n);
@@ -97,7 +115,7 @@ test("parent corner shows backup, install help and the praise recording studio",
   await page.eval(`openParent(); 1`);
   await until(`$("parent").classList.contains("on")`);
   const r = await page.eval(`({ install: $("installNote").textContent.length > 10, version: $("appVersion").textContent, sync: $("syncNote").textContent })`);
-  assert.ok(r.install); assert.match(r.version, /1\.4\.0/); assert.match(r.sync, /Sao lưu/);
+  assert.ok(r.install); assert.match(r.version, /1\.4\.1/); assert.match(r.sync, /Sao lưu/);
   await page.eval(`$("exportBtn").click(); 1`);
   assert.match(await page.eval(`$("backupNote").textContent`), /co-nhi-tien-do-/);
   await snap("parent-corner");

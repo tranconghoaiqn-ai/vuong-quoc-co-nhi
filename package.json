@@ -1,6 +1,6 @@
 {
   "name": "vuong-quoc-co-nhi",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Vương Quốc Cờ Nhí: trò chơi học cờ vua song ngữ cho bé, dạng web app cài được (PWA).",
   "scripts": {

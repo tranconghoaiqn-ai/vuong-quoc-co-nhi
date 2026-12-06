@@ -12,8 +12,17 @@ function openProfiles(quiet) {
     box.append(b);
   }
   const addB = el("button", "who-card add");
-  addB.append(el("span", "av", "➕"), el("span", "nm", two("Thêm bé", "Add a child"))); addB.onclick = openAdd; box.append(addB);
+  addB.append(el("span", "av", "➕"), el("span", "nm", two("Thêm bé", "Add a child"))); addB.onclick = tryAdd; box.append(addB);
   if (!quiet) say(T.who);
+}
+/* a child cannot make profiles alone: from the second profile on, a grown-up answers the gate first */
+const MAX_PROFILES = 8;
+function tryAdd() {
+  sfx.tap();
+  if (DATA.profiles.length >= MAX_PROFILES) { sfx.no(); return say({ vi: "Nhà mình đã có đủ " + MAX_PROFILES + " hồ sơ rồi. Bố mẹ có thể xóa bớt trong góc phụ huynh nhé.", en: "There are already " + MAX_PROFILES + " profiles. A grown-up can remove one in the parent corner." }); }
+  if (!DATA.profiles.length) return openAdd();
+  say({ vi: "Nhờ bố mẹ giúp tạo hồ sơ mới nhé!", en: "Ask a grown-up to help make a new profile!" });
+  askParent(openAdd);
 }
 function openAdd() {
   draft = { av: AVATARS[DATA.profiles.length % AVATARS.length] };
