@@ -1,31 +1,29 @@
-/* Service worker: keeps the hub on the device so it opens without a network. Games keep their own service workers.
+/* Service worker: keeps the whole game on the device so it opens and plays without a network.
    tools/stamp.mjs rewrites BUILD and FILES; do not edit them by hand. */
-const BUILD = "6776bad7f4";
-const FILES = ["./","chinh-sach.html","css/app.css","fonts/baloo2-latin-ext.woff2","fonts/baloo2-latin.woff2","fonts/baloo2-vietnamese.woff2","fonts/fonts.css","games/sudoku/index.html","games/sudoku/sudoku-core.js","games/sudoku/sudoku.css","games/sudoku/sudoku.js","giay-phep.html","icons/apple-touch-icon.png","icons/favicon-32.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","js/config.js","js/core/catalog.js","js/core/faces.js","js/core/family.js","js/core/sensei.js","js/game/account.js","js/game/face-cam.js","js/game/face-store.js","js/game/face-ui.js","js/game/helpers.js","js/game/link.js","js/game/parent.js","js/game/pinpad.js","js/game/play.js","js/game/pwa.js","js/game/screens.js","js/game/sensei-ui.js","js/game/start.js","js/game/storage.js","js/vendor/supabase.min.js","manifest.webmanifest"];
-const SHELL = "hub-shell-" + BUILD;
-const LAZY = "hub-face-1.7.15";
+const BUILD = "3b9c591da5";
+const FILES = ["./","audio/clips.json","css/app.css","css/table.css","fonts/baloo2-latin-ext.woff2","fonts/baloo2-latin.woff2","fonts/baloo2-vietnamese.woff2","fonts/fonts.css","icons/apple-touch-icon.png","icons/favicon-32.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","js/config.js","js/core/chess.js","js/core/cloud-sync.js","js/core/levels.js","js/core/profile-io.js","js/core/review.js","js/core/vocab.js","js/core/voice-lines.js","js/game/account.js","js/game/backup.js","js/game/board3d.js","js/game/bridge.js","js/game/buttons.js","js/game/cloud.js","js/game/coach.js","js/game/duo.js","js/game/garden.js","js/game/gatekey.js","js/game/helpers.js","js/game/hub-link.js","js/game/parent.js","js/game/play.js","js/game/playtime.js","js/game/pwa.js","js/game/replay.js","js/game/screens.js","js/game/start.js","js/game/stickers.js","js/game/storage.js","js/game/studio.js","js/game/table.js","js/game/text.js","js/game/voice.js","js/vendor/supabase.min.js","js/vendor/three.min.js","manifest.webmanifest"];
+const SHELL = "conhi-shell-" + BUILD, AUDIO = "conhi-audio";
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith("hub-shell-") && k !== SHELL) || (k.startsWith("hub-face-") && k !== LAZY)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("conhi-shell-") && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("message", e => { if (e.data === "skipWaiting") self.skipWaiting(); });
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
   const url = new URL(req.url); if (url.origin !== location.origin) return;
-  /* only this app's own folder: the games next to it are served by their own workers */
-  if (!url.href.startsWith(self.registration.scope)) return;
-  /* face library and models: fetched the first time face sign-in is used, then kept for offline use */
-  if (url.pathname.includes("/vendor/face-api/")) {
-    e.respondWith(caches.open(LAZY).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }))));
+  /* recorded voice clips: installed with the app, or kept after the first play */
+  if (url.pathname.includes("/audio/") && !url.pathname.endsWith(".json")) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(AUDIO).then(c => c.put(req, cp)); } return r; })));
     return;
   }
-  /* a folder address (games/sudoku/) is its index.html; any other unknown page falls back to the hub */
-  const nav = req.mode === "navigate";
-  e.respondWith(caches.match(req, { ignoreSearch: nav })
-    .then(hit => hit || (nav && url.pathname.endsWith("/") ? caches.match(url.pathname + "index.html") : null))
-    .then(hit => hit || (nav && url.href === self.registration.scope ? caches.match("./index.html") : null))
-    .then(hit => hit || fetch(req)));
+  /* clips.json: fresh when online, cached copy when not */
+  if (url.pathname.endsWith("/audio/clips.json")) {
+    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(AUDIO).then(c => c.put(req, cp)); return r; }).catch(() => caches.match(req)));
+    return;
+  }
+  /* everything else: the copy installed with this version */
+  e.respondWith(caches.match(req, { ignoreSearch: req.mode === "navigate" }).then(hit => hit || (req.mode === "navigate" ? caches.match("./index.html") : null)).then(hit => hit || fetch(req)));
 });

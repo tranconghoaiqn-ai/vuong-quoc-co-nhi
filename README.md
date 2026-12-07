@@ -1,73 +1,96 @@
-# Nhà Học Nhí
+# Vương Quốc Cờ Nhí
 
-Một chỗ cho mọi trò chơi học tập của bé. Phụ huynh đặt mã PIN, thêm hồ sơ cho từng bé, chọn trò chơi và giờ chơi mỗi ngày.
-Bé chạm vào ảnh của mình, thấy các trò chơi kèm tiến độ, rồi chơi ngay trong app. Góc phụ huynh xem tiến độ theo bé hoặc theo trò chơi.
+Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hướng dẫn. Dạng web app cài được (PWA): chạy trên Galaxy Tab, máy tính Windows, chơi được khi không có mạng.
 
-Trò chơi hiện có: **Vương Quốc Cờ Nhí**, **Kana Nhí** và **Sudoku Nhí** (có sẵn trong app này). Mỗi game vẫn là một web app riêng, nằm cạnh nhau trên cùng trang GitHub Pages:
+- Kế hoạch 5 giai đoạn và việc đã làm: [KE-HOACH.md](KE-HOACH.md)
+- Đưa lên mạng và cài lên máy: [HUONG-DAN-GITHUB-PAGES.md](HUONG-DAN-GITHUB-PAGES.md)
 
-```
-https://<tài-khoản>.github.io/nha-hoc-nhi/          Nhà Học Nhí (app này)
-https://<tài-khoản>.github.io/vuong-quoc-co-nhi/    Cờ Nhí (từ 1.4.2)
-https://<tài-khoản>.github.io/kana-nhi/             Kana Nhí (từ 0.2.1)
-```
+## 1.4.2
 
-## Bản 0.3.0: Sudoku Nhí, khoá AI riêng cho từng gia đình
+- Chạy được bên trong Nhà Học Nhí: nhận bé từ hub (`?hub=1&child=`), gắn hồ sơ theo bé (hồ sơ cũ trùng tên được giữ cùng sao), gửi bản tóm tắt sau mỗi màn và mỗi ván, dừng ván khi hết giờ. Mở riêng thì vẫn như cũ.
 
-- **Sudoku Nhí** (`app/games/sudoku/`, nằm ngay trong Nhà Học Nhí, không cần repo riêng): 10 cấp từ 4×4 bằng hình hoa quả đến 9×9 Siêu,
-  mỗi câu đố chỉ có một lời giải, 3 lần thắng mở cấp mới, sao theo số lần nhầm và gợi ý, hết giờ thì dừng. Gửi tiến độ về hub như các game khác.
-  Gia đình đã có từ bản trước: Sudoku được bật một lần cho mọi bé, bố mẹ tắt được ở thẻ Các bé.
-- **Khoá AI riêng**: Góc phụ huynh → Cài đặt → Khoá AI của gia đình. Khoá được Edge Function kiểm tra, mã hoá (AES-GCM, `AI_KEYS_SECRET`) rồi lưu;
-  không bao giờ gửi lại về máy. `OWNER_EMAILS` giới hạn khoá chung cho gia đình bạn. Gemini viết sẵn, tắt (điều khoản Gemini API cấm app có trẻ dưới 18).
-- Dòng "Cú Sensei là trợ lý máy (AI)" trên khung Cú của bé.
+## Lệnh
 
-## Bản 0.2.0: Cú Sensei AI và đăng nhập bằng khuôn mặt
+| Lệnh | Việc |
+|---|---|
+| `npm start` | Chạy thử ở http://localhost:8080 |
+| `npm test` | Toàn bộ test (luật cờ, màn chơi, sao lưu, PWA, chơi thử trong Chrome/Edge) |
+| `npm run test:unit` | Chỉ test không cần trình duyệt |
+| `npm run stamp` | Cập nhật danh sách file offline và mã bản build trong `sw.js`. Chạy sau mỗi lần sửa |
+| `npm run lines` | Xuất `app/audio/lines.csv` (câu cần thu) và cập nhật `app/audio/clips.json` (câu đã có file) |
+| `npm run icons` | Vẽ lại biểu tượng (cần Python + Pillow) |
 
-- **Cú Sensei trên trang của bé**: 4 câu hỏi chạm là hỏi (hôm nay học gì, con giỏi đâu, còn yếu đâu, mẹo học), câu trả lời đọc to
-  (nếu máy có giọng tiếng Việt), nút "▶ Vào học" mở thẳng trò chơi Cú gợi ý. Góc phụ huynh → Tổng quan → "🦉 Nhận xét" cho từng bé.
-- Có tài khoản gia đình + mạng: Claude trả lời qua Edge Function `cu-sensei` (khoá API chỉ ở máy chủ, giới hạn câu mỗi ngày).
-  Không có: Cú dùng quy tắc có sẵn (`js/core/sensei.js`). Cú chỉ nhận tuổi + tóm tắt tiến độ, không nhận tên, ảnh, khuôn mặt.
-  Cách bật: [HUONG-DAN-CU-SENSEI.md](HUONG-DAN-CU-SENSEI.md).
-- Game hỏi Cú qua cầu nối: game gửi `ask` `{question, context}`, hub trả `answer` `{re, reply, ai}` (Kana Nhí 0.2.2 dùng cho nút "Hỏi Cú Sensei").
-- **Bé vào bằng khuôn mặt** (Góc phụ huynh → Cài đặt → Cách bé vào app): chạm ảnh / nhìn camera / nhìn camera chặt (chạm ảnh phải gõ
-  mã riêng của bé hoặc PIN bố mẹ). Bố mẹ đồng ý trước, rồi dạy Cú từng bé ở thẻ Các bé (5 ảnh, chụp tự động).
-  Nhận diện chạy trên máy (face-api, MIT, `vendor/face-api`, tải ~8 MB lần đầu bật rồi giữ offline). Chỉ lưu 128 con số mỗi ảnh,
-  mã hoá AES-GCM bằng khoá không xuất được trong IndexedDB, không có trong bản sao lưu, không gửi đi.
-  Chỉ gọi tên khi nhiều khung hình liên tiếp đồng ý và khuôn mặt gần hơn hẳn bé thứ hai (anh chị em giống nhau thì Cú hỏi lại).
-  Khuôn mặt lạ: không tạo hồ sơ, nhắn bé nhờ bố mẹ. Khi dạy khuôn mặt: báo nếu giống hồ sơ bé khác (một bé, một hồ sơ).
-  Màn hình tắt quá 3 phút thì hỏi lại ai đang học. Góc phụ huynh có "Ai vào gần đây" (khuôn mặt / chạm ảnh / mã / bố mẹ).
-- Hồ sơ bé có thêm tuổi (không bắt buộc) và mã riêng 4 số (không bắt buộc, lưu dạng băm).
+Không có thư viện npm nào cần cài. Thư mục `app/` là toàn bộ trang web, không cần build.
 
-## Bản 0.1.0 (giai đoạn 1 của kế hoạch)
-
-- Lần đầu: đặt mã PIN 4 số (lưu dạng băm), thêm bé đầu tiên.
-- Ai đang học?: ảnh to cho bé chạm, hiện số phút còn lại hôm nay.
-- Trang của bé: ô trò chơi có vòng tiến độ, chuỗi ngày, bài tiếp theo; lời chào gợi ý trò chơi hôm nay.
-- Khung chơi: game chiếm cả màn hình; giữ nút 🏠 một giây để về; hết giờ thì game tự dừng, bố mẹ nhập PIN để cho thêm 15 phút.
-- Góc phụ huynh (PIN): Tổng quan (bé × trò chơi), Theo trò chơi, Các bé (thêm, sửa, xoá, trò chơi được phép, giờ mỗi ngày), Cài đặt (đổi PIN, sao lưu, cài app).
-- Chạy không cần mạng; dữ liệu nằm trên máy. Tài khoản gia đình và đồng bộ giữa các máy là giai đoạn 2.
-
-## Cầu nối chung (game nào muốn vào Nhà Học Nhí cũng làm theo)
-
-Hub mở game bằng `?embed=1&hub=1&child=<childId>` và nói chuyện bằng `postMessage` (cùng địa chỉ trang):
-
-| Hướng | Tin nhắn | Nội dung |
-| --- | --- | --- |
-| hub → game | `hello` | `child: {id, name, av}`, `minutesLeft`; game dùng hồ sơ đã gắn với bé, hoặc hồ sơ cũ trùng tên, hoặc tạo mới |
-| hub → game | `summary` | `all: true` để lấy tóm tắt của mọi bé đã gắn |
-| hub → game | `pause` | hết giờ: game thoát màn đang chơi |
-| game → hub | `ready` | game đã tải xong |
-| game → hub | `hello`, `summary` | `{childId, name, minutesToday, minutesWeek, streak, done, total, label, next, weak}` |
-
-`?quiet=1`: hub tải game ẩn chỉ để hỏi tóm tắt (nút "Lấy tiến độ mới"); game không phát tiếng, không đổi bé.
-Thêm game mới: một dòng trong `app/js/core/catalog.js` và cầu nối này trong game.
-
-## Làm việc với mã
+## Cấu trúc
 
 ```
-npm start                 # http://localhost:8080/nha-hoc-nhi/  (tự tìm ../kana-nhi/app và ../repo-co-nhi/app nếu có)
-node tools/stamp.mjs      # chạy sau mỗi thay đổi (danh sách tệp offline + mã bản)
-npm test                  # kiểm thử, gồm trình duyệt Chrome/Edge chạy ẩn (camera giả chiếu ảnh mẫu trong tests/e2e/faces)
+app/
+  index.html              giao diện (các màn hình, hộp thoại)
+  manifest.webmanifest    thông tin để cài app
+  sw.js                   service worker: lưu game để chơi offline
+  css/app.css             giao diện chung
+  css/table.css           chế độ hai bé ngồi đối diện, phòng thu, sao lưu
+  fonts/                  phông Baloo 2 (SIL OFL)
+  icons/                  biểu tượng app
+  audio/                  giọng thu sẵn: vi/, en/, clips.json, lines.csv
+  js/vendor/three.min.js  Three.js r128 (MIT)
+  js/core/                không đụng tới giao diện, test được bằng Node
+    chess.js              luật cờ mọi cỡ bàn, AI
+    levels.js             vùng đất, màn chơi, bạn ở Đấu Trường
+    vocab.js              Vườn Từ Vựng (màu, số, hướng) và nhãn dán
+    review.js             xem lại ván: lời nhận xét của Rồng Nhỏ cho từng nước
+    profile-io.js         xuất, nhập, gộp tiến độ
+    voice-lines.js        cắt câu và mã file giọng thu
+  js/config.js            phiên bản
+  js/game/                từng phần của game, nạp theo thứ tự trong index.html
+    text, storage, helpers, bridge, voice, board3d, screens, play, duo, table,
+    garden, stickers, replay, coach, playtime, buttons, parent, backup, studio, pwa, start
+tests/                    test Node (node:test) và tests/e2e (Chrome không giao diện)
+tools/                    serve, stamp, voice-lines, make-icons
 ```
 
-Kiểm thử với game thật: đặt `KANA_DIR` và `CONHI_DIR` tới thư mục `app` của từng game (hoặc để các repo nằm cạnh nhau).
-Không có thì phần đó tự bỏ qua; các kiểm thử còn lại dùng game giả trong `tests/e2e/fake-game/`.
+Các file trong `js/game/` là script thường (không phải module), dùng chung biến toàn cục theo thứ tự nạp; test `app-files` kiểm tra thứ tự này.
+
+## Giọng thu sẵn
+
+1. `npm run lines` → mở `app/audio/lines.csv` bằng Excel: mỗi dòng là một câu, cột `file` là tên file cần có.
+2. Thu hoặc tạo file, lưu đúng tên vào `app/audio/vi/` hoặc `app/audio/en/` (mp3, m4a, ogg, wav hoặc webm).
+3. `npm run lines` lần nữa (cập nhật `clips.json`), rồi `npm run stamp`.
+
+Khi phát một lời thoại, game cắt thành từng câu: câu có file thì phát file, câu không có (ví dụ câu có tên bé) thì dùng giọng máy. Thứ tự ưu tiên: giọng ba mẹ tự thu trong phòng thu > file trong `audio/` > giọng Claude (khi mở trên claude.ai) > giọng của thiết bị.
+
+## Nhúng vào AI Assistant
+
+Mở game trong iframe với `?embed=1`. Game gửi sự kiện qua `postMessage` dạng `{ source: "conhi", type, data }`:
+
+| type | data |
+|---|---|
+| `ready` | `{ version }` |
+| `level-start` | `{ key, land, level }` |
+| `level-win` | `{ key, moves, done, total }` |
+| `sticker` | `{ id, total, of }` (bé vừa đổi sao lấy nhãn dán) |
+| `review-open` | `{ key, moves }` (bé mở xem lại một ván) |
+| `level-fail` | `{ key, lost }` |
+| `duo-start` / `duo-end` | `{ kind, mode, table }` / `{ kind, winner, moves }` |
+| `progress` | danh sách bé: tên, số màn đã qua, thắng/ván, phút chơi hôm nay và tổng |
+
+```html
+<iframe id="conhi" src="https://<tên-github>.github.io/vuong-quoc-co-nhi/?embed=1" allow="autoplay; microphone; screen-wake-lock; fullscreen; publickey-credentials-get; publickey-credentials-create" style="border:0;width:100%;height:100%"></iframe>
+<script>
+  const game = document.getElementById("conhi");
+  addEventListener("message", e => {
+    if (e.source !== game.contentWindow || !e.data || e.data.source !== "conhi") return;
+    if (e.data.type === "ready") game.contentWindow.postMessage({ target: "conhi", cmd: "progress" }, "*");
+    if (e.data.type === "progress") console.log("Tiến độ:", e.data.data);
+    if (e.data.type === "level-win") console.log("Bé vừa qua màn", e.data.data.key);
+  });
+</script>
+```
+
+Khi không ở trong iframe, cùng các sự kiện đó được phát trên `window` dưới tên `conhi:<type>` (CustomEvent).
+
+## Giấy phép bên thứ ba
+
+- Three.js r128, MIT License, Copyright 2010-2021 Three.js Authors.
+- Baloo 2, SIL Open Font License 1.1, Copyright The Baloo Project Authors.

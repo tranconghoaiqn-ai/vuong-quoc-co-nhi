@@ -1,117 +1,123 @@
 "use strict";
-/* Screens for the family: first visit, who is playing, and one child's page with their games. */
-const Screens = (() => {
-  /* the child form, used on the first visit and in the parent corner. done(child) after saving. */
-  function childForm(box, c, done, cancel) {
-    box.textContent = "";
-    const f = el("form", "stack child-form");
-    const name = el("input"); name.maxLength = 20; name.placeholder = "Tên của bé"; name.required = true; name.autocomplete = "off"; name.id = "kfName"; name.value = c ? c.name : "";
-    let av = c ? c.av : Family.AVATARS[FAM.children.length % Family.AVATARS.length];
-    const avs = el("div", "av-pick");
-    const drawAv = () => { avs.textContent = ""; for (const a of Family.AVATARS) { const b = el("button", "av-btn" + (a === av ? " on" : ""), a); b.type = "button"; b.onclick = () => { av = a; drawAv(); }; avs.append(b); } };
-    drawAv();
-    const games = el("div", "game-checks");
-    for (const g of CATALOG.GAMES) {
-      const l = el("label", "check"), cb = el("input"); cb.type = "checkbox"; cb.value = g.id; cb.checked = c ? c.games.includes(g.id) : true;
-      l.append(cb, el("span", "gi", g.icon), el("span", null, g.name)); games.append(l);
-    }
-    const age = el("select"); age.id = "kfAge";
-    age.append(Object.assign(el("option", null, "Tuổi (không bắt buộc)"), { value: "" }));
-    for (const a of Family.AGES) { const o = el("option", null, a + " tuổi"); o.value = a; age.append(o); }
-    age.value = c && c.age ? String(c.age) : "";
-    const code = el("input"); code.id = "kfCode"; code.inputMode = "numeric"; code.maxLength = 4; code.autocomplete = "off"; code.pattern = "[0-9]{4}";
-    code.placeholder = c && c.kidPin ? "Đã có mã (gõ mã mới để đổi, để trống là giữ)" : "Mã riêng của bé, 4 số (không bắt buộc)";
-    const lim = el("select"); lim.id = "kfLimit";
-    for (const m of Family.LIMITS) { const o = el("option", null, m ? m + " phút mỗi ngày" : "Không giới hạn"); o.value = m; lim.append(o); }
-    lim.value = String(c ? c.limit : 30);
-    const err = el("p", "err small"); err.hidden = true;
-    const row = el("div", "row"), ok = el("button", "btn primary", c ? "Lưu" : "Thêm bé"); ok.type = "submit"; row.append(ok);
-    if (cancel) { const no = el("button", "btn", "Huỷ"); no.type = "button"; no.onclick = cancel; row.append(no); }
-    f.append(name, age, el("p", "small muted", "Ảnh đại diện"), avs, el("p", "small muted", "Trò chơi bé được chơi"), games, el("p", "small muted", "Giờ chơi mỗi ngày"), lim,
-      el("p", "small muted", "Mã riêng: bé gõ khi camera chưa nhận ra (chế độ chặt). Cú Sensei biết tuổi để nói cho hợp, không biết tên."), code, err, row);
-    f.onsubmit = async e => {
-      e.preventDefault();
-      const data = { name: name.value, av, games: [...games.querySelectorAll("input:checked")].map(i => i.value), limit: Number(lim.value), age: age.value ? Number(age.value) : null };
-      if (code.value && !Family.validPin(code.value)) { err.hidden = false; err.textContent = "Mã riêng gồm đúng 4 chữ số."; return; }
-      try {
-        const saved = c ? Family.updateChild(FAM, c.id, data) : Family.addChild(FAM, data);
-        if (code.value) await Family.setKidPin(FAM, saved.id, code.value);
-        save(); done(saved);
-      }
-      catch (x) { err.hidden = false; err.textContent = { name: "Nhập tên của bé nhé.", full: "Đã đủ " + Family.MAX_CHILDREN + " bé.", duplicate: "Đã có bé tên này rồi. Mỗi bé chỉ một hồ sơ nhé." }[x.message] || "Chưa lưu được."; }
-    };
-    box.append(f);
-    return f;
+/* ================= profiles ================= */
+let draft = null;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function openProfiles(quiet) {
+  show("profiles");
+  const box = $("profList"); box.textContent = "";
+  for (const p of DATA.profiles) {
+    const b = el("button", "who-card");
+    b.append(el("span", "av", p.av), el("span", "nm", p.name), el("span", "st", "⭐ " + Object.keys(p.done || {}).length + "/" + TOTAL));
+    b.onclick = () => { curId = p.id; saveLocal(); sfx.tap(); if (!checkLock()) openWorld(); };
+    box.append(b);
   }
+  const addB = el("button", "who-card add");
+  addB.append(el("span", "av", "➕"), el("span", "nm", two("Thêm bé", "Add a child"))); addB.onclick = tryAdd; box.append(addB);
+  if (!quiet) say(T.who);
+}
+/* a child cannot make profiles alone: from the second profile on, a grown-up answers the gate first */
+const MAX_PROFILES = 8;
+function tryAdd() {
+  sfx.tap();
+  if (DATA.profiles.length >= MAX_PROFILES) { sfx.no(); return say({ vi: "Nhà mình đã có đủ " + MAX_PROFILES + " hồ sơ rồi. Bố mẹ có thể xóa bớt trong góc phụ huynh nhé.", en: "There are already " + MAX_PROFILES + " profiles. A grown-up can remove one in the parent corner." }); }
+  if (!DATA.profiles.length) return openAdd();
+  say({ vi: "Nhờ bố mẹ giúp tạo hồ sơ mới nhé!", en: "Ask a grown-up to help make a new profile!" });
+  askParent(openAdd);
+}
+function openAdd() {
+  draft = { av: AVATARS[DATA.profiles.length % AVATARS.length] };
+  $("addTitle").textContent = two("Hồ sơ của bé", "Child's profile");
+  $("nameLabel").textContent = two("Tên của bé", "Child's name");
+  $("saveProfile").textContent = two("Lưu hồ sơ", "Save profile");
+  $("cancelProfile").textContent = two("Hủy", "Cancel");
+  $("nameInput").value = ""; $("nameErr").textContent = "";
+  const box = $("avPick"); box.textContent = "";
+  for (const a of AVATARS) {
+    const b = el("button", "av-opt" + (a === draft.av ? " sel" : ""), a); b.type = "button"; b.setAttribute("aria-label", "avatar " + a);
+    b.onclick = () => { draft.av = a; for (const x of box.children) x.classList.toggle("sel", x === b); };
+    box.append(b);
+  }
+  $("addProfile").classList.add("on"); $("nameInput").focus();
+}
+$("addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("nameInput").value.trim().slice(0, 20);
+  if (!name) { $("nameErr").textContent = two("Hãy nhập tên của bé.", "Please type the child's name."); return; }
+  const p = { id: "p" + Date.now().toString(36) + Math.floor(Math.random() * 1e4), name, av: draft.av, done: {}, bot: 0, wins: 0, games: 0, created: Date.now() };
+  DATA.profiles.push(p); curId = p.id; save();
+  $("addProfile").classList.remove("on"); openWorld();
+});
+$("cancelProfile").onclick = () => $("addProfile").classList.remove("on");
 
-  function openWelcome() {
-    show("welcome");
-    $("welcomePin").hidden = !!FAM.pin; $("welcomeKid").hidden = !FAM.pin;
-    if (FAM.pin) childForm($("welcomeForm"), null, c => { FAM.cur = null; save(); $("welcomeForm").textContent = ""; openWho(); });
-  }
-  $("pinForm").onsubmit = async e => {
-    e.preventDefault();
-    const a = $("pin1").value, b = $("pin2").value, err = $("pinErr");
-    if (!Family.validPin(a)) { err.hidden = false; err.textContent = "Mã PIN gồm đúng 4 chữ số."; return; }
-    if (a !== b) { err.hidden = false; err.textContent = "Hai lần nhập chưa giống nhau."; return; }
-    if (!$("termsOk").checked) { err.hidden = false; err.textContent = "Bố mẹ đánh dấu đồng ý với chính sách quyền riêng tư trước nhé."; return; }
-    Family.agree(FAM); $("termsOk").checked = false;
-    await Family.setPin(FAM, a); save(); err.hidden = true; $("pin1").value = $("pin2").value = "";
-    openWelcome();
-  };
+/* ================= world, land, arena ================= */
+const PORTRAIT = {};
+const landDone = (p, li) => LANDS[li].levels.filter((_, i) => p.done[li + "-" + i]).length;
+const landFull = (p, li) => landDone(p, li) >= LANDS[li].levels.length;
+const landOpen = (p, li) => li === 0 || !!LANDS[li].free || S().unlock || landFull(p, li - 1);
+function botOpen(p, i) {
+  if (S().unlock) return true;
+  const b = BOTS[i];
+  if (b.kind === "pawns" ? !landFull(p, 0) : ![0, 1, 2, 3, 4].every(l => landFull(p, l))) return false;
+  return i === 0 || !!p.done["a-" + (i - 1)];
+}
+function card(css, icon, img, name, stars, open, done) {
+  const b = el("button", "land-card" + (done ? " done" : "")); b.disabled = !open; b.style.setProperty("--c", css);
+  if (open && img) { const im = el("img", "pic"); im.src = img; im.alt = ""; b.append(im); } else b.append(el("span", "ic", open ? icon : "🔒"));
+  b.append(el("span", "nm", name), el("span", "st", stars));
+  return b;
+}
+function openWorld(quiet) {
+  const p = me(); if (!p) return openProfiles();
+  if (checkLock()) return;
+  show("world");
+  $("whoBtn").textContent = p.av + " " + p.name;
+  const box = $("lands"); box.textContent = "";
+  LANDS.forEach((L, li) => {
+    const n = landDone(p, li), b = card(L.css, L.icon, PORTRAIT[L.piece], tx(L.name), "⭐ " + n + "/" + L.levels.length, landOpen(p, li), n >= L.levels.length);
+    b.onclick = () => { sfx.tap(); openLand(li); }; box.append(b);
+  });
+  const an = BOTS.filter((_, i) => p.done["a-" + i]).length;
+  const ab = card(ARENA.css, "🏆", null, tx(T.arena), "⭐ " + an + "/" + BOTS.length, botOpen(p, 0), an >= BOTS.length);
+  ab.classList.add("wide"); ab.onclick = () => { sfx.tap(); openArena(); }; box.append(ab);
+  const db2 = card(DUO.css, "🤝", null, tx(TD.title), freshRoom() && MATCH.host !== DEV ? "📡" : "👫", true, false);
+  db2.classList.add("wide"); db2.onclick = () => { sfx.tap(); openDuo(); }; box.append(db2);
+  Stickers.wallet(); Replay.button();
+  const c = coachPick(p), done = dayLog(p).done, st = streak(p);
+  $("coachBtn").textContent = "▶ " + c.label;
+  $("coachBtn").onclick = () => { sfx.tap(); if (c.ease) lvLog(p, c.ease).eased = true; startLevel(c.li, c.i, true); };
+  $("goal").textContent = "⭐".repeat(Math.min(3, done)) + "☆".repeat(Math.max(0, 3 - done)) + (st > 1 ? "  🔥 " + st : "");
+  if (!quiet) { const h = T.hello(p.name), m = done >= 3 ? TD.goalDone : c.msg; say({ vi: "Chào " + p.name + "! " + m.vi, en: "Hello " + p.name + "! " + m.en }); }
+}
+let curLand = 0;
+function openLand(li) {
+  const p = me(); if (!p) return openProfiles();
+  if (li === "a") return openArena();
+  if (li === "d") return openDuo();
+  curLand = li; show("land");
+  const L = LANDS[li];
+  $("landTitle").textContent = tx(L.name); $("land").style.setProperty("--c", L.css);
+  const box = $("houses"); box.textContent = "";
+  L.levels.forEach((lv, i) => {
+    const done = !!p.done[li + "-" + i], open = i === 0 || S().unlock || !!p.done[li + "-" + (i - 1)];
+    const b = el("button", "house" + (done ? " done" : ""), open ? ({ find: "🔤", color: "🎈", count: "🔢", dir: "🧭" }[lv.goal] || String(i + 1)) : "🔒"); b.disabled = !open;
+    b.setAttribute("aria-label", two("Màn ", "Level ") + (i + 1));
+    if (done) b.append(el("span", "badge", "⭐"));
+    b.onclick = () => startLevel(li, i, true);
+    box.append(b);
+  });
+  say(T.pick);
+}
+function openArena() {
+  const p = me(); if (!p) return openProfiles();
+  curLand = "a"; show("arena");
+  const box = $("bots"); box.textContent = "";
+  BOTS.forEach((b, i) => {
+    const open = botOpen(p, i), c = el("button", "bot-card" + (p.done["a-" + i] ? " done" : "")); c.disabled = !open;
+    c.append(el("span", "av", open ? b.av : "🔒"), el("span", "nm", tx(b.name)), el("span", "st", b.kind === "pawns" ? "♟︎♟︎" : b.kind === "mini" ? "5×5" : "8×8"));
+    if (p.done["a-" + i]) c.append(el("span", "badge", "⭐"));
+    c.onclick = () => startLevel("a", i, true);
+    box.append(c);
+  });
+  say(T.arenaPick);
+}
 
-  function openWho() {
-    if (!FAM.pin) return openWelcome();
-    show("who");
-    const box = $("whoList"); box.textContent = "";
-    for (const c of FAM.children) {
-      const b = el("button", "who-card"), left = Family.remaining(FAM, c.id);
-      b.dataset.child = c.id;
-      b.append(el("span", "av", c.av), el("span", "nm", c.name), el("span", "st small", left === Infinity ? "" : left > 0 ? minutesText(left) : "Hết giờ hôm nay"));
-      b.onclick = async () => { if (await FaceUI.tap(c)) openKid(); };
-      box.append(b);
-    }
-    $("whoEmpty").hidden = FAM.children.length > 0;
-    $("whoHint").textContent = FAM.login === "tap" ? "" : FAM.login === "face-strict" ? "Nhìn vào camera để vào học. Chạm ảnh thì cần mã riêng của con." : "Nhìn vào camera, hoặc chạm vào ảnh của con.";
-    FaceUI.startLogin();
-  }
-
-  function hello(c) {
-    const h = new Date().getHours(), part = h < 11 ? "buổi sáng" : h < 14 ? "buổi trưa" : h < 18 ? "buổi chiều" : "buổi tối";
-    const best = Family.gamesOf(FAM, c, CATALOG.GAMES).map(g => ({ g, s: Family.summary(FAM, g.id, c.id) })).filter(x => x.s && x.s.next)
-      .sort((a, b) => a.s.minutesToday - b.s.minutesToday)[0];
-    return "Chào " + c.name + ", chúc con " + part + " vui vẻ! " + (best ? "Hôm nay thử " + best.g.short + " nhé: " + best.s.next : "Con muốn chơi gì nào?");
-  }
-  function ring(p) {
-    const r = el("div", "ring"); r.style.setProperty("--p", p); r.append(el("span", null, p + "%")); return r;
-  }
-  function openKid() {
-    const c = kid(); if (!c) return openWho();
-    show("kid");
-    $("kidAv").textContent = c.av; $("kidName").textContent = c.name;
-    const left = Family.remaining(FAM, c.id);
-    $("kidClock").textContent = left === Infinity ? "" : left > 0 ? "⏱ " + minutesText(left) : "⏰ Hết giờ hôm nay"; $("kidClock").hidden = left === Infinity;
-    $("kidHello").textContent = hello(c);
-    SenseiUI.render(c);
-    const box = $("kidGames"); box.textContent = "";
-    const list = Family.gamesOf(FAM, c, CATALOG.GAMES);
-    for (const g of list) {
-      const s = Family.summary(FAM, g.id, c.id);
-      const b = el("button", "game-tile"); b.dataset.game = g.id; b.style.setProperty("--c", g.color);
-      const head = el("div", "gt-head"); head.append(el("span", "gt-icon", g.icon), el("span", "gt-name", g.name));
-      const body = el("div", "gt-body");
-      body.append(ring(Family.percent(s)));
-      const info = el("div", "gt-info");
-      info.append(el("div", "gt-label", s ? s.label || "" : "Chưa chơi lần nào"));
-      if (s && s.streak) info.append(el("div", "small", "🔥 " + s.streak + " ngày liền"));
-      info.append(el("div", "small muted", s && s.next ? s.next : g.about));
-      body.append(info);
-      b.append(head, body);
-      b.onclick = () => Play.open(g, c);
-      box.append(b);
-    }
-    $("kidNone").hidden = list.length > 0;
-  }
-  $("kidBack").onclick = () => { FAM.cur = null; save(); openWho(); };
-  return { openWelcome, openWho, openKid, childForm };
-})();
