@@ -27,6 +27,7 @@
   <h1 id="homeTitle">Vương Quốc Cờ Nhí</h1>
   <button class="big-btn" id="playBtn" aria-label="Chơi / Play">▶</button>
   <p id="voiceNote"></p>
+  <button class="plain-btn" id="hubBtn" type="button" aria-label="Nhà Học Nhí: cờ, tiếng Nhật, Sudoku">🏠 Nhà Học Nhí <small>· cờ, tiếng Nhật, Sudoku</small></button>
   <button class="plain-btn primary" id="updateBtn" type="button" hidden>🔄 Có bản mới, chạm để cập nhật · Update available</button>
 </section>
 
@@ -261,6 +262,20 @@
   </div>
 </div>
 
+<div class="overlay" id="hubMove" role="dialog" aria-modal="true" aria-labelledby="hubMoveT">
+  <div class="card">
+    <h2 id="hubMoveT">🏠 Nhà Học Nhí</h2>
+    <p class="hub-lead">Ngôi nhà chung của Cờ Nhí, Kana Nhí (tập viết tiếng Nhật) và Sudoku Nhí. Mỗi bé có trang riêng, ba mẹ xem tiến độ mọi trò ở một chỗ, có Cú Sensei gợi ý bài học. · One home for chess, Japanese writing and Sudoku.</p>
+    <ol class="hub-steps">
+      <li>Chạm <b>Mở Nhà Học Nhí</b> bên dưới.</li>
+      <li id="hubInstallStep">Ở trang mới, mở menu trình duyệt và chọn <b>“Thêm vào màn hình chính”</b> (hoặc “Cài đặt ứng dụng”).</li>
+      <li>Ba mẹ đặt mã PIN, tạo hồ sơ cho bé với <b>đúng tên</b> đang dùng ở đây: sao và màn cờ đã chơi sẽ tự chuyển sang.</li>
+      <li>Từ đó bé mở biểu tượng <b>Nhà Học Nhí</b>. Biểu tượng Cờ Nhí cũ vẫn dùng được, ba mẹ có thể xoá khi bé đã quen.</li>
+    </ol>
+    <div class="row"><button class="plain-btn" id="hubLater" type="button">Để sau · Later</button><button class="plain-btn primary" id="hubGo" type="button">Mở Nhà Học Nhí · Open</button></div>
+  </div>
+</div>
+
 <div class="overlay" id="no3d" role="alertdialog" aria-labelledby="no3dText">
   <div class="card">
     <p id="no3dText" style="font-size:20px;opacity:1">Thiết bị này chưa bật được đồ họa 3D (WebGL) nên bàn cờ không hiện được. Hãy thử mở bằng Chrome mới nhất. · This device could not start 3D graphics (WebGL). Try the latest Chrome.</p>
@@ -302,6 +317,7 @@
 <script src="js/game/gatekey.js"></script>
 <script src="js/game/studio.js"></script>
 <script src="js/game/pwa.js"></script>
+<script src="js/game/hub-link.js"></script>
 <script src="js/game/start.js"></script>
 </body>
 </html>

@@ -186,3 +186,10 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
 
 /* inside Nhà Học Nhí the hub chooses the player, so the switch-player button is hidden */
 .in-hub #whoBtn { display: none !important; }
+#hubBtn{font-size:18px}
+#hubBtn small{opacity:.7;font-weight:600}
+#hubMove .card{max-width:560px;text-align:left}
+#hubMove h2{margin:0 0 6px}
+.hub-lead{font-size:17px;margin:0 0 10px}
+.hub-steps{margin:0 0 14px;padding-left:22px;font-size:16px;line-height:1.45}
+.hub-steps li{margin:4px 0}

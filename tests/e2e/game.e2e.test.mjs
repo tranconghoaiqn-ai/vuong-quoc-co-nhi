@@ -41,6 +41,17 @@ test("home screen loads without script errors and the 3D board starts", { skip }
   await snap("home");
 });
 
+test("home shows the way to Nhà Học Nhí: explains the hub, then opens it", { skip }, async () => {
+  assert.equal(await page.eval("$('hubBtn').hidden"), false);
+  assert.ok((await page.eval("HubLink.url")).endsWith("/nha-hoc-nhi/"));
+  await page.eval("$('hubBtn').click(); 1");
+  assert.equal(await page.eval("on('hubMove')"), true);
+  await snap("h1-hub-move");
+  await page.eval("window.__opened = null; window.open = u => (window.__opened = u, {}); $('hubGo').click(); 1");
+  assert.ok((await page.eval("window.__opened")).endsWith("/nha-hoc-nhi/"));
+  assert.equal(await page.eval("on('hubMove')"), false);
+});
+
 test("a parent can add a child profile and reach the map", { skip }, async () => {
   await page.eval(`$("playBtn").click(); 1`);
   await until("on('profiles')");
