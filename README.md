@@ -5,6 +5,10 @@ Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hư�
 - Kế hoạch 5 giai đoạn và việc đã làm: [KE-HOACH.md](KE-HOACH.md)
 - Đưa lên mạng và cài lên máy: [HUONG-DAN-GITHUB-PAGES.md](HUONG-DAN-GITHUB-PAGES.md)
 
+## 1.4.2
+
+- Chạy được bên trong Nhà Học Nhí: nhận bé từ hub (`?hub=1&child=`), gắn hồ sơ theo bé (hồ sơ cũ trùng tên được giữ cùng sao), gửi bản tóm tắt sau mỗi màn và mỗi ván, dừng ván khi hết giờ. Mở riêng thì vẫn như cũ.
+
 ## Lệnh
 
 | Lệnh | Việc |

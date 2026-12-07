@@ -7,5 +7,6 @@ if (V.init($("board3d"))) {
 }
 voiceNote();
 initCloud();
+Bridge.boot();
 Bridge.emit("ready", { version: APP.version });
 

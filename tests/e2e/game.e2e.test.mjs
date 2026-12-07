@@ -3,7 +3,7 @@
 // Skipped when no browser is found (set CHROME_PATH to point at one).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { launch, findBrowser } from "./cdp.mjs";
 import { serve } from "../../tools/serve.mjs";
@@ -115,7 +115,7 @@ test("parent corner shows backup, install help and the praise recording studio",
   await page.eval(`openParent(); 1`);
   await until(`$("parent").classList.contains("on")`);
   const r = await page.eval(`({ install: $("installNote").textContent.length > 10, version: $("appVersion").textContent, sync: $("syncNote").textContent })`);
-  assert.ok(r.install); assert.match(r.version, /1\.4\.1/); assert.match(r.sync, /Sao lưu/);
+  assert.ok(r.install); assert.match(r.version, new RegExp(JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).version.replace(/\./g, "\\."))); assert.match(r.sync, /Sao lưu/);
   await page.eval(`$("exportBtn").click(); 1`);
   assert.match(await page.eval(`$("backupNote").textContent`), /co-nhi-tien-do-/);
   await snap("parent-corner");

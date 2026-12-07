@@ -183,3 +183,6 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
   #foeName{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* inside Nhà Học Nhí the hub chooses the player, so the switch-player button is hidden */
+.in-hub #whoBtn { display: none !important; }
