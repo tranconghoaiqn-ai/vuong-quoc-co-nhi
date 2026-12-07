@@ -19,7 +19,9 @@ export function buildId(files = appFiles()) {
   }
   return h.digest("hex").slice(0, 10);
 }
-export function precacheList(files = appFiles()) { return ["./"].concat(files); }
+/* the face library and models (about 8 MB) are only fetched when face sign-in is used; sw.js keeps them once fetched */
+export const LAZY = "vendor/face-api/";
+export function precacheList(files = appFiles()) { return ["./"].concat(files.filter(f => !f.startsWith(LAZY))); }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const files = appFiles(), id = buildId(files), list = precacheList(files);
   let sw = readFileSync(join(APP, "sw.js"), "utf8");

@@ -1,54 +1,59 @@
 "use strict";
-/* ================= family account panel in the parent corner ================= */
-(() => {
-  const box = $("acct");
-  if (!Cloud.enabled) { box.hidden = true; return; }
-  let note = "", bad = false;
-  const hhmm = t => { const d = new Date(t); return d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); };
-  function render() {
-    const u = Cloud.user, st = Cloud.status;
-    $("acctOut").hidden = !!u;
-    $("acctPk").hidden = !Cloud.passkeyOk(); $("acctPkAdd").hidden = !u || !Cloud.passkeyOk() || Cloud.hasPasskeyHere(); $("acctIn2").hidden = !u || Cloud.recovering; $("acctNew").hidden = !(u && Cloud.recovering);
-    let line = note;
-    if (!line) {
-      if (!u) line = "Chưa đăng nhập. Tiến độ đang chỉ lưu trên máy này. · Not signed in.";
-      else if (Cloud.recovering) line = "Hãy đặt mật khẩu mới. · Choose a new password.";
-      else line = "Đã đăng nhập: " + u.email + " · " + ({ syncing: "đang đồng bộ… · syncing…", ok: "đã đồng bộ lúc " + hhmm(Cloud.lastSync) + " · synced", offline: "không có mạng, sẽ đồng bộ khi có mạng · offline", error: "chưa đồng bộ được, sẽ thử lại · sync failed, will retry" }[st] || "");
-    }
-    $("acctState").textContent = line; $("acctState").classList.toggle("bad", bad);
-    $("syncNote").textContent = u ? "Hồ sơ được đồng bộ qua tài khoản gia đình " + u.email + ". · Profiles sync through the family account." : $("syncNote").textContent;
+/* The family account, only needed for Cú Sensei's AI answers. It shares the sign-in with Cờ Nhí (same site, same
+   storage key), so a parent signed in there is signed in here too. Children never sign in. */
+const Account = (() => {
+  const can = !!(CLOUD.url && CLOUD.key && window.supabase);
+  let sb = null, user = null;
+  const listeners = [];
+  const emit = () => listeners.forEach(f => { try { f(user); } catch (e) {} });
+  if (can) {
+    try {
+      sb = window.supabase.createClient(CLOUD.url, CLOUD.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: CLOUD.authKey } });
+      sb.auth.onAuthStateChange((_e, session) => { user = session ? session.user : null; emit(); });
+      sb.auth.getSession().then(r => { user = r.data.session ? r.data.session.user : null; emit(); }).catch(() => {});
+    } catch (e) { sb = null; }
   }
-  function say2(t, isBad) { note = t; bad = !!isBad; render(); clearTimeout(say2.t); say2.t = setTimeout(() => { note = ""; bad = false; render(); }, 8000); }
-  async function run(btn, fn) {
-    const all = box.querySelectorAll("button"); all.forEach(b => (b.disabled = true));
-    try { await fn(); } catch (e) { say2(e.message, true); } finally { all.forEach(b => (b.disabled = false)); }
+  const msg = e => {
+    const m = String((e && (e.message || e.error_description)) || e || "");
+    if (/invalid login/i.test(m)) return "Sai email hoặc mật khẩu.";
+    if (/not confirmed/i.test(m)) return "Email chưa được xác nhận. Mở thư Supabase gửi và bấm link xác nhận.";
+    if (/fetch|network/i.test(m)) return "Không có mạng.";
+    return m || "Có lỗi, thử lại nhé.";
+  };
+  async function signIn(email, password) {
+    if (!sb) throw new Error("Bản này chưa nối tài khoản.");
+    const r = await sb.auth.signInWithPassword({ email: String(email).trim(), password });
+    if (r.error) throw new Error(msg(r.error));
   }
-  const creds = () => {
-    const email = $("acctEmail").value.trim(), pass = $("acctPass").value;
-    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("Hãy nhập email đúng. · Please type a valid email.");
-    return [email, pass];
-  };
-  $("acctIn").onclick = () => run(null, async () => { const [e, p] = creds(); await Cloud.signIn(e, p); $("acctPass").value = ""; say2("Đăng nhập xong, đang đồng bộ… · Signed in."); });
-  $("acctPk").onclick = () => run(null, async () => { await Cloud.signInPasskey(); say2("Đăng nhập xong, đang đồng bộ… · Signed in."); });
-  $("acctPkAdd").onclick = () => run(null, async () => { await Cloud.registerPasskey(); say2("Đã bật. Lần sau đăng nhập bằng vân tay / khuôn mặt. · Done: next time sign in with fingerprint or face."); });
-  $("acctUp").onclick = () => run(null, async () => {
-    const [e, p] = creds(); const mail = await Cloud.signUp(e, p); $("acctPass").value = "";
-    say2(mail ? "Đã gửi thư xác nhận tới " + e + ". Mở thư, bấm link xác nhận, rồi quay lại đây đăng nhập. · Check your email to confirm." : "Đã tạo tài khoản. · Account created.");
-  });
-  $("acctForgot").onclick = () => run(null, async () => {
-    const email = $("acctEmail").value.trim(); if (!email) throw new Error("Nhập email trước nhé. · Type your email first.");
-    await Cloud.resetPassword(email); say2("Đã gửi thư đặt lại mật khẩu. Mở link trong thư trên máy này. · Reset email sent.");
-  });
-  $("acctSetPass").onclick = () => run(null, async () => { await Cloud.setPassword($("acctNewPass").value); $("acctNewPass").value = ""; say2("Đã đổi mật khẩu. · Password changed."); });
-  $("acctSync").onclick = () => run(null, () => Cloud.sync());
-  $("acctOutBtn").onclick = () => run(null, async () => { await Cloud.signOut(); say2("Đã đăng xuất. Hồ sơ vẫn còn trên máy này. · Signed out; profiles stay on this device."); });
-  $("acctDel").onclick = () => {
-    const b = $("acctDel");
-    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Bấm lần nữa để xoá · Tap again"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Xoá dữ liệu trên mây · Delete cloud data"; }, 4000); return; }
-    run(null, async () => { await Cloud.deleteCloud(); say2("Đã xoá bản trên mây và đăng xuất. Hồ sơ trên máy này vẫn còn. · Cloud copy deleted."); });
-  };
-  Cloud.onChange(render);
-  const op = openParent;
-  openParent = function () { op(); render(); };
-  render();
+  async function signOut() { if (sb) await sb.auth.signOut(); }
+
+  /* one call to the Edge Function; throws Error(code) from its answer: auth, need-key, bad-key, daily-limit, provider-off, ... */
+  async function call(body) {
+    if (!sb || !user) throw new Error("off");
+    if (!navigator.onLine) throw new Error("offline");
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), SENSEI.timeoutMs);
+    try {
+      const { data, error } = await sb.functions.invoke(SENSEI.fn, { body, signal: ctl.signal });
+      if (error) {
+        const res = error.context, st = res && res.status;
+        let code = st === 401 ? "auth" : st === 429 ? "daily-limit" : st === 402 ? "need-key" : "ai";
+        try { const j = await res.json(); if (j && typeof j.error === "string") code = j.error; } catch (x) {}
+        throw new Error(code);
+      }
+      return data;
+    } catch (e) { throw new Error(e.name === "AbortError" ? "offline" : e.message || "ai"); }
+    finally { clearTimeout(t); }
+  }
+  /* one question. Resolves { reply, model, provider, keyOwner } or throws Error(code) */
+  async function ask(body) {
+    if (FAM.ai === false || !Family.agreed(FAM)) throw new Error("off");
+    const data = await call(Object.assign({ action: "ask" }, body));
+    if (!data || data.refused || !data.reply) throw new Error(data && data.refused ? "refused" : "ai");
+    return data;
+  }
+  /* the family's own AI key: only the provider and last 4 characters ever come back */
+  const keyInfo = () => call({ action: "key-info" });
+  const setKey = (provider, key) => call({ action: "key-set", provider, key });
+  const clearKey = () => call({ action: "key-clear" });
+  return { can, signIn, signOut, ask, keyInfo, setKey, clearKey, get user() { return user; }, onChange: f => listeners.push(f) };
 })();

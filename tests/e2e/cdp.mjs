@@ -10,11 +10,11 @@ const CANDIDATES = [process.env.CHROME_PATH,
   "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"];
 export function findBrowser() { return CANDIDATES.find(p => p && existsSync(p)) || null; }
 
-export async function launch() {
+export async function launch(extra = []) {
   const exe = findBrowser(); if (!exe) throw new Error("Không tìm thấy Chrome hoặc Edge. Đặt biến CHROME_PATH.");
-  const dir = mkdtempSync(join(tmpdir(), "conhi-e2e-"));
+  const dir = mkdtempSync(join(tmpdir(), "hub-e2e-"));
   const proc = spawn(exe, ["--headless=new", "--no-sandbox", "--no-first-run", "--disable-gpu", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-    "--remote-debugging-port=0", "--user-data-dir=" + dir, "--autoplay-policy=no-user-gesture-required", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+    "--remote-debugging-port=0", "--user-data-dir=" + dir, "--autoplay-policy=no-user-gesture-required", ...extra, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const wsUrl = await new Promise((res, rej) => {
     let buf = ""; const t = setTimeout(() => rej(new Error("Chrome did not start")), 20000);
     proc.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
