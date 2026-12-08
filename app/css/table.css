@@ -117,3 +117,4 @@ body:has(#game.on.table) #gear,body:has(#game.on.table) #soundSlot{display:none}
 #replayBtn[hidden], #winReplay[hidden] { display: none; }
 .tp-replay { display: none; }
 #game.table .tp.over .tp-replay { display: inline-flex; }
+#undoBtn[hidden]{display:none}

@@ -3,6 +3,8 @@
 function keyName(key) {
   const [a, b] = key.split("-"), i = Number(b);
   if (a === "a") return tx(T.arena) + ": " + tx(BOTS[i].name);
+  if (a === "c") return two("Đấu Với Máy, cấp ", "Computer, level ") + (i + 1);
+  if (a[0] === "t" && TACTICS[Number(a.slice(1))]) return tx(TACTICS[Number(a.slice(1))].name) + two(", bài ", ", puzzle ") + (i + 1);
   if (a === "duo" || a === "d") return tx(TD.title);
   return tx(LANDS[Number(a)].name) + two(", màn ", ", level ") + (i + 1);
 }

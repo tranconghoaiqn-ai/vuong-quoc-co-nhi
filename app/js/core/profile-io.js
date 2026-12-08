@@ -51,6 +51,13 @@
         if (x.best || y.best) p.lv[k].best = Math.min(x.best || 999, y.best || 999);
       });
     }
+    if (a.cpu || b.cpu) {
+      p.cpu = {};
+      Object.keys(Object.assign({}, a.cpu || {}, b.cpu || {})).forEach(function (k) {
+        var x = (a.cpu || {})[k] || {}, y = (b.cpu || {})[k] || {};
+        p.cpu[k] = { w: num(x.w, y.w), l: num(x.l, y.l), d: num(x.d, y.d) };
+      });
+    }
     if (a.log || b.log) {
       p.log = {};
       Object.keys(Object.assign({}, a.log || {}, b.log || {})).forEach(function (k) {

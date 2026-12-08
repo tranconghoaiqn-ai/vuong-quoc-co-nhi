@@ -60,12 +60,18 @@ function openParent() {
       const d = p.log[k], acc = d.moves + d.wrong > 0 ? Math.round(100 * d.moves / (d.moves + d.wrong)) + "%" : "–", [y, mo, da] = k.split("-");
       det.append(el("p", "", da + "/" + mo + ": " + Math.round(d.sec / 60) + " phút · qua " + d.done + " màn · chưa qua " + d.fails + " lần · " + d.hints + " gợi ý · chạm đúng " + acc + (d.games ? " · thắng bot " + d.wins + "/" + d.games : "") + (d.duo ? " · " + d.duo + " ván hai người" : "")));
     }
-    const stuck = Object.keys(p.lv || {}).filter(k => !p.done[k] && p.lv[k].fails >= 3);
+    const stuck = Object.keys(p.lv || {}).filter(k => k[0] !== "c" && !p.done[k] && p.lv[k].fails >= 3);
     det.append(el("p", "strongp", stuck.length ? "Bé đang kẹt ở: " + stuck.map(k => keyName(k) + " (" + p.lv[k].fails + " lần)").join("; ") : "Hiện bé không kẹt ở màn nào."));
     LANDS.forEach((L, li) => {
       let f = 0, h = 0, t = 0; L.levels.forEach((_, i) => { const l = (p.lv || {})[li + "-" + i]; if (l) { f += l.fails; h += l.hints; t += l.tries; } });
       if (t) det.append(el("p", "", L.name.vi + ": " + landDone(p, li) + "/" + L.levels.length + " màn · " + t + " lượt chơi · " + f + " lần chưa qua · " + h + " gợi ý"));
     });
+    TACTICS.forEach((t, k) => {
+      let n = 0, tr = 0, h = 0; t.p.forEach((_, i) => { if (p.done["t" + k + "-" + i]) n++; const l = (p.lv || {})["t" + k + "-" + i]; if (l) { tr += l.tries; h += l.hints; } });
+      if (tr) det.append(el("p", "", "Chiến thuật · " + t.name.vi + ": " + n + "/" + t.p.length + " bài · " + tr + " lượt · " + h + " gợi ý"));
+    });
+    const cpu = Object.keys(p.cpu || {}).sort();
+    if (cpu.length) det.append(el("p", "", "Đấu với máy (thắng/thua/hòa): " + cpu.map(k => { const [b, i] = k.split("-"), r = p.cpu[k]; return (b === "mini" ? "5×5" : "8×8") + " cấp " + (Number(i) + 1) + ": " + r.w + "/" + r.l + "/" + r.d; }).join(" · ")));
     const c = coachPick(p); det.append(el("p", "strongp", "Rồng Nhỏ sẽ gợi ý tiếp: " + keyName(c.li + "-" + c.i) + (c.ease ? " (ôn lại vì màn kế tiếp đang khó)" : "")));
     blk.append(det); box.append(blk);
   }

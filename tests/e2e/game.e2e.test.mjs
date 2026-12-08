@@ -58,7 +58,7 @@ test("a parent can add a child profile and reach the map", { skip }, async () =>
   await page.eval(`document.querySelector(".who-card.add").click(); $("nameInput").value = "Bin"; $("addForm").requestSubmit(); 1`);
   await until("on('world')");
   assert.equal(await page.eval("me().name"), "Bin");
-  assert.equal(await page.eval("document.querySelectorAll('#lands .land-card').length"), 9);
+  assert.equal(await page.eval("document.querySelectorAll('#lands .land-card').length"), 11);
 });
 
 test("only a grown-up can add a second child: the gate comes first, and there is a limit", { skip }, async () => {
@@ -305,6 +305,49 @@ test("game review: a finished arena game is kept and replayed move by move with 
   await page.eval(`$("toLand").click(); 1`);
   await until("on('world')");
   assert.equal(await page.eval(`$("reviewBar").hidden`), true);
+  assert.deepEqual(errors, []);
+});
+
+test("Đấu Với Máy: 8 levels, the computer answers from the worker, a move can be taken back", { skip }, async () => {
+  await page.size(1280, 800);
+  await page.eval(`openWorld(true); 1`);
+  assert.ok(await page.eval(`[...document.querySelectorAll("#lands .land-card")].some(b => b.textContent.includes("Đấu Với Máy"))`));
+  await page.eval(`CPU.open(); 1`);
+  assert.equal(await page.eval(`document.querySelectorAll("#cpuBots .bot-card").length`), 8);
+  await snap("cpu-levels");
+  await page.eval(`startLevel("c", 6, true); 1`);
+  await until("on('game') && G && G.lv.cpu && !G.busy && G.s.cols === 8");
+  assert.equal(await page.eval(`$("undoBtn").hidden`), false);
+  await page.eval(`tap(52); tap(36); 1`);   /* e2-e4 */
+  await until("G.hist && G.hist.length === 2 && !G.busy", 15000);
+  await snap("cpu-game");
+  await page.eval(`$("undoBtn").click(); 1`);
+  assert.equal(await page.eval(`G.hist.length`), 0);
+  assert.equal(await page.eval(`!!G.s.sq[52] && !G.s.sq[36]`), true);
+  assert.deepEqual(errors, []);
+});
+
+test("Trường Chiến Thuật: a wrong move is taken back, the right line wins and saves the star", { skip }, async () => {
+  await page.eval(`G = null; Tactics.openHome(); 1`);
+  assert.equal(await page.eval(`document.querySelectorAll("#tacThemes .land-card").length`), 8);
+  await snap("tactics-home");
+  const sq = u => (8 - Number(u[1])) * 8 + (u.charCodeAt(0) - 97);
+  /* first puzzle of the knight-fork class: three plies */
+  const [, line] = await page.eval(`TACTICS[2].p[0]`);
+  const mv = line.split(" ");
+  await page.eval(`S().unlock = true; Tactics.openTheme(2); startLevel("t2", 0, true); 1`);
+  await until("on('game') && G && G.lv.goal === 'tactic' && !G.busy");
+  await snap("tactics-puzzle");
+  /* a wrong move: any other legal move of the child */
+  const wrong = await page.eval(`(() => { const m = Chess.legal(G.s, "w").find(x => !(x.from === ${sq(mv[0])} && x.to === ${sq(mv[0].slice(2))})); return [m.from, m.to]; })()`);
+  await page.eval(`tap(${wrong[0]}); tap(${wrong[1]}); 1`);
+  await until("G.tries === 1 && !G.busy", 6000);
+  assert.equal(await page.eval(`G.step`), 0);
+  await page.eval(`tap(${sq(mv[0])}); tap(${sq(mv[0].slice(2))}); 1`);
+  await until("G.step === 2 && !G.busy", 8000);
+  await page.eval(`tap(${sq(mv[2])}); tap(${sq(mv[2].slice(2))}); 1`);
+  await until("G.over");
+  assert.equal(await page.eval(`!!me().done["t2-0"]`), true);
   assert.deepEqual(errors, []);
 });
 

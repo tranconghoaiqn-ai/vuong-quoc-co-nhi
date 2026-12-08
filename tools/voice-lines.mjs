@@ -13,13 +13,13 @@ const require = createRequire(import.meta.url);
 
 export function loadGameText() {
   const ctx = vm.createContext({});
-  for (const f of ["js/core/levels.js", "js/core/vocab.js", "js/core/chess.js", "js/core/review.js", "js/game/text.js"]) vm.runInContext(readFileSync(join(APP, f), "utf8"), ctx, { filename: f });
-  return vm.runInContext("({ PN, T, TD, LANDS, BOTS, VOCAB, Review })", ctx);
+  for (const f of ["js/core/levels.js", "js/core/tactics.js", "js/core/vocab.js", "js/core/chess.js", "js/core/review.js", "js/game/text.js"]) vm.runInContext(readFileSync(join(APP, f), "utf8"), ctx, { filename: f });
+  return vm.runInContext("({ PN, T, TD, LANDS, BOTS, VOCAB, Review, TACTICS })", ctx);
 }
 
 export function collectLines() {
   const VL = require(join(APP, "js/core/voice-lines.js"));
-  const { PN, T, TD, LANDS, BOTS, VOCAB, Review } = loadGameText();
+  const { PN, T, TD, LANDS, BOTS, VOCAB, Review, TACTICS } = loadGameText();
   const out = new Map();
   const add = (lang, text, src) => { for (const s of VL.sentences(text)) { const id = VL.lineId(lang, s); if (!out.has(id)) out.set(id, { id, lang, text: s, src }); } };
   const both = (o, src) => { if (o && o.vi) add("vi", o.vi, src); if (o && o.en) add("en", o.en, src); };
@@ -83,6 +83,10 @@ export function collectLines() {
   /* game review: Little Dragon's comment on each kind of move, for every piece and side */
   Review.phrases().forEach(m => both(m, "review"));
   LANDS.filter(L => L.free).forEach(L => L.levels.forEach(lv => both(lv.t, "level")));
+  /* 1.6.0: Tactics School and play the computer */
+  TACTICS.forEach(t => ["intro", "ask", "tip", "then", "wrong", "wrong2", "done"].forEach(k => both(t[k], "tactics")));
+  both({ vi: "Chào mừng tới Trường Chiến Thuật! Mỗi lớp dạy một mẹo hay. Chọn một lớp nhé!", en: "Welcome to the Tactics School! Each class teaches one clever trick. Pick a class!" }, "tactics");
+  both({ vi: "Mình đi lại nhé! Lần này nghĩ kỹ hơn nào.", en: "Let's take that back! Think carefully this time." }, "computer");
   return [...out.values()];
 }
 

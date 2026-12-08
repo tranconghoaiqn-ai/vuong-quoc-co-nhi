@@ -5,6 +5,12 @@ Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hư�
 - Kế hoạch 5 giai đoạn và việc đã làm: [KE-HOACH.md](KE-HOACH.md)
 - Đưa lên mạng và cài lên máy: [HUONG-DAN-GITHUB-PAGES.md](HUONG-DAN-GITHUB-PAGES.md)
 
+## 1.6.0
+
+- **Đấu Với Máy** (thẻ 🤖 ở bản đồ, mở sẵn): 8 cấp từ Gà Con tới Rồng Lửa, chọn bàn nhỏ 5×5 hoặc bàn thật 8×8, nút ↩️ đi lại. Máy nghĩ ở luồng riêng (Web Worker) nên bàn 3D không bị đứng. Cấp 8 thắng Stockfish ở mức yếu nhất (Elo 1320) 4/4 ván.
+- **Trường Chiến Thuật** (thẻ 🎯): 8 lớp theo thứ tự Steps Method: quân bị bỏ quên, chiếu hết 1 nước, Mã chĩa đôi, chĩa đôi, ghim, xiên, tấn công mở, chiếu hết 2 nước; 66 bài, mỗi bài được Stockfish xác nhận chỉ có một nước thắng (`tools/tactics/`). Đi sai thì Rồng Nhỏ cho đi lại, sai hai lần thì chỉ dần.
+- Góc cha mẹ: thêm tiến độ từng lớp chiến thuật và kết quả đấu máy theo cấp.
+
 ## 1.4.2
 
 - Chạy được bên trong Nhà Học Nhí: nhận bé từ hub (`?hub=1&child=`), gắn hồ sơ theo bé (hồ sơ cũ trùng tên được giữ cùng sao), gửi bản tóm tắt sau mỗi màn và mỗi ván, dừng ván khi hết giờ. Mở riêng thì vẫn như cũ.
@@ -37,6 +43,9 @@ app/
   js/vendor/three.min.js  Three.js r128 (MIT)
   js/core/                không đụng tới giao diện, test được bằng Node
     chess.js              luật cờ mọi cỡ bàn, AI
+    engine.js             máy đấu: tìm nước nhanh (alpha-beta, quiescence), 8 cấp độ
+    engine-worker.js      chạy engine.js ở luồng riêng
+    tactics.js            Trường Chiến Thuật: 8 chủ đề, bài đố (sinh bằng tools/tactics)
     levels.js             vùng đất, màn chơi, bạn ở Đấu Trường
     vocab.js              Vườn Từ Vựng (màu, số, hướng) và nhãn dán
     review.js             xem lại ván: lời nhận xét của Rồng Nhỏ cho từng nước
@@ -44,10 +53,10 @@ app/
     voice-lines.js        cắt câu và mã file giọng thu
   js/config.js            phiên bản
   js/game/                từng phần của game, nạp theo thứ tự trong index.html
-    text, storage, helpers, bridge, voice, board3d, screens, play, duo, table,
+    text, storage, helpers, bridge, voice, board3d, screens, play, cpu, tactics, duo, table,
     garden, stickers, replay, coach, playtime, buttons, parent, backup, studio, pwa, start
 tests/                    test Node (node:test) và tests/e2e (Chrome không giao diện)
-tools/                    serve, stamp, voice-lines, make-icons
+tools/                    serve, stamp, voice-lines, make-icons, tactics/ (sinh bộ đề bằng Stockfish)
 ```
 
 Các file trong `js/game/` là script thường (không phải module), dùng chung biến toàn cục theo thứ tự nạp; test `app-files` kiểm tra thứ tự này.

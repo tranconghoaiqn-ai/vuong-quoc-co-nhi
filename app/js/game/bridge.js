@@ -28,7 +28,7 @@ const Bridge = (() => {
     for (let i = 0; i < 7; i++) { const e = log[dayKey(d)]; if (e) week += e.sec || 0; d.setDate(d.getDate() - 1); }
     const done = Object.keys(p.done || {}).length; let next = "";
     try { const c = coachPick(p); next = "Chơi tiếp: " + keyName(c.li === "a" ? "a-" + c.i : c.li + "-" + c.i); } catch (e) {}
-    const stuck = Object.keys(p.lv || {}).filter(k => !(p.done || {})[k] && p.lv[k].fails >= 3).slice(0, 4);
+    const stuck = Object.keys(p.lv || {}).filter(k => k[0] !== "c" && !(p.done || {})[k] && p.lv[k].fails >= 3).slice(0, 4);
     let weak = []; try { weak = stuck.map(k => keyName(k)); } catch (e) {}
     return { childId: p.childId, name: p.name, minutesToday: Math.round(((p.day === today() ? p.daySec : 0) || 0) / 60), minutesWeek: Math.round(week / 60), streak: streak(p),
       done, total: TOTAL, label: "Qua " + done + "/" + TOTAL + " màn", next, weak };

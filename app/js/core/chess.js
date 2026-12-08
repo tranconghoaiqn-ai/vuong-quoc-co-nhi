@@ -13,7 +13,11 @@
       var ch = grid[r][c], i = r * cols + c;
       if (ch === "*") s.stars.add(i);
       else if (ch === "#") s.rocks.add(i);
-      else if (ch !== ".") s.sq[i] = { t: ch.toUpperCase(), s: ch === ch.toUpperCase() ? "w" : "b", m: false };
+      else if (ch !== ".") {
+        var side = ch === ch.toUpperCase() ? "w" : "b", t = ch.toUpperCase();
+        /* std: a real position (puzzle), so a pawn away from its first row has moved and cannot jump two */
+        s.sq[i] = { t: t, s: side, m: !!(opt && opt.std && t === "P" && r !== (side === "w" ? rows - 2 : 1)) };
+      }
     }
     return s;
   }

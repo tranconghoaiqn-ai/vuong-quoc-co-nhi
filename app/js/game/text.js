@@ -49,6 +49,6 @@ const TD = {
   goalDone: { vi: "Bạn đã xong bài hôm nay rồi, giỏi quá! Bạn có thể chơi thêm hoặc nghỉ ngơi nhé.", en: "You finished today's goal, great job! You can play more or take a rest." }
 };
 const AVATARS = ["🦊", "🐼", "🐯", "🐰", "🐸", "🦁", "🐵", "🐨", "🐶", "🐱", "🦄", "🐧"];
-const TOTAL = LANDS.reduce((n, l) => n + l.levels.length, 0) + BOTS.length;
+const TOTAL = LANDS.reduce((n, l) => n + l.levels.length, 0) + BOTS.length + TACTICS.reduce((n, t) => n + t.p.length, 0);
 const ARENA = { css: "#ff7a45", tile: 0xffb38a };
 

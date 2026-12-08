@@ -55,6 +55,24 @@
   <div id="bots"></div>
 </section>
 
+<section class="screen" id="cpu">
+  <button class="block icon-btn back" id="cpuBack" aria-label="Về bản đồ / Back to map">🗺️</button>
+  <h2 id="cpuTitle">Đấu Với Máy</h2>
+  <div id="cpuBoard" role="radiogroup" aria-label="Bàn cờ / Board">
+    <button class="seat-btn" data-board="mini" type="button"><span class="ic">♟︎</span><span class="nm" id="cpuMiniT">Bàn nhỏ 5×5</span></button>
+    <button class="seat-btn" data-board="full" type="button"><span class="ic">♛</span><span class="nm" id="cpuFullT">Bàn thật 8×8</span></button>
+  </div>
+  <div id="cpuBots"></div>
+  <div class="talk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
+</section>
+
+<section class="screen" id="tactics">
+  <button class="block icon-btn back" id="tacBack" aria-label="Về bản đồ / Back to map">🗺️</button>
+  <h2 id="tacTitle">Trường Chiến Thuật</h2>
+  <div id="tacThemes"></div>
+  <div class="talk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
+</section>
+
 <section class="screen" id="duo">
   <button class="block icon-btn back" id="duoBack" aria-label="Về bản đồ / Back to map">🗺️</button>
   <h2 id="duoTitle">Hai Bạn Cùng Chơi</h2>
@@ -91,6 +109,7 @@
       <button class="block icon-btn" id="retry" aria-label="Chơi lại / Try again">🔄</button>
       <button class="block icon-btn" id="hintBtn" aria-label="Gợi ý / Hint">💡</button>
       <button class="block icon-btn" id="dragonBtn" aria-label="Nghe lại / Hear again">🔊</button>
+      <button class="block icon-btn" id="undoBtn" type="button" hidden aria-label="Đi lại / Take back">↩️</button>
     </div>
     <div id="foe" style="display:none"><span id="foeAv"></span><span id="foeMood"></span><span id="foeName"></span></div>
     <div class="bubble" aria-live="polite"></div>
@@ -288,6 +307,8 @@
 <script src="js/vendor/supabase.min.js"></script>
 <script src="js/core/chess.js"></script>
 <script src="js/core/levels.js"></script>
+<script src="js/core/engine.js"></script>
+<script src="js/core/tactics.js"></script>
 <script src="js/core/vocab.js"></script>
 <script src="js/core/review.js"></script>
 <script src="js/core/profile-io.js"></script>
@@ -303,6 +324,8 @@
 <script src="js/game/board3d.js"></script>
 <script src="js/game/screens.js"></script>
 <script src="js/game/play.js"></script>
+<script src="js/game/cpu.js"></script>
+<script src="js/game/tactics.js"></script>
 <script src="js/game/garden.js"></script>
 <script src="js/game/stickers.js"></script>
 <script src="js/game/replay.js"></script>

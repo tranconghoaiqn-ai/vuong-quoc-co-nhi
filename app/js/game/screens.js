@@ -78,7 +78,13 @@ function openWorld(quiet) {
   });
   const an = BOTS.filter((_, i) => p.done["a-" + i]).length;
   const ab = card(ARENA.css, "🏆", null, tx(T.arena), "⭐ " + an + "/" + BOTS.length, botOpen(p, 0), an >= BOTS.length);
-  ab.classList.add("wide"); ab.onclick = () => { sfx.tap(); openArena(); }; box.append(ab);
+  ab.onclick = () => { sfx.tap(); openArena(); }; box.append(ab);
+  const cw = Object.keys(p.cpu || {}).filter(k => p.cpu[k].w).length;
+  const cb = card(CPU.LOOK.css, "🤖", null, two("Đấu Với Máy", "Play the Computer"), cw ? "🏆 " + cw : "8 " + two("cấp", "levels"), true, false);
+  cb.onclick = () => { sfx.tap(); CPU.open(); }; box.append(cb);
+  const tn = Object.keys(p.done).filter(k => k[0] === "t").length;
+  const tb = card(Tactics.LOOK.css, "🎯", null, two("Trường Chiến Thuật", "Tactics School"), "⭐ " + tn + "/" + Tactics.total(), true, tn >= Tactics.total());
+  tb.onclick = () => { sfx.tap(); Tactics.openHome(); }; box.append(tb);
   const db2 = card(DUO.css, "🤝", null, tx(TD.title), freshRoom() && MATCH.host !== DEV ? "📡" : "👫", true, false);
   db2.classList.add("wide"); db2.onclick = () => { sfx.tap(); openDuo(); }; box.append(db2);
   Stickers.wallet(); Replay.button();
@@ -93,6 +99,9 @@ function openLand(li) {
   const p = me(); if (!p) return openProfiles();
   if (li === "a") return openArena();
   if (li === "d") return openDuo();
+  if (li === "c") return CPU.open();
+  if (li === "T") return Tactics.openHome();
+  if (Tactics.isT(li)) return Tactics.openTheme(Number(li.slice(1)));
   curLand = li; show("land");
   const L = LANDS[li];
   $("landTitle").textContent = tx(L.name); $("land").style.setProperty("--c", L.css);

@@ -10,3 +10,5 @@ export const ProfileIO = require(APP + "js/core/profile-io.js");
 export const VoiceLines = require(APP + "js/core/voice-lines.js");
 export const CloudSync = require(APP + "js/core/cloud-sync.js");
 export const Review = require(APP + "js/core/review.js");
+export const Engine = require(APP + "js/core/engine.js");
+export const TACTICS = require(APP + "js/core/tactics.js");

@@ -1,9 +1,9 @@
 "use strict";
 /* ================= game ================= */
 let G = null, idleT = 0, lastScold = 0, failedKey = null;
-const levelOf = (li, i) => (li === "a" ? BOTS[i].lv : LANDS[li].levels[i]);
-const countOf = li => (li === "a" ? BOTS.length : li === "d" ? 1 : LANDS[li].levels.length);
-const look = li => (li === "a" ? ARENA : li === "d" ? DUO : LANDS[li]);
+const levelOf = (li, i) => (li === "a" ? BOTS[i].lv : li === "c" ? CPU.level(i) : Tactics.isT(li) ? Tactics.level(li, i) : LANDS[li].levels[i]);
+const countOf = li => (li === "a" ? BOTS.length : li === "d" ? 1 : li === "c" ? CPU.count() : Tactics.isT(li) ? Tactics.count(li) : LANDS[li].levels.length);
+const look = li => (li === "a" ? ARENA : li === "d" ? DUO : li === "c" ? CPU.LOOK : Tactics.isT(li) ? Tactics.themeOf(li) : LANDS[li]);
 const parCache = {};
 function parOf(key, lv) {
   if (key in parCache) return parCache[key];
@@ -23,7 +23,7 @@ function parOf(key, lv) {
 function startLevel(li, i, fresh, skipDemo) {
   if (!V.ok) { $("no3d").classList.add("on"); return; }
   if (checkLock()) return;
-  const p = me(), L = li !== "a" ? LANDS[li] : null;
+  const p = me(), L = typeof li === "number" ? LANDS[li] : null;
   if (fresh && p) { stat(p).started++; failedKey = null; lvLog(p, li + "-" + i).tries++; }
   if (L && L.demo && i === 0 && fresh && !skipDemo && p && !p.done[li + "-0"]) return playDemo(li);
   const lv = levelOf(li, i), s = Chess.parse(lv.g, lv.o || {});
@@ -32,6 +32,9 @@ function startLevel(li, i, fresh, skipDemo) {
   $("game").style.setProperty("--c", look(li).css);
   Bridge.emit("level-start", { key: G.key, land: li, level: i });
   const foe = $("foe");
+  $("undoBtn").hidden = true;
+  if (li === "c") { V.build(s, G.stars, lv, look(li).tile); CPU.enter(i); return armIdle(); }
+  if (lv.goal === "tactic") { V.build(s, G.stars, lv, look(li).tile); Tactics.enter(); return armIdle(); }
   if (li === "a") { foe.style.display = ""; $("foeAv").textContent = BOTS[i].av; $("foeMood").textContent = "😄"; $("foeName").textContent = tx(BOTS[i].name); } else foe.style.display = "none";
   V.build(s, G.stars, lv, look(li).tile);
   if (Garden.is(lv)) return Garden.start();
@@ -98,6 +101,8 @@ function objective(s, m, after) {
 }
 function hintMove() {
   const moves = Chess.legal(G.s, "w"); if (!moves.length) return null;
+  if (G.lv.goal === "tactic") return Tactics.hint();
+  if (G.lv.cpu) return Engine.pick(G.s, "w", { depth: small() ? 4 : 3, ms: 400 }).move;
   if (G.lv.bot) return Chess.best(G.s, "w", G.lv.goal === "mate" && small() ? 3 : 2).move;
   let budget = 15000;
   function reach(s, depth) {
@@ -143,7 +148,7 @@ function hintStep() {
   else {
     select(h.from, Chess.legal(G.s, "w").filter(m => m.from === h.from), true);
     V.marks(G.selMoves.map(m => ({ idx: m.to, kind: m.to === h.to ? "best" : markKind(m) })));
-    V.hint({ arrow: [h.from, h.to] }); say(why(h));
+    V.hint({ arrow: [h.from, h.to] }); say(G.lv.goal === "tactic" ? Tactics.why() : why(h));
   }
 }
 const markKind = m => (m.cap !== undefined && !m.ep ? "cap" : "move");
@@ -193,6 +198,7 @@ async function doMove(m, remote) {
   G.busy = true; V.marks([]); V.hint(null); V.select(-1); G.sel = -1; G.selMoves = [];
   const before = G.s.sq[m.from], was = before.t, side = before.s, token = G;
   const ev = { cap: m.cap !== undefined, star: false, promo: false };
+  G.lastMove = m; if (side === "w") G.before = G.s;
   if (ev.cap) { if (G.pvp) G.pvp.caps[side].push(G.s.sq[m.cap].t); V.remove(m.cap); }
   if (G.lv.bot || G.pvp) (G.hist = G.hist || []).push(m);
   G.s = Chess.apply(G.s, m); G.n++;
@@ -209,6 +215,7 @@ async function doMove(m, remote) {
 function mood(m) { if (G && G.li === "a") $("foeMood").textContent = m; }
 function afterMove(side, ev) {
   if (G.pvp) return pvpAfter(side, ev);
+  if (G.lv.goal === "tactic") return Tactics.after(side, ev, G.lastMove);
   const lv = G.lv, s = G.s;
   if (side === "w") {
     const foes = s.sq.some(p => p && p.s === "b"), bk = Chess.kingAt(s, "b") >= 0;
@@ -238,14 +245,21 @@ function checkPlayer(ev, afterBot) {
     return fail(G.lv.bot ? T.raceLost : T.stuck, G.lv.bot);
   }
   const bareKings = Chess.kingAt(s, "w") >= 0 && Chess.kingAt(s, "b") >= 0 && s.sq.every(p => !p || p.t === "K");
-  if (G.lv.bot && (bareKings || G.n > 300)) return fail(T.draw);
+  if (G.lv.bot && (bareKings || G.n > 300 || (G.lv.cpu && repeated()))) return fail(T.draw);
   if (afterBot && wk && Chess.inCheck(s, "w")) say(T.check);
   G.busy = false; armIdle();
+}
+/* the same position for the third time with the same side to move: a draw (only the computer games check this) */
+function repeated() {
+  const k = G.s.sq.map(q => (q ? q.s + q.t : ".")).join("");
+  G.seen = G.seen || {}; G.seen[k] = (G.seen[k] || 0) + 1;
+  return G.seen[k] >= 3;
 }
 function botMove(token) {
   if (G !== token || G.over || !on("game")) return;
   const p = me(), lv = G.lv, moves = Chess.legal(G.s, "b");
   if (!moves.length) { G.busy = false; return; }
+  if (lv.cpu) { mood("🤔"); return CPU.move(token); }
   let mv;
   const easy = p && (p.lossRow || 0) >= 2 ? .25 : 0;   /* two losses in a row: the bot makes mistakes on purpose */
   if (lv.arena) {
@@ -266,14 +280,15 @@ function fail(msg, lost) {
   const p = me();
   if (p) {
     stat(p).fails++; failedKey = G.key; dayLog(p).fails++; lvLog(p, G.key).fails++; if (G.lv.battle || G.lv.arena) dayLog(p).games++;
-    if (G.lv.battle || G.lv.arena) { p.games = (p.games || 0) + 1; if (lost) { p.bot = Math.max(0, (p.bot || 0) - 1); p.lossRow = (p.lossRow || 0) + 1; } }
+    if (G.lv.cpu) { p.games = (p.games || 0) + 1; CPU.result(p, G.i, lost ? "l" : "d"); }
+    else if (G.lv.battle || G.lv.arena) { p.games = (p.games || 0) + 1; if (lost) { p.bot = Math.max(0, (p.bot || 0) - 1); p.lossRow = (p.lossRow || 0) + 1; } }
     save();
   }
   Bridge.emit("level-fail", { key: G.key, lost: !!lost });
   Replay.keep(lost ? "lose" : "draw");
-  if (G.lv.arena && lost) { mood("🤗"); say({ vi: msg.vi + " " + T.botWon.vi, en: msg.en + " " + T.botWon.en }); } else say(msg);
+  if ((G.lv.arena || G.lv.cpu) && lost) { mood("🤗"); say({ vi: msg.vi + " " + T.botWon.vi, en: msg.en + " " + T.botWon.en }); } else say(msg);
   const token = G;
-  setTimeout(() => { if (G === token && on("game")) startLevel(token.li, token.i, false); }, G.lv.arena ? 7000 : 4500);
+  setTimeout(() => { if (G === token && on("game")) startLevel(token.li, token.i, false); }, G.lv.arena || G.lv.cpu ? 9000 : 4500);
 }
 function win(ev) {
   G.over = true; clearTimeout(idleT);
@@ -281,19 +296,21 @@ function win(ev) {
   if (p) {
     const st = stat(p);
     const wasDone = !!p.done[G.key], dl = dayLog(p), ll = lvLog(p, G.key);
-    p.done[G.key] = true; st.finished++; dl.done++; ll.done = today(); ll.best = Math.min(ll.best || 999, G.n || 1);
+    if (!G.lv.cpu) p.done[G.key] = true;
+    st.finished++; dl.done++; ll.done = today(); ll.best = Math.min(ll.best || 999, G.n || 1);
     if (G.lv.battle || G.lv.arena) { dl.games++; dl.wins++; }
     G.goalHit = dl.done === 3;
     if (failedKey === G.key) st.comebacks++;
-    if (!G.lv.bot && !VOCAB.WORD_GOALS.includes(G.lv.goal)) { const par = parOf(G.key, G.lv); if (par) { st.par += par; st.pmoves += Math.max(par, G.n); } }
-    if (G.lv.battle || G.lv.arena) { p.games = (p.games || 0) + 1; p.wins = (p.wins || 0) + 1; p.bot = Math.min(5, (p.bot || 0) + .5); p.lossRow = 0; }
+    if (!G.lv.bot && G.lv.goal !== "tactic" && !VOCAB.WORD_GOALS.includes(G.lv.goal)) { const par = parOf(G.key, G.lv); if (par) { st.par += par; st.pmoves += Math.max(par, G.n); } }
+    if (G.lv.cpu) { p.games = (p.games || 0) + 1; p.wins = (p.wins || 0) + 1; CPU.result(p, G.i, "w"); }
+    else if (G.lv.battle || G.lv.arena) { p.games = (p.games || 0) + 1; p.wins = (p.wins || 0) + 1; p.bot = Math.min(5, (p.bot || 0) + .5); p.lossRow = 0; }
     save();
   }
   failedKey = null;
   Bridge.emit("level-win", { key: G.key, moves: G.n, done: p ? Object.keys(p.done).length : 0, total: TOTAL });
   Replay.keep("win"); $("winReplay").hidden = !(G.hist && G.hist.length >= 2);
   sfx.win(); confetti(); V.cheer(); mood("👏");
-  const tail = G.lv.arena ? T.botLost : last ? T.landDone : G.goalHit ? TD.goalDone : rand(T.win);
+  const tail = G.lv.arena || G.lv.cpu ? T.botLost : G.lv.goal === "tactic" ? G.lv.tactic.done : last ? T.landDone : G.goalHit ? TD.goalDone : rand(T.win);
   const head = G.lv.goal === "mate" ? T.mateWin : ev.promo ? T.promo : null;
   say(head ? { vi: head.vi + " " + tail.vi, en: head.en + " " + tail.en } : tail);
   $("winNext").style.display = last || (G.li === "a" && !botOpen(p || { done: {} }, G.i + 1)) ? "none" : "";

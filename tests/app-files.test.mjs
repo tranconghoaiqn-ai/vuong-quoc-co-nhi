@@ -46,5 +46,6 @@ test("scripts load in an order where each one only uses what came before", () =>
   assert.ok(pos("js/game/parent.js") < pos("js/game/account.js"));
   assert.ok(pos("js/game/account.js") < pos("js/game/gatekey.js"));
   assert.equal(order[order.length - 1], "js/game/start.js");
-  for (const f of appFiles().filter(f => f.startsWith("js/") && f.endsWith(".js"))) assert.ok(order.includes(f), f + " is not loaded by index.html");
+  assert.ok(pos("js/core/tactics.js") < pos("js/game/text.js") && pos("js/core/engine.js") < pos("js/game/cpu.js"));
+  for (const f of appFiles().filter(f => f.startsWith("js/") && f.endsWith(".js") && !f.endsWith("-worker.js"))) assert.ok(order.includes(f), f + " is not loaded by index.html");
 });
