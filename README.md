@@ -5,6 +5,11 @@ Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hư�
 - Kế hoạch 5 giai đoạn và việc đã làm: [KE-HOACH.md](KE-HOACH.md)
 - Đưa lên mạng và cài lên máy: [HUONG-DAN-GITHUB-PAGES.md](HUONG-DAN-GITHUB-PAGES.md)
 
+## 1.7.0
+
+- Giao diện giấy ấm giống Nhà Học Nhí, Kana Nhí, Sudoku Nhí: nạp `app/css/ui-kit.css` (bản sao y hệt của Nhà Học Nhí: token màu, chữ, khoảng cách, bo góc, chuyển động) trước `app.css`. Sửa token thì sửa cả ba repo.
+- Nền trời xanh đổi sang nền giấy; khối bấm giữ kiểu đồ chơi ấn lún, có viền mảnh và bóng đáy theo token; nút chính màu xanh như các game khác; hộp thoại hiện ra nhẹ. Không đổi chức năng.
+
 ## 1.6.0
 
 - **Đấu Với Máy** (thẻ 🤖 ở bản đồ, mở sẵn): 8 cấp từ Gà Con tới Rồng Lửa, chọn bàn nhỏ 5×5 hoặc bàn thật 8×8, nút ↩️ đi lại. Máy nghĩ ở luồng riêng (Web Worker) nên bàn 3D không bị đứng. Cấp 8 thắng Stockfish ở mức yếu nhất (Elo 1320) 4/4 ván.

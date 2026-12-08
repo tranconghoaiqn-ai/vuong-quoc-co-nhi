@@ -1,44 +1,40 @@
-/* Layout idea: a wooden toy set on a floating island. Chunky pressable blocks for every control; the 3D board is the one showpiece. Single theme by choice. */
+/* Vương Quốc Cờ Nhí. Since 1.7.0 it wears the Nhà Học Nhí design system: css/ui-kit.css loads first (warm paper,
+   tokens, motion; an identical copy lives in the hub and in Kana Nhí, change them together). This file keeps the
+   chunky pressable toy blocks and the 3D board as the showpiece, drawn with the shared tokens. */
 :root{
   color-scheme: light;
+  --surface:var(--card);
   --sky:#7fd0ff;
   --sky-low:#dff5ff;
   --grass:#58c06a;
   --wood:#c4853f;
-  --ink:#2b2f5b;
   --sun:#ffc93c;
   --berry:#ff5d7a;
-  --paper:#ffffff;
   --font-display:"Baloo 2","Nunito","Segoe UI",system-ui,sans-serif;
   --c:var(--grass);
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
-  background:
-    radial-gradient(ellipse 34% 12% at 16% 14%,rgba(255,255,255,.9),transparent 70%),
-    radial-gradient(ellipse 26% 9% at 72% 9%,rgba(255,255,255,.8),transparent 70%),
-    radial-gradient(ellipse 30% 10% at 88% 30%,rgba(255,255,255,.65),transparent 70%),
-    radial-gradient(circle at 90% 6%,#fff6b8 0 5%,rgba(255,246,184,.35) 5.2% 9%,transparent 9.2%),
-    linear-gradient(var(--sky),var(--sky-low) 78%,#f3fbff);
+  background:var(--paper);
   color:var(--ink);font-family:var(--font-display);font-size:20px;font-weight:500;
   overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;
 }
 button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:5px solid var(--berry);outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
 .screen{position:absolute;inset:0;display:none;padding:16px}
 .screen.on{display:flex}
-h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 4px 0 var(--paper)}
+h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;color:var(--blue);letter-spacing:-.01em}
 
-.block{background:var(--paper);border-radius:28px;box-shadow:0 8px 0 rgba(43,47,91,.28),inset 0 -6px 0 rgba(43,47,91,.07);transition:transform .08s}
-.block:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(43,47,91,.28),inset 0 -6px 0 rgba(43,47,91,.07)}
+.block{background:var(--card);border-radius:28px;box-shadow:0 8px 0 var(--line-strong),inset 0 -6px 0 rgba(43,47,91,.07);transition:transform .08s}
+.block:active{transform:translateY(5px);box-shadow:0 3px 0 var(--line-strong),inset 0 -6px 0 rgba(43,47,91,.07)}
 .icon-btn{width:72px;height:72px;border-radius:50%;font-size:34px;display:grid;place-items:center;flex:none}
 .big-btn{background:var(--sun);border-radius:999px;padding:12px 60px;font-weight:800;font-size:46px;box-shadow:0 10px 0 #c98f0a,inset 0 -8px 0 rgba(0,0,0,.06)}
 .big-btn:active{transform:translateY(6px);box-shadow:0 4px 0 #c98f0a}
 .dragon{font-size:clamp(84px,14vw,160px);line-height:1;filter:drop-shadow(0 8px 0 rgba(43,47,91,.14));animation:bob 2.6s ease-in-out infinite}
 .dragon img{display:block;width:1.5em;height:1.5em}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
-.bubble{background:var(--paper);border-radius:26px;padding:14px 20px;font-size:clamp(18px,2vw,25px);line-height:1.3;box-shadow:0 6px 0 rgba(43,47,91,.2);overflow-wrap:anywhere;min-height:2.6em}
+.bubble{background:var(--card);border-radius:26px;padding:14px 20px;font-size:clamp(18px,2vw,25px);line-height:1.3;box-shadow:0 6px 0 var(--line-strong);overflow-wrap:anywhere;min-height:2.6em}
 .bubble .en{display:block;margin-top:6px;opacity:.7;font-size:.86em}
 
 #gear{position:absolute;top:16px;right:16px;z-index:12;opacity:.85}
@@ -48,14 +44,14 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
 
 #home{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
 #home h1{font-size:clamp(44px,9vw,100px)}
-#voiceNote{max-width:640px;font-size:18px;background:var(--paper);border-radius:16px;padding:8px 16px;margin:6px 0 0}
+#voiceNote{max-width:640px;font-size:18px;background:var(--card);border-radius:16px;padding:8px 16px;margin:6px 0 0}
 #voiceNote:empty{display:none}
 
 #profiles{flex-direction:column;align-items:center;gap:20px;padding-top:28px}
 #profiles h2{font-size:clamp(32px,5vw,56px);margin:0 90px;text-align:center}
 #profList{flex:1;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-content:center;overflow:auto;padding:12px;width:100%}
-.who-card{width:190px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--paper);border-radius:34px;box-shadow:0 10px 0 rgba(43,47,91,.28)}
-.who-card:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(43,47,91,.28)}
+.who-card{width:190px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border-radius:34px;box-shadow:0 10px 0 var(--line-strong)}
+.who-card:active{transform:translateY(6px);box-shadow:0 4px 0 var(--line-strong)}
 .who-card .av{font-size:84px;line-height:1.1}
 .who-card .nm{font-weight:800;font-size:28px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who-card .st{font-size:20px;opacity:.75}
@@ -87,12 +83,12 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
 #land,#arena{flex-direction:column;align-items:center;gap:10px;padding-top:24px}
 #land h2,#arena h2{font-size:clamp(30px,4.6vw,54px);margin:0 100px;text-align:center}
 #houses,#bots{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:24px;max-width:1040px;overflow:auto;padding:12px}
-.house{position:relative;width:136px;height:136px;border-radius:38px;background:var(--paper);font-weight:800;font-size:66px;box-shadow:0 10px 0 rgba(43,47,91,.28),inset 0 -8px 0 color-mix(in srgb,var(--c) 30%,transparent)}
-.house:active,.bot-card:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(43,47,91,.28)}
+.house{position:relative;width:136px;height:136px;border-radius:38px;background:var(--card);font-weight:800;font-size:66px;box-shadow:0 10px 0 var(--line-strong),inset 0 -8px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.house:active,.bot-card:active{transform:translateY(6px);box-shadow:0 4px 0 var(--line-strong)}
 .house.done,.bot-card.done{background:var(--sun)}
-.house[disabled],.bot-card[disabled]{background:#e3ecdd;color:#9aa89a;box-shadow:0 10px 0 rgba(43,47,91,.12);cursor:default}
+.house[disabled],.bot-card[disabled]{background:var(--sunk);color:#9aa89a;box-shadow:0 10px 0 var(--line);cursor:default}
 .badge{position:absolute;top:-14px;right:-12px;font-size:44px}
-.bot-card{position:relative;width:170px;padding:12px 8px;border-radius:32px;background:var(--paper);display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 0 rgba(43,47,91,.28)}
+.bot-card{position:relative;width:170px;padding:12px 8px;border-radius:32px;background:var(--card);display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 0 var(--line-strong)}
 .bot-card .av{font-size:68px;line-height:1.1}
 .bot-card .nm{font-weight:800;font-size:19px;text-align:center;line-height:1.1;min-height:2.2em}
 .bot-card .st{font-size:16px;opacity:.7}
@@ -107,7 +103,7 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
 #duoModes{display:flex;flex-direction:column;gap:20px;width:min(620px,100%)}
 #duoModes .land-card{padding:14px 20px}
 #duoModes .land-card[disabled]{filter:grayscale(.8);opacity:.6}
-#duoNote{margin:0;background:var(--paper);border-radius:16px;padding:8px 16px;font-size:18px}
+#duoNote{margin:0;background:var(--card);border-radius:16px;padding:8px 16px;font-size:18px}
 #duoNote:empty{display:none}
 .diary{font-size:15px}
 .diary summary{font-weight:700;cursor:pointer;padding:4px 0}
@@ -119,7 +115,7 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
 #dragonBtn{background:none;padding:0}
 #dragonBtn .dragon{font-size:clamp(48px,6vw,80px);animation:none}
 #side .bubble{width:100%}
-#foe{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:22px;padding:6px 14px;width:100%;box-shadow:0 5px 0 rgba(43,47,91,.2)}
+#foe{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:22px;padding:6px 14px;width:100%;box-shadow:0 5px 0 var(--line-strong)}
 #foeAv{font-size:44px;line-height:1}
 #foeMood{font-size:28px}
 #foeName{font-weight:700;font-size:18px;line-height:1.1}
@@ -132,45 +128,47 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
 .overlay{position:absolute;inset:0;display:none;place-items:center;background:rgba(43,47,91,.45);z-index:14;padding:16px}
 .overlay.on{display:grid}
 #win{z-index:8;background:rgba(43,47,91,.3)}
-#lock{z-index:11;background:linear-gradient(#27306b,#5a4b9c)}
+#lock{z-index:11;background:linear-gradient(#2b2f4a,#3d4370)}
 #lockCard{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:620px;text-align:center}
 #lockIcon{font-size:120px;line-height:1}
-#winCard{background:var(--paper);border-radius:40px;padding:24px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 12px 0 rgba(43,47,91,.3)}
+#winCard{background:var(--card);border-radius:40px;padding:24px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 12px 0 var(--line-strong)}
 #winCard .stars{font-size:clamp(60px,10vw,110px);line-height:1;animation:bob 1.4s ease-in-out infinite}
 #winCard .row{display:flex;gap:20px;align-items:center}
 .confetti{position:absolute;top:-20px;width:16px;height:16px;border-radius:4px;animation:fall 2.2s linear forwards;z-index:9;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
-.card{background:var(--paper);border-radius:24px;padding:22px 26px;width:min(620px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;font-size:19px;user-select:text;-webkit-user-select:text}
+.card{background:var(--card);border-radius:24px;padding:22px 26px;width:min(620px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;font-size:19px;user-select:text;-webkit-user-select:text}
 .card h2{font-size:28px;text-shadow:none}
-.card fieldset{border:2px solid #dde3f0;border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;margin:0;min-width:0}
+.card fieldset{border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;margin:0;min-width:0}
 .card legend{font-weight:700;padding:0 6px}
 .card label{display:flex;align-items:center;gap:10px;min-height:36px;flex-wrap:wrap}
 .card input[type=radio],.card input[type=checkbox]{width:24px;height:24px;accent-color:var(--grass);flex:none}
-.card input[type=text]{font:inherit;font-size:26px;font-weight:700;padding:8px 14px;border-radius:14px;border:3px solid #cfd6ea;width:100%;color:var(--ink);background:#fff}
-.card select,.card input[type=time]{font:inherit;padding:6px 10px;border-radius:10px;border:2px solid #cfd6ea;color:var(--ink);background:#fff}
+.card input[type=text]{font:inherit;font-size:26px;font-weight:700;padding:8px 14px;border-radius:14px;border:3px solid var(--line);width:100%;color:var(--ink);background:#fff}
+.card select,.card input[type=time]{font:inherit;padding:6px 10px;border-radius:10px;border:2px solid var(--line);color:var(--ink);background:#fff}
 .card p{margin:0;font-size:16px;opacity:.78}
 .card .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
-.plain-btn{background:#eef2fa;border-radius:12px;padding:10px 16px;font-weight:700}
-.plain-btn.primary{background:var(--grass);color:#fff}
+.plain-btn{background:var(--card);border:2px solid var(--line);border-radius:var(--r-md);padding:10px 18px;min-height:var(--tap);font-weight:700;box-shadow:var(--edge);transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+.plain-btn:active{transform:translateY(2px) scale(.98);box-shadow:var(--edge-press)}
+.plain-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue-ink)}
+.plain-btn.primary:active{box-shadow:0 1px 0 var(--blue-ink)}
 .plain-btn.danger{color:#b3261e}
 .admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.rep{border-top:2px solid #eef2fa;padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.rep{border-top:2px solid var(--sunk);padding-top:8px;display:flex;flex-direction:column;gap:4px}
 .rep:first-child{border-top:0}
 .bar-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:16px}
-.bar{height:14px;border-radius:999px;background:#e6ebf5;overflow:hidden}
+.bar{height:14px;border-radius:999px;background:var(--sunk);overflow:hidden}
 .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--grass),#9ddc7c)}
 .bar-val{font-variant-numeric:tabular-nums;font-weight:700;min-width:3.2em;text-align:right}
 .card p.how{font-size:13px;margin:-4px 0 2px}
 #avPick{display:flex;flex-wrap:wrap;gap:8px}
-.av-opt{font-size:38px;width:62px;height:62px;border-radius:18px;background:#eef2fa}
+.av-opt{font-size:38px;width:62px;height:62px;border-radius:18px;background:var(--sunk)}
 .av-opt.sel{background:var(--sun);box-shadow:0 0 0 4px var(--ink)}
 #nameErr{color:#b3261e;font-weight:700;opacity:1}
 #gateCard{width:min(360px,100%);align-items:center}
 #gateQ{font-size:40px;font-weight:800}
 #gateIn{font-size:36px;font-weight:800;min-height:1.4em;border-bottom:4px solid var(--ink);min-width:3em;text-align:center}
 #gatePad{display:grid;grid-template-columns:repeat(3,72px);gap:10px}
-#gatePad button{height:60px;border-radius:16px;background:#eef2fa;font-size:28px;font-weight:800}
-#gatePad .go{background:var(--grass);color:#fff}
+#gatePad button{height:60px;border-radius:16px;background:var(--sunk);font-size:28px;font-weight:800}
+#gatePad .go{background:var(--blue);color:#fff}
 
 @media (orientation:portrait),(max-width:760px){
   #game{flex-direction:column}
@@ -198,12 +196,30 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;text-shadow:0 
 #cpu h2,#tactics h2{font-size:clamp(30px,4.6vw,54px);margin:0 100px;text-align:center}
 #cpuBoard{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #cpuBots{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:22px;max-width:1040px;overflow:auto;padding:12px}
-#cpuBots .bot-card{background:var(--paper)}
+#cpuBots .bot-card{background:var(--card)}
 #cpuBots .bot-card.done{background:var(--sun)}
-#cpuBots .bot-card.next{box-shadow:0 10px 0 rgba(43,47,91,.28),0 0 0 5px #3b82e0}
+#cpuBots .bot-card.next{box-shadow:0 10px 0 var(--line-strong),0 0 0 5px #3b82e0}
 #tacThemes{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;width:min(1040px,100%);align-content:center;overflow:auto;padding:8px 6px 16px;min-height:0}
 #tacThemes .land-card .ic{font-size:clamp(48px,6vw,80px)}
 #cpu .talk,#tactics .talk{display:flex;align-items:center;gap:10px;width:min(1040px,100%)}
 #cpu .talk .dragon,#tactics .talk .dragon{font-size:56px;animation:none}
 #cpu .talk .bubble,#tactics .talk .bubble{flex:1}
 @media (max-width:760px){#tacThemes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Nhà Học Nhí paper look (1.7.0): blocks sit on the paper with a thin line and the shared toy edge */
+.block,.who-card,.house,.bot-card,#winCard,#foe,.bubble,#voiceNote,#duoNote{border:2px solid var(--line)}
+.who-card.add{border:3px dashed var(--line-strong);background:transparent}
+.block,.who-card,.house,.bot-card,.big-btn,.land-card,.av-opt,#gatePad button{transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+.who-card .av{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:var(--paper2);font-size:72px;line-height:1;margin-bottom:6px}
+.card{margin:0;border:2px solid var(--line);box-shadow:var(--lift-hi);text-align:left}
+.card h2{color:var(--ink)}
+.overlay.on>.card,#winCard{animation:ui-pop var(--t-overlay) var(--ease-out) backwards}
+.overlay.on{animation:ui-fade var(--t-ui) ease-out backwards}
+#goal{background:var(--card);border:2px solid var(--line)}
+.house.done,.bot-card.done,#cpuBots .bot-card.done{background:color-mix(in srgb,var(--gold) 30%,var(--card));border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.house[disabled],.bot-card[disabled]{color:var(--muted);border-color:var(--line);box-shadow:none}
+#cpuBots .bot-card.next{box-shadow:0 10px 0 var(--line-strong),0 0 0 5px var(--blue2);border-color:var(--blue)}
+.av-opt.sel{background:var(--blue2);box-shadow:0 0 0 3px var(--blue)}
+#gatePad button:active,.av-opt:active{transform:scale(.95)}
+#hubBtn{border:2px solid var(--line)}
+@media (hover:hover) and (pointer:fine){.block:hover:not(:active),.who-card:hover:not(:active),.house:not([disabled]):hover:not(:active),.bot-card:not([disabled]):hover:not(:active),.land-card:not([disabled]):hover:not(:active){transform:translateY(-2px)}}
