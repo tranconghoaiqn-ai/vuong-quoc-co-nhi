@@ -69,3 +69,18 @@ test("sticker book: 3 albums of 8, unique ids, names in both languages", () => {
   assert.equal(new Set(all.map(s => s.id)).size, 24);
   for (const s of all) assert.ok(s.e && s.vi && s.en);
 });
+
+test("each story demo moves its piece only the way that piece really moves", () => {
+  for (const [li, L] of LANDS.entries()) {
+    if (!L.demo) continue;
+    const s0 = Chess.parse(L.demo.g, {}), from0 = s0.sq.findIndex(q => q && q.t === L.piece);
+    assert.ok(from0 >= 0, `land ${li}: demo has no ${L.piece}`);
+    let s = s0, at = from0;
+    for (const [r, c] of L.demo.path) {
+      const to = r * s.cols + c;
+      const ok = Chess.pseudo(s, at, false).some(m => m.to === to);
+      assert.ok(ok, `land ${li} (${L.piece}) demo: ${at} -> ${to} is not a real ${L.piece} move`);
+      const n = Chess.clone(s); n.sq[to] = n.sq[at]; n.sq[at] = null; s = n; at = to;
+    }
+  }
+});

@@ -53,6 +53,8 @@ function playDemo(li) {
     let at = t; await wait(1400);
     for (let round = 0; round < 2; round++) for (const [r, c] of d.path) {
       if (G !== tk) return;
+      /* the second round starts again from the first square: a jump back could look like a wrong move */
+      if (round === 1 && at !== t && r === d.path[0][0] && c === d.path[0][1]) { V.build(s, G.stars, { awake: true }, LANDS[li].tile); at = t; await wait(700); if (G !== tk) return; }
       const to = r * s.cols + c; sfx.move(); await V.move(at, to, type === "N"); at = to; await wait(650);
     }
     await wait(Math.max(0, dur - 1400 - d.path.length * 2 * 1050));

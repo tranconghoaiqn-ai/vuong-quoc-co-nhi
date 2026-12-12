@@ -1,6 +1,6 @@
 /* Service worker: keeps the whole game on the device so it opens and plays without a network.
    tools/stamp.mjs rewrites BUILD and FILES; do not edit them by hand. */
-const BUILD = "2bc2e9204e";
+const BUILD = "da1f072f18";
 const FILES = ["./","audio/clips.json","css/app.css","css/table.css","css/ui-kit.css","fonts/baloo2-latin-ext.woff2","fonts/baloo2-latin.woff2","fonts/baloo2-vietnamese.woff2","fonts/fonts.css","icons/apple-touch-icon.png","icons/favicon-32.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","js/config.js","js/core/chess.js","js/core/cloud-sync.js","js/core/engine-worker.js","js/core/engine.js","js/core/levels.js","js/core/profile-io.js","js/core/review.js","js/core/tactics.js","js/core/vocab.js","js/core/voice-lines.js","js/game/account.js","js/game/backup.js","js/game/board3d.js","js/game/bridge.js","js/game/buttons.js","js/game/cloud.js","js/game/coach.js","js/game/cpu.js","js/game/duo.js","js/game/garden.js","js/game/gatekey.js","js/game/helpers.js","js/game/hub-link.js","js/game/parent.js","js/game/play.js","js/game/playtime.js","js/game/pwa.js","js/game/replay.js","js/game/screens.js","js/game/start.js","js/game/stickers.js","js/game/storage.js","js/game/studio.js","js/game/table.js","js/game/tactics.js","js/game/text.js","js/game/voice.js","js/vendor/supabase.min.js","js/vendor/three.min.js","manifest.webmanifest"];
 const SHELL = "conhi-shell-" + BUILD, AUDIO = "conhi-audio";
 

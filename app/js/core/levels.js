@@ -110,8 +110,8 @@
   });
   L[0].demo = { g: ["...", "...", "...", ".P."], path: [[2, 1], [1, 1], [0, 1]],
     t: { vi: "Bạn Tốt nhỏ bé nhưng rất dũng cảm. Bạn ấy chỉ biết tiến lên phía trước, không bao giờ lùi bước!", en: "Pawn is small but very brave. Pawn only walks forward and never steps back!" } };
-  L[1].demo = { g: ["....", "....", "....", "R..."], path: [[3, 3], [0, 3], [0, 0]],
-    t: { vi: "Bạn Xe khỏe như một tòa tháp và thích chạy thật thẳng. Vèo một cái là tới nơi!", en: "Rook is strong like a tower and loves to run straight. Whoosh, and it is there!" } };
+  L[1].demo = { g: ["....", "....", "....", "R..."], path: [[3, 3], [0, 3], [0, 0], [3, 0]],
+    t: { vi: "Bạn Xe khỏe như một tòa tháp, chỉ chạy thẳng theo hàng ngang hoặc hàng dọc, không bao giờ đi chéo. Vèo một cái là tới nơi!", en: "Rook is strong like a tower. It runs straight, across or up and down, never diagonally. Whoosh, and it is there!" } };
   L[2].demo = { g: ["....", "....", "....", "B..."], path: [[0, 3], [2, 1], [3, 2]],
     t: { vi: "Bạn Tượng thích trượt chéo như chơi cầu trượt, và không bao giờ đổi màu ô của mình.", en: "Bishop loves sliding diagonally like on a slide, and never changes the color of its squares." } };
   L[3].demo = { g: ["....", "....", "PP..", "N..."], path: [[1, 1], [3, 2], [1, 3]],
