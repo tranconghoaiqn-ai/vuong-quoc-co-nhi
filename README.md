@@ -5,6 +5,11 @@ Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hư�
 - Kế hoạch 5 giai đoạn và việc đã làm: [KE-HOACH.md](KE-HOACH.md)
 - Đưa lên mạng và cài lên máy: [HUONG-DAN-GITHUB-PAGES.md](HUONG-DAN-GITHUB-PAGES.md)
 
+## 1.7.2
+
+- Bản đồ vương quốc, danh sách bé, các nhà, các cấp máy, chủ đề chiến thuật và sổ nhãn dán: khi nhiều ô hơn màn hình (nhất là lúc chơi trong Nhà Học Nhí), hàng trên cùng không còn bị cắt mất, cuộn lên được tới đầu.
+- Chưa có lời Rồng Nhỏ thì không hiện thanh lời thoại trống dưới bản đồ.
+
 ## 1.7.0
 
 - Giao diện giấy ấm giống Nhà Học Nhí, Kana Nhí, Sudoku Nhí: nạp `app/css/ui-kit.css` (bản sao y hệt của Nhà Học Nhí: token màu, chữ, khoảng cách, bo góc, chuyển động) trước `app.css`. Sửa token thì sửa cả ba repo.

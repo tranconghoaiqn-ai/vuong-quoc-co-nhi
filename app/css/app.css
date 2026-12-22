@@ -49,7 +49,7 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;color:var(--bl
 
 #profiles{flex-direction:column;align-items:center;gap:20px;padding-top:28px}
 #profiles h2{font-size:clamp(32px,5vw,56px);margin:0 90px;text-align:center}
-#profList{flex:1;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-content:center;overflow:auto;padding:12px;width:100%}
+#profList{flex:1;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-content:safe center;overflow:auto;padding:12px;width:100%}
 .who-card{width:190px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border-radius:34px;box-shadow:0 10px 0 var(--line-strong)}
 .who-card:active{transform:translateY(6px);box-shadow:0 4px 0 var(--line-strong)}
 .who-card .av{font-size:84px;line-height:1.1}
@@ -60,7 +60,7 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;color:var(--bl
 
 #world{flex-direction:column;align-items:center;gap:8px;padding-top:20px}
 #world h2{font-size:clamp(28px,4.2vw,50px);margin:0 100px;text-align:center}
-#lands{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px;width:min(1040px,100%);align-content:center;overflow:auto;padding:8px 6px 16px;min-height:0}
+#lands{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px;width:min(1040px,100%);align-content:safe center;overflow:auto;padding:8px 6px 16px;min-height:0}
 .land-card{
   position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 10px 10px;border-radius:34px;color:#fff;
   background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.55),transparent 46%),linear-gradient(165deg,color-mix(in srgb,var(--c) 72%,#fff),var(--c));
@@ -79,10 +79,12 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;color:var(--bl
 #worldTalk{display:flex;align-items:center;gap:10px;width:min(1040px,100%)}
 #worldTalk .dragon{font-size:56px;animation:none}
 #worldTalk .bubble{flex:1}
+/* nothing said yet: no empty speech bar under the map */
+#worldTalk:has(.bubble:empty){visibility:hidden}
 
 #land,#arena{flex-direction:column;align-items:center;gap:10px;padding-top:24px}
 #land h2,#arena h2{font-size:clamp(30px,4.6vw,54px);margin:0 100px;text-align:center}
-#houses,#bots{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:24px;max-width:1040px;overflow:auto;padding:12px}
+#houses,#bots{flex:1;display:flex;flex-wrap:wrap;align-content:safe center;justify-content:center;gap:24px;max-width:1040px;overflow:auto;padding:12px}
 .house{position:relative;width:136px;height:136px;border-radius:38px;background:var(--card);font-weight:800;font-size:66px;box-shadow:0 10px 0 var(--line-strong),inset 0 -8px 0 color-mix(in srgb,var(--c) 30%,transparent)}
 .house:active,.bot-card:active{transform:translateY(6px);box-shadow:0 4px 0 var(--line-strong)}
 .house.done,.bot-card.done{background:var(--sun)}
@@ -195,11 +197,11 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;color:var(--bl
 #cpu,#tactics{flex-direction:column;align-items:center;gap:16px;padding-top:24px}
 #cpu h2,#tactics h2{font-size:clamp(30px,4.6vw,54px);margin:0 100px;text-align:center}
 #cpuBoard{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-#cpuBots{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:22px;max-width:1040px;overflow:auto;padding:12px}
+#cpuBots{flex:1;display:flex;flex-wrap:wrap;align-content:safe center;justify-content:center;gap:22px;max-width:1040px;overflow:auto;padding:12px}
 #cpuBots .bot-card{background:var(--card)}
 #cpuBots .bot-card.done{background:var(--sun)}
 #cpuBots .bot-card.next{box-shadow:0 10px 0 var(--line-strong),0 0 0 5px #3b82e0}
-#tacThemes{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;width:min(1040px,100%);align-content:center;overflow:auto;padding:8px 6px 16px;min-height:0}
+#tacThemes{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;width:min(1040px,100%);align-content:safe center;overflow:auto;padding:8px 6px 16px;min-height:0}
 #tacThemes .land-card .ic{font-size:clamp(48px,6vw,80px)}
 #cpu .talk,#tactics .talk{display:flex;align-items:center;gap:10px;width:min(1040px,100%)}
 #cpu .talk .dragon,#tactics .talk .dragon{font-size:56px;animation:none}
