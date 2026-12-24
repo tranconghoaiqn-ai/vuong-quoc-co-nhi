@@ -225,3 +225,10 @@ h1,h2{font-weight:800;margin:0;line-height:1.05;text-wrap:balance;color:var(--bl
 #gatePad button:active,.av-opt:active{transform:scale(.95)}
 #hubBtn{border:2px solid var(--line)}
 @media (hover:hover) and (pointer:fine){.block:hover:not(:active),.who-card:hover:not(:active),.house:not([disabled]):hover:not(:active),.bot-card:not([disabled]):hover:not(:active),.land-card:not([disabled]):hover:not(:active){transform:translateY(-2px)}}
+/* 1.8.0: the family's drawn pictures (css/kid-art.css, art/) */
+.home-logo{width:clamp(150px,26vmin,230px);aspect-ratio:1;filter:drop-shadow(0 8px 0 rgba(43,47,91,.14));animation:bob 3.2s ease-in-out infinite}
+#home h1.wordmark{font-size:clamp(44px,8.4vw,92px);color:var(--green)}
+body.art h2{-webkit-text-stroke:8px #fffdf8;paint-order:stroke fill}
+.dragon img{filter:none}
+#worldTalk .dragon img,.talk .dragon img{width:1.7em;height:1.7em}
+.house[disabled],.bot-card[disabled]{background:#fffdf8b8}

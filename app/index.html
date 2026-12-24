@@ -16,16 +16,17 @@
 <link rel="stylesheet" href="css/ui-kit.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/kid-art.css">
 </head>
-<body>
+<body class="art">
 
 <div id="soundSlot"></div>
 <button class="block icon-btn" id="gear" aria-label="Góc cha mẹ / Parent corner">⚙️</button>
 <button class="block" id="whoBtn" style="display:none" aria-label="Đổi người chơi / Switch player"></button>
 
 <section class="screen on" id="home">
-  <div class="dragon" aria-hidden="true">🐉</div>
-  <h1 id="homeTitle">Vương Quốc Cờ Nhí</h1>
+  <img class="home-logo" src="art/logo-conhi.svg" alt="">
+  <h1 id="homeTitle" class="wordmark">Vương Quốc Cờ Nhí</h1>
   <button class="big-btn" id="playBtn" aria-label="Chơi / Play">▶</button>
   <p id="voiceNote"></p>
   <button class="plain-btn" id="hubBtn" type="button" aria-label="Nhà Học Nhí: cờ, tiếng Nhật, Sudoku">🏠 Nhà Học Nhí <small>· cờ, tiếng Nhật, Sudoku</small></button>
@@ -41,7 +42,7 @@
   <h2 id="worldTitle">Vương Quốc Cờ Nhí</h2>
   <div id="coachRow"><button class="big-btn" id="coachBtn" aria-label="Rồng Nhỏ gợi ý / Dragon suggests">▶</button><button class="block" id="replayBtn" type="button" hidden aria-label="Xem lại ván vừa chơi / Watch the last game again">🎬</button><button class="block" id="stickerBtn" type="button" aria-label="Sổ nhãn dán / Sticker book">📒 <span id="starWallet"></span></button><span id="goal" aria-label="Mục tiêu hôm nay / Today&apos;s goal"></span></div>
   <div id="lands"></div>
-  <div id="worldTalk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
+  <div id="worldTalk"><div class="dragon" aria-hidden="true"><img src="art/rong.svg" alt=""></div><div class="bubble" aria-live="polite"></div></div>
 </section>
 
 <section class="screen" id="land">
@@ -64,14 +65,14 @@
     <button class="seat-btn" data-board="full" type="button"><span class="ic">♛</span><span class="nm" id="cpuFullT">Bàn thật 8×8</span></button>
   </div>
   <div id="cpuBots"></div>
-  <div class="talk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
+  <div class="talk"><div class="dragon" aria-hidden="true"><img src="art/rong.svg" alt=""></div><div class="bubble" aria-live="polite"></div></div>
 </section>
 
 <section class="screen" id="tactics">
   <button class="block icon-btn back" id="tacBack" aria-label="Về bản đồ / Back to map">🗺️</button>
   <h2 id="tacTitle">Trường Chiến Thuật</h2>
   <div id="tacThemes"></div>
-  <div class="talk"><div class="dragon" aria-hidden="true">🐉</div><div class="bubble" aria-live="polite"></div></div>
+  <div class="talk"><div class="dragon" aria-hidden="true"><img src="art/rong.svg" alt=""></div><div class="bubble" aria-live="polite"></div></div>
 </section>
 
 <section class="screen" id="duo">

@@ -5,6 +5,10 @@ Trò chơi học cờ vua song ngữ Việt - Anh cho bé, có Rồng Nhỏ hư�
 - Kế hoạch 5 giai đoạn và việc đã làm: [KE-HOACH.md](KE-HOACH.md)
 - Đưa lên mạng và cài lên máy: [HUONG-DAN-GITHUB-PAGES.md](HUONG-DAN-GITHUB-PAGES.md)
 
+## 1.8.0
+
+- Logo và icon mới (chú ngựa đội vương miện), Rồng Nhỏ vẽ riêng, nền đồng cỏ (app/art, css/kid-art.css: bản giống hệt trong Nhà Học Nhí, sinh bằng tools/make-art.mjs và make-icons.mjs ở đó).
+
 ## 1.7.2
 
 - Bản đồ vương quốc, danh sách bé, các nhà, các cấp máy, chủ đề chiến thuật và sổ nhãn dán: khi nhiều ô hơn màn hình (nhất là lúc chơi trong Nhà Học Nhí), hàng trên cùng không còn bị cắt mất, cuộn lên được tới đầu.
@@ -66,7 +70,7 @@ app/
     text, storage, helpers, bridge, voice, board3d, screens, play, cpu, tactics, duo, table,
     garden, stickers, replay, coach, playtime, buttons, parent, backup, studio, pwa, start
 tests/                    test Node (node:test) và tests/e2e (Chrome không giao diện)
-tools/                    serve, stamp, voice-lines, make-icons, tactics/ (sinh bộ đề bằng Stockfish)
+tools/                    serve, stamp, voice-lines, tactics/ (sinh bộ đề bằng Stockfish)
 ```
 
 Các file trong `js/game/` là script thường (không phải module), dùng chung biến toàn cục theo thứ tự nạp; test `app-files` kiểm tra thứ tự này.
